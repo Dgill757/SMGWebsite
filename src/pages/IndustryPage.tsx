@@ -1865,7 +1865,7 @@ const IndustryPage = () => {
                 </p>
                 
                 <div className="pt-4 flex flex-wrap gap-4">
-                  <a href="https://calendly.com/aivoice/call" target="_blank" rel="noreferrer noopener" className="btn-primary" style={{ textDecoration: 'none' }}>
+                  <a href="https://link.dlgsolution.com/widget/bookings/summitvoiceai" target="_blank" rel="noreferrer noopener" className="btn-primary" style={{ textDecoration: 'none' }}>
                     Get Started
                   </a>
                   <button onClick={scrollToCalculator} className="btn-secondary">

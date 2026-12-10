@@ -278,7 +278,7 @@ const MissedCallCalculator: React.FC = () => {
             opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)',
             transition: 'all 0.5s ease 0.65s',
           }}>
-            <a href="https://calendly.com/aivoice/call" target="_blank" rel="noreferrer noopener" className="btn-primary" style={{ display: 'inline-flex', padding: '0.85rem 2rem', textDecoration: 'none', fontSize: '0.9rem' }}>
+            <a href="https://link.dlgsolution.com/widget/bookings/summitvoiceai" target="_blank" rel="noreferrer noopener" className="btn-primary" style={{ display: 'inline-flex', padding: '0.85rem 2rem', textDecoration: 'none', fontSize: '0.9rem' }}>
               <span>Unlock This ROI — Book a Demo</span>
             </a>
           </div>

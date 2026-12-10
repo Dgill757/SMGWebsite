@@ -2,7 +2,7 @@
 import React from 'react';
 import { Calendar, PhoneCall, Calculator } from 'lucide-react';
 
-const CALENDLY = 'https://calendly.com/aivoice/call';
+const CALENDLY = 'https://link.dlgsolution.com/widget/bookings/summitvoiceai';
 
 interface CtaSectionProps {
   setCalendarOpen?: (open: boolean) => void;

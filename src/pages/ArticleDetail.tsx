@@ -717,7 +717,7 @@ const ArticleDetail: React.FC = () => {
                   rel="noopener"
                   className="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 rounded-lg font-semibold border border-border text-foreground hover:border-foreground"
                 >
-                  Book a 15-Minute ROI Review
+                  Book a 30-Minute ROI Review
                 </a>
               </div>
 

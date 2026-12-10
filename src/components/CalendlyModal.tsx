@@ -21,20 +21,6 @@ const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
-  // Load Calendly script when modal is opened
-  useEffect(() => {
-    if (isOpen) {
-      const script = document.createElement('script');
-      script.src = 'https://assets.calendly.com/assets/external/widget.js';
-      script.async = true;
-      document.body.appendChild(script);
-
-      return () => {
-        document.body.removeChild(script);
-      };
-    }
-  }, [isOpen]);
-
   if (!isOpen) return null;
 
   return (
@@ -49,11 +35,11 @@ const CalendlyModal: React.FC<CalendlyModalProps> = ({ isOpen, onClose }) => {
         </button>
         
         <div className="w-full h-full">
-          <div 
-            className="calendly-inline-widget" 
-            data-url="https://calendly.com/aivoice/call"
-            style={{ minWidth: '320px', height: '100%' }}
-          ></div>
+          <iframe
+            src="https://link.dlgsolution.com/widget/booking/WfbuKevopvCJaYEA53Vy"
+            title="Book a 30 minute call"
+            style={{ width: '100%', height: '100%', border: 'none' }}
+          />
         </div>
       </div>
     </div>

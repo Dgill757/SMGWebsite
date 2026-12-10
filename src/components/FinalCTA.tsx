@@ -90,7 +90,7 @@ export function FinalCTA() {
             🎙️ Talk to Ava — It&apos;s Free
           </button>
           <a
-            href="https://calendly.com/aivoice/call"
+            href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
             target="_blank"
             rel="noopener noreferrer"
             style={{

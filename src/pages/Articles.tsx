@@ -134,7 +134,7 @@ const Articles: React.FC = () => {
               className="text-lg px-8 py-3"
             >
               <a
-                href="https://calendly.com/aivoice/call"
+                href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center"

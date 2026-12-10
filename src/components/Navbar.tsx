@@ -95,7 +95,7 @@ const Navbar: React.FC = () => {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="https://calendly.com/aivoice/call"
+            href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
             target="_blank"
             rel="noreferrer noopener"
             className="btn-primary"
@@ -150,7 +150,7 @@ const Navbar: React.FC = () => {
               style={{ padding: '0.75rem 1rem', display: 'block', textDecoration: 'none' }}>Articles</Link>
             <div style={{ paddingTop: '0.75rem' }}>
               <a
-                href="https://calendly.com/aivoice/call"
+                href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="btn-primary"

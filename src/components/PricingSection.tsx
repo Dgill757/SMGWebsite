@@ -161,7 +161,7 @@ const PricingSection: React.FC<PricingSectionProps> = ({ onOpenCalendar }) => {
 
                 {/* CTA */}
                 <a
-                  href="https://calendly.com/aivoice/call"
+                  href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
                   target="_blank"
                   rel="noreferrer noopener"
                   style={{
@@ -209,7 +209,7 @@ const PricingSection: React.FC<PricingSectionProps> = ({ onOpenCalendar }) => {
           <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.4)', marginBottom: '1rem' }}>
             Questions? We'll build you a custom ROI projection before you commit to anything.
           </p>
-          <a href="https://calendly.com/aivoice/call" target="_blank" rel="noreferrer noopener" className="btn-outline" style={{ padding: '0.75rem 2rem', fontSize: '0.875rem', textDecoration: 'none', display: 'inline-flex' }}>
+          <a href="https://link.dlgsolution.com/widget/bookings/summitvoiceai" target="_blank" rel="noreferrer noopener" className="btn-outline" style={{ padding: '0.75rem 2rem', fontSize: '0.875rem', textDecoration: 'none', display: 'inline-flex' }}>
             Talk to Our Team
           </a>
         </div>
