@@ -7,10 +7,11 @@ import { BOOKING_LINKS, COMPANY } from '@/data/company';
 const WEBHOOK_URL = 'https://hook.us1.make.com/z4gfd71t668ji99fhqbiwazr82986xb7';
 
 const EXPLORE = [
-  { label: 'Results', href: '/#results' },
-  { label: 'How it works', href: '/#how-it-works' },
-  { label: 'What we build', href: '/#what-we-build' },
-  { label: 'Hear it live', href: '/#hear-it-live' },
+  { label: 'How it works', href: '/how-it-works' },
+  { label: 'Results and case studies', href: '/results' },
+  { label: 'What we build', href: '/what-we-build' },
+  { label: 'Hear it live', href: '/voice-demos' },
+  { label: 'Free calculator', href: '/calculator' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Who we serve', href: '/industries' },
   { label: 'Articles', href: '/articles' },

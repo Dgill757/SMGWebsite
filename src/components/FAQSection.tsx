@@ -58,14 +58,14 @@ export const FAQS: { question: string; answer: string }[] = [
 ];
 
 const FAQSection: React.FC = () => (
-  <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-summit-platinum py-20 text-summit-ink sm:py-24">
-    <div className="mx-auto max-w-[860px] px-5">
+  <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-white py-14 text-summit-ink sm:py-16 lg:py-[84px]">
+    <div className="mx-auto max-w-[860px] px-5 sm:px-6">
       <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-blue">FAQ</p>
-      <h2 id="faq-heading" className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+      <h2 id="faq-heading" className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[44px]">
         Straight answers.
       </h2>
 
-      <Accordion type="single" collapsible className="mt-8 rounded-2xl border border-summit-line bg-white px-5 sm:px-7">
+      <Accordion type="single" collapsible className="mt-8 rounded-2xl border border-summit-line bg-summit-platinum px-5 sm:px-7">
         {FAQS.map((f, i) => (
           <AccordionItem key={f.question} value={`faq-${i}`} className="border-summit-line">
             <AccordionTrigger className="min-h-[56px] text-left font-display text-base font-bold text-summit-ink hover:no-underline sm:text-[17px]">

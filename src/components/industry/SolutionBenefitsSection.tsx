@@ -80,7 +80,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
         <div className="mx-auto max-w-3xl rounded-2xl bg-summit-midnight p-8 text-center shadow-[0_20px_50px_rgba(11,20,38,0.18)]">
           <h3 className="mb-2 text-xl font-semibold text-white">Do the math on your own phones</h3>
           <p className="mb-5 text-white/70">Move three sliders and see what your missed calls could be worth. It is arithmetic, not a promise.</p>
-          <a href="/#roi-calculator" className="inline-flex min-h-[48px] items-center rounded-lg bg-summit-blue px-6 font-semibold text-white hover:bg-[#0058dd]">Open the calculator</a>
+          <a href="/calculator" className="inline-flex min-h-[48px] items-center rounded-lg bg-summit-blue px-6 font-semibold text-white hover:bg-[#0058dd]">Open the calculator</a>
         </div>
       </div>
     </section>

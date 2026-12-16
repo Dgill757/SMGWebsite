@@ -16,6 +16,11 @@ const IndustryPage = lazy(() => import("./pages/IndustryPage"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
 const Articles = lazy(() => import("./pages/Articles"));
 const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
+const ResultsPage = lazy(() => import("./pages/ResultsPage"));
+const VoiceDemosPage = lazy(() => import("./pages/VoiceDemosPage"));
+const WhatWeBuildPage = lazy(() => import("./pages/WhatWeBuildPage"));
+const CalculatorPage = lazy(() => import("./pages/CalculatorPage"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
@@ -82,6 +87,11 @@ const App = () => {
             <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
               <Routes>
                 <Route path="/" element={<Index />} />
+                <Route path="/how-it-works" element={<HowItWorksPage />} />
+                <Route path="/results" element={<ResultsPage />} />
+                <Route path="/voice-demos" element={<VoiceDemosPage />} />
+                <Route path="/what-we-build" element={<WhatWeBuildPage />} />
+                <Route path="/calculator" element={<CalculatorPage />} />
                 <Route path="/industries" element={<Industries />} />
                 <Route path="/industries/:industrySlug" element={<IndustryPage />} />
                 <Route path="/services/:slug" element={<ServicePage />} />

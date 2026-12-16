@@ -167,7 +167,7 @@ const RevenueSection: React.FC = () => {
       style={{
         position: 'relative',
         background: 'transparent',
-        padding: '7rem 0',
+        padding: 'clamp(3.5rem, 6vw, 5.25rem) 0',
         overflow: 'hidden'}}
     >
       {/* BG glows */}
@@ -185,7 +185,7 @@ const RevenueSection: React.FC = () => {
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
 
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '5rem'}}>
+        <div style={{ textAlign: 'center', marginBottom: '3rem'}}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
             background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.29)',
@@ -219,7 +219,7 @@ const RevenueSection: React.FC = () => {
           background: '#FFFFFF',
           borderRadius: 20,
           overflow: 'hidden',
-          marginBottom: '5rem',
+          marginBottom: '3rem',
           border: '1px solid #DCE3EE'}}>
           {STATS.map((stat, i) => (
             <div key={stat.label} style={{

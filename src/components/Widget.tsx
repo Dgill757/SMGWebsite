@@ -72,7 +72,7 @@ const Widget: React.FC = () => {
       style={{
         position: 'relative',
         background: '#0B1426',
-        padding: '5rem 1.5rem',
+        padding: 'clamp(3.5rem, 6vw, 5.25rem) 1.5rem',
         overflow: 'hidden',
         scrollMarginTop: '80px'}}
     >

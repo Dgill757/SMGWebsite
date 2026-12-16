@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Phone, Play, RotateCcw } from 'lucide-react';
 import RawHtmlBlock from '@/components/RawHtmlBlock';
-import { COMPANY } from '@/data/company';
+import { BOOKING_LINKS, COMPANY } from '@/data/company';
+import { Section, SectionHeader } from '@/components/layout/Section';
 import { Transcript, VoiceBars, useSampleCall } from '@/components/home/CallDemo';
 
 // Voice widget key for the in-browser demo call. The loader script lives in index.html.
@@ -43,49 +44,70 @@ function useBrowserCall() {
   return { state, toggle };
 }
 
-const HearItLive: React.FC = () => {
+const HearItLive: React.FC<{ tone?: 'platinum' | 'white'; showCta?: boolean }> = ({ tone = 'platinum', showCta = true }) => {
   const { shown, playing, play, reduced } = useSampleCall(true);
   const { state, toggle } = useBrowserCall();
 
   return (
-    <section id="hear-it-live" aria-labelledby="hear-heading" className="scroll-mt-20 relative overflow-hidden bg-summit-midnight py-20 text-white sm:py-24">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_30%,rgba(0,102,255,0.22),transparent_70%)]" />
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 lg:grid-cols-2 lg:gap-16">
+    <Section id="hear-it-live" tone={tone} labelledBy="hear-heading">
+      <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
-          <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">Hear it live</p>
-          <h2 id="hear-heading" className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-            Do not take our word for it. Call it.
-          </h2>
-          <p className="mt-4 max-w-[520px] text-lg leading-relaxed text-white/75">
-            This is the same kind of receptionist your callers would reach. Ask about a roof leak. Ask to book an
-            inspection. See how it handles a real conversation.
-          </p>
+          <SectionHeader
+            eyebrow="Experience Ava first-hand"
+            id="hear-heading"
+            title="Hear it answer. Right now."
+            lede="This is the same kind of receptionist your callers would reach. Ask about a roof leak. Ask to book an inspection. See how it handles a real conversation."
+          />
 
           <a
             href={COMPANY.phoneHref}
-            className="mt-7 inline-flex items-center gap-3 rounded-xl bg-summit-cyan px-6 py-4 font-display text-2xl font-extrabold tracking-tight text-summit-midnight transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[28px]"
+            className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-summit-midnight px-6 py-4 font-display text-2xl font-extrabold tracking-tight text-white shadow-[0_14px_36px_rgba(11,20,38,0.28)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue sm:text-[28px]"
             aria-label={`Call ${COMPANY.phone} to hear it answer`}
           >
-            <Phone size={26} aria-hidden="true" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-summit-cyan text-summit-midnight">
+              <Phone size={20} aria-hidden="true" />
+            </span>
             {COMPANY.phone}
           </a>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={toggle}
               aria-pressed={state === 'active'}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-summit-blue px-4 py-2.5 text-sm font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white"
             >
               {state === 'active' ? <MicOff size={16} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
               {state === 'active' ? 'End browser call' : 'Or talk to it from your browser'}
             </button>
-            <span className="text-sm text-white/65" aria-live="polite">
+            <span className="text-sm text-summit-slate" aria-live="polite">
               {state === 'unavailable'
                 ? `Browser calling is not available right now. Please call ${COMPANY.phone}.`
                 : 'Uses your microphone. Nothing to download.'}
             </span>
           </div>
+
+          <dl className="mt-7 grid max-w-[520px] grid-cols-3 gap-3 border-t border-summit-line pt-5">
+            {[
+              ['100%', 'of calls answered'],
+              ['<1 sec', 'answer time'],
+              ['48 to 72 hrs', 'to go live'],
+            ].map(([v, l]) => (
+              <div key={l}>
+                <dd className="font-display text-xl font-extrabold text-summit-ink sm:text-2xl">{v}</dd>
+                <dt className="text-[12.5px] text-summit-slate">{l}</dt>
+              </div>
+            ))}
+          </dl>
+          {showCta && (
+            <p className="mt-5 text-[15px] text-summit-slate">
+              Rather talk to a person?{' '}
+              <a href={BOOKING_LINKS.book} className="font-bold text-summit-blue underline-offset-4 hover:underline">
+                Book a 30 minute call
+              </a>
+              .
+            </p>
+          )}
 
           {/* Hidden voice widget. It is driven by the button above. */}
           <div id="pure-widget-container" aria-hidden="true">
@@ -97,7 +119,7 @@ const HearItLive: React.FC = () => {
           `}</style>
         </div>
 
-        <div className="rounded-2xl border border-white/15 bg-summit-midnight-2/90 p-5 sm:p-7">
+        <div className="rounded-3xl bg-summit-midnight p-5 text-white shadow-[0_24px_60px_rgba(11,20,38,0.25)] sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <p className="font-display text-sm font-bold text-white">Example: a storm call at 9:40 PM</p>
             {!reduced && (
@@ -124,7 +146,7 @@ const HearItLive: React.FC = () => {
           </p>
         </div>
       </div>
-    </section>
+    </Section>
   );
 };
 

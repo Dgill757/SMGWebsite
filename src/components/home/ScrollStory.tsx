@@ -1,41 +1,54 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import SceneLayer from '@/components/three/SceneLayer';
+import StaticSummit from '@/components/three/StaticSummit';
+import { CHECKPOINTS, type SceneParams } from '@/components/three/SummitScene';
 import { getSceneMode } from '@/lib/capability';
 import { BOOKING_LINKS } from '@/data/company';
 
 const STEPS = [
   {
     kicker: 'Step 1. Audit',
-    title: 'We find the leak.',
+    title: 'Every missed call is a leak.',
     stat: '67%',
     statLabel: 'of calls to small businesses go unanswered',
     body: 'You are on a roof. The phone rings. The homeowner calls the next roofer. At a $9,500 average job, every one of those calls is a number. We audit your calls, follow-up, estimates and CRM and show you exactly where the money leaves.',
   },
   {
     kicker: 'Step 2. Build',
-    title: 'We build the system.',
+    title: 'We fill the leaks.',
     stat: '21,000+',
     statLabel: 'appointments booked by systems like it',
     body: 'A voice AI receptionist answers every call, 24/7, in under a second. Follow-up, CRM and calendar are wired as one system. Most clients are live within 48 to 72 hours of onboarding, remotely, with no on-site visit.',
   },
   {
     kicker: 'Step 3. Optimize',
-    title: 'The revenue comes back.',
+    title: 'The revenue climbs.',
     stat: '$84M+',
     statLabel: 'client revenue recovered annually',
     body: 'Teo Roofing booked 582 appointments in 12 months, more than $4.19M in recovered revenue. We keep watching the numbers, tune what is slow and keep the leaks closed as volume grows.',
   },
 ];
 
+const LABELS = [
+  { text: 'Calls answered', t: CHECKPOINTS[0] },
+  { text: 'Leads followed up', t: CHECKPOINTS[1] },
+  { text: 'Estimates won', t: CHECKPOINTS[2] },
+  { text: 'Reviews collected', t: CHECKPOINTS[3] },
+  { text: 'Cash collected', t: CHECKPOINTS[4] },
+  { text: 'Summit', t: 1 },
+];
+
 /**
- * Leak found, system built, revenue recovered.
- * On desktop the section pins and the 3D summit changes state as you scroll.
- * On phones, with reduced motion, or without JavaScript the three steps simply stack.
+ * The mountain is the business. Missed calls are amber pits in the ridge, the voice AI fills them, the trail
+ * lights up checkpoint by checkpoint and the ridge climbs to the summit. On desktop the section pins and the
+ * camera flies up the trail as you scroll. On phones, with reduced motion, or without JavaScript, the steps stack
+ * under a still illustration of the same mountain.
  */
 const ScrollStory: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
+  const paramsRef = useRef<Partial<SceneParams>>({ progress: 0 });
   const [enhanced, setEnhanced] = useState(false);
   const [active, setActive] = useState(0);
 
@@ -60,11 +73,11 @@ const ScrollStory: React.FC = () => {
         ScrollTrigger.create({
           trigger: pinRef.current,
           start: 'top top',
-          end: '+=240%',
+          end: '+=260%',
           pin: true,
           scrub: 0.6,
           onUpdate: (self) => {
-            progressRef.current = self.progress;
+            paramsRef.current.progress = self.progress;
             const i = self.progress < 0.34 ? 0 : self.progress < 0.67 ? 1 : 2;
             if (i !== last) { last = i; setActive(i); }
           },
@@ -75,39 +88,48 @@ const ScrollStory: React.FC = () => {
     return () => {
       cancelled = true;
       ctx?.revert();
-      progressRef.current = 0;
+      paramsRef.current.progress = 0;
       setActive(0);
     };
   }, [enhanced]);
 
   return (
-    <section
-      ref={rootRef}
-      id="story"
-      aria-labelledby="story-heading"
-      className="relative bg-summit-midnight text-white"
-    >
+    <section ref={rootRef} id="story" aria-labelledby="story-heading" className="relative bg-summit-midnight text-white">
       <div
         ref={pinRef}
-        className={enhanced ? 'relative flex min-h-[100svh] items-center overflow-hidden' : 'relative py-20 sm:py-24'}
+        className={enhanced ? 'relative flex min-h-[100svh] items-center overflow-hidden' : 'relative py-14 sm:py-16'}
       >
         {enhanced && (
-          <SceneLayer progressRef={progressRef} dolly offsetX={-0.34} className="absolute inset-0" />
-        )}
-        {enhanced && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,20,38,0.92)_0%,rgba(11,20,38,0.7)_38%,rgba(11,20,38,0)_66%)]"
-          />
+          <>
+            <SceneLayer
+              mode="story"
+              paramsRef={paramsRef}
+              offsetX={-0.36}
+              labels={LABELS}
+              className="absolute inset-0"
+              fallback={<div className="absolute inset-0" />}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,20,38,0.94)_0%,rgba(11,20,38,0.72)_36%,rgba(11,20,38,0)_62%),radial-gradient(ellipse_70%_60%_at_75%_55%,rgba(0,102,255,0.14),transparent_70%)]"
+            />
+          </>
         )}
 
-        <div className="relative mx-auto w-full max-w-[1200px] px-5">
-          <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">The Summit method</p>
-          <h2 id="story-heading" className="mt-3 max-w-[720px] font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            From leak to recovered revenue.
+        <div className="relative mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-cyan">The Summit method</p>
+          <h2 id="story-heading" className="mt-3 max-w-[640px] font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[46px]">
+            See what the summit of your business looks like.
           </h2>
+          <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-white/75">From first ring to finished job, one system. Scroll to climb it.</p>
 
-          <ol className={enhanced ? 'relative mt-10 h-[340px] max-w-[560px]' : 'mt-10 grid gap-5 md:grid-cols-3'}>
+          {!enhanced && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-summit-midnight-2/60 p-2 sm:p-4">
+              <StaticSummit fill={0.92} leak={1} peak={1.1} labels className="h-auto w-full" />
+            </div>
+          )}
+
+          <ol className={enhanced ? 'relative mt-8 h-[310px] max-w-[500px]' : 'mt-8 grid gap-4 md:grid-cols-3'}>
             {STEPS.map((s, i) => (
               <li
                 key={s.title}
@@ -119,21 +141,27 @@ const ScrollStory: React.FC = () => {
                 }
               >
                 <p className="font-display text-sm font-bold text-summit-cyan">{s.kicker}</p>
-                <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">{s.title}</h3>
-                <p className="mt-4 font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl">{s.stat}</p>
+                <h3 className="mt-2 font-display text-2xl font-extrabold sm:text-[30px]">{s.title}</h3>
+                <p className="mt-4 font-display text-5xl font-extrabold tracking-tight text-white sm:text-[56px]">{s.stat}</p>
                 <p className="mt-1 text-sm font-semibold text-summit-cyan">{s.statLabel}</p>
                 <p className="mt-4 text-[15.5px] leading-relaxed text-white/75">{s.body}</p>
               </li>
             ))}
           </ol>
 
-          <div className={enhanced ? 'mt-4' : 'mt-10'}>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={BOOKING_LINKS.book}
-              className="inline-flex items-center justify-center rounded-xl bg-summit-blue px-6 py-3.5 font-display text-base font-bold text-white transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center justify-center rounded-xl bg-summit-blue px-6 py-3.5 font-display text-[15px] font-bold text-white transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Book a 30 minute call
             </a>
+            <a href="#calculator" className="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-[13px] font-display text-[15px] font-bold text-white transition-colors hover:bg-white/10">
+              See what your leaks cost
+            </a>
+            <Link to="/how-it-works" className="py-2 text-[15px] font-semibold text-summit-cyan underline-offset-4 hover:underline">
+              How it works
+            </Link>
           </div>
         </div>
       </div>

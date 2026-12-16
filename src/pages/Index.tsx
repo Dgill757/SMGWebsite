@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { FAQS } from '@/components/FAQSection';
 import { useLocation } from 'react-router-dom';
 import HeroSection from '@/components/HeroSection';
-import HomeAlertBar from '@/components/home/HomeAlertBar';
 import { SEO, getFAQSchema } from '@/lib/seo';
 
 // Everything below the hero is its own chunk so the first paint stays light.
@@ -36,7 +35,6 @@ const Index = () => {
       <SEO canonical="/" schema={[getFAQSchema(FAQS)]} />
       <main id="main">
         <HeroSection />
-        <HomeAlertBar />
         <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-hidden="true" />}>
           <HomeSections />
         </Suspense>

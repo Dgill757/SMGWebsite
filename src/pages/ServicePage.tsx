@@ -40,7 +40,7 @@ const ServicePage: React.FC = () => {
             <nav aria-label="Breadcrumb" className="text-sm text-white/60">
               <Link to="/" className="hover:text-white">Home</Link>
               <span aria-hidden="true"> / </span>
-              <Link to="/#what-we-build" className="hover:text-white">Services</Link>
+              <Link to="/what-we-build" className="hover:text-white">Services</Link>
             </nav>
             <p className="mt-6 font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">{service.division}</p>
             <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{service.title}</h1>

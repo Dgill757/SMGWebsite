@@ -39,11 +39,11 @@ export function AvaComparison() {
     <section
       id="ava-comparison"
       style={{
-        padding: '96px 24px',
+        padding: 'clamp(56px, 6vw, 84px) 24px',
         maxWidth: '1100px',
         margin: '0 auto'}}
     >
-      <div style={{ textAlign: 'center', marginBottom: '64px'}}>
+      <div style={{ textAlign: 'center', marginBottom: '40px'}}>
         <p
           style={{
             fontSize: '0.8125rem',

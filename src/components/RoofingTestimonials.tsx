@@ -144,7 +144,7 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
 
 export function RoofingTestimonials() {
   return (
-    <section style={{ padding: '80px 0', overflow: 'hidden'}}>
+    <section style={{ padding: 'clamp(56px, 6vw, 84px) 0', overflow: 'hidden'}}>
       <div style={{ textAlign: 'center', marginBottom: '48px', padding: '0 24px'}}>
         <p
           style={{

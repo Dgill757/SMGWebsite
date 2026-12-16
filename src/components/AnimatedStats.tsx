@@ -138,7 +138,7 @@ function AnimatedStatCard({ stat, delay }: { stat: StatItem; delay: number }) {
 
 export function AnimatedStats() {
   return (
-    <section style={{ padding: '80px 24px'}}>
+    <section style={{ padding: 'clamp(56px, 6vw, 84px) 24px'}}>
       <div style={{ maxWidth: '1100px', margin: '0 auto'}}>
         <p
           style={{

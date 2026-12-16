@@ -61,7 +61,7 @@ export function TrackRecord() {
     <section
       style={{
         position: 'relative',
-        padding: '80px 24px',
+        padding: 'clamp(56px, 6vw, 84px) 24px',
         borderTop: '1px solid rgba(0,217,245,0.07)',
         background: 'linear-gradient(180deg, rgba(0,217,245,0.025) 0%, transparent 100%)'}}
     >

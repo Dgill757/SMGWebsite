@@ -93,7 +93,7 @@ const UseCases: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="use-cases"
-      style={{ position: 'relative', background: 'transparent', padding: '7rem 0', overflow: 'hidden'}}
+      style={{ position: 'relative', background: 'transparent', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
     >
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
         <div style={{ position: 'absolute', width: 700, height: 700, top: -200, left: -200, background: 'radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 65%)', borderRadius: '50%'}} />
@@ -101,7 +101,7 @@ const UseCases: React.FC = () => {
       </div>
 
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
-        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
           <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.29)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
             Industry Solutions
           </div>

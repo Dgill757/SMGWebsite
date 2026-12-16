@@ -154,7 +154,7 @@ const HowAvaWorks: React.FC = () => {
     <section
       ref={sectionRef}
       id="how-ava-works"
-      style={{ position: 'relative', background: '#0B1426', padding: '7rem 0', overflow: 'hidden'}}
+      style={{ position: 'relative', background: '#0B1426', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
     >
       {/* BG glow */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
@@ -164,7 +164,7 @@ const HowAvaWorks: React.FC = () => {
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
           <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,217,245,0.08)', border: '1px solid rgba(0,217,245,0.2)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(255,255,255,0.88)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
             How Your Smart AI Works
           </div>

@@ -30,7 +30,7 @@ const VOICE = [
 ];
 
 const HowItWorks: React.FC = () => (
-  <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20 bg-summit-midnight py-20 text-white sm:py-24">
+  <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20 bg-summit-midnight py-14 text-white sm:py-16 lg:py-[84px]">
     <div className="mx-auto max-w-[1200px] px-5">
       <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">How it works</p>
       <h2 id="how-heading" className="mt-3 max-w-[720px] font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">

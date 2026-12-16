@@ -156,7 +156,7 @@ const DemoCallsSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="demo-calls"
-      style={{ position: 'relative', background: 'transparent', padding: '7rem 0', overflow: 'hidden'}}
+      style={{ position: 'relative', background: 'transparent', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
     >
       {/* BG glows */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
@@ -167,7 +167,7 @@ const DemoCallsSection: React.FC = () => {
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
           <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.112)', border: '1px solid rgba(0,102,255,0.31)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
             Real Demos
           </div>

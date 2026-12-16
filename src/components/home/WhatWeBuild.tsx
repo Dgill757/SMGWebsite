@@ -22,7 +22,7 @@ const DIVISIONS = [
 ];
 
 const WhatWeBuild: React.FC = () => (
-  <section id="what-we-build" aria-labelledby="build-heading" className="scroll-mt-20 bg-white py-20 text-summit-ink sm:py-28">
+  <section id="what-we-build" aria-labelledby="build-heading" className="scroll-mt-20 bg-white py-14 text-summit-ink sm:py-16 lg:py-[84px]">
     <div className="mx-auto max-w-[1200px] px-5">
       <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-blue">What we build</p>
       <h2 id="build-heading" className="mt-3 max-w-[820px] font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
