@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * useMouseLight — tracks the cursor position normalized to [-1, 1].
+ * useMouseLight, tracks the cursor position normalized to [-1, 1].
  *
  * Returns a ref (not state) so it never causes re-renders.
  * Cards can read posRef.current.x / .y inside event handlers to apply
  * radial-gradient lighting that follows the cursor.
  *
- * Safe on SSR / touch devices — values stay at {0, 0} when no pointer.
+ * Safe on SSR / touch devices, values stay at {0, 0} when no pointer.
  */
 export function useMouseLight() {
   const ref = useRef({ x: 0, y: 0 });

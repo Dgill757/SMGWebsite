@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface Wave {
   frequency: number;
@@ -10,203 +10,146 @@ interface Wave {
   glow: boolean;
 }
 
+// Palette: Cyan #00D9F5, Blue #0066FF, Indigo #1539E8, Platinum.
 const WAVES: Wave[] = [
-  { frequency: 0.0025, amplitude: 90, speed: 0.55, phase: 0,    color: 'rgba(0,217,255,0.10)', lineWidth: 1.5, glow: false },
-  { frequency: 0.0038, amplitude: 68, speed: 0.72, phase: 1.2,  color: 'rgba(0,217,255,0.22)', lineWidth: 1.5, glow: false },
-  { frequency: 0.0052, amplitude: 50, speed: 0.92, phase: 2.5,  color: 'rgba(0,217,255,0.55)', lineWidth: 2.0, glow: true  },
-  { frequency: 0.0068, amplitude: 34, speed: 1.15, phase: 0.8,  color: 'rgba(124,58,237,0.35)', lineWidth: 1.5, glow: false },
-  { frequency: 0.0085, amplitude: 22, speed: 1.40, phase: 3.8,  color: 'rgba(200,180,255,0.18)', lineWidth: 1.0, glow: false },
+  { frequency: 0.0025, amplitude: 70, speed: 0.5,  phase: 0,   color: 'rgba(0,102,255,0.20)',   lineWidth: 1.5, glow: false },
+  { frequency: 0.0038, amplitude: 54, speed: 0.68, phase: 1.2, color: 'rgba(0,217,245,0.20)',   lineWidth: 1.5, glow: false },
+  { frequency: 0.0052, amplitude: 40, speed: 0.86, phase: 2.5, color: 'rgba(0,217,245,0.60)',   lineWidth: 2,   glow: true  },
+  { frequency: 0.0068, amplitude: 28, speed: 1.1,  phase: 0.8, color: 'rgba(21,57,232,0.50)',   lineWidth: 1.5, glow: false },
+  { frequency: 0.0085, amplitude: 18, speed: 1.3,  phase: 3.8, color: 'rgba(245,247,250,0.14)', lineWidth: 1,   glow: false },
 ];
 
-export function AvaWaveform() {
-  const canvasRef    = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rafRef       = useRef(0);
-  const timeRef      = useRef(0);
-  const mouseRef     = useRef({ x: -999, y: -999, smoothX: -999, smoothY: -999 });
-  const spikeRef     = useRef({ active: false, intensity: 0, nextAt: Date.now() + 5000 });
+interface AvaWaveformProps {
+  /** Vertical position of the centre line as a fraction of the height. */
+  centerY?: number;
+  className?: string;
+}
 
-  const resize = useCallback(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = container.offsetWidth;
-    const h = container.offsetHeight;
-    canvas.width  = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width  = `${w}px`;
-    canvas.style.height = `${h}px`;
-    const ctx = canvas.getContext('2d');
-    if (ctx) ctx.scale(dpr, dpr);
-  }, []);
-
-  const drawWave = useCallback((
-    ctx: CanvasRenderingContext2D,
-    wave: Wave,
-    w: number,
-    h: number,
-    t: number,
-    mouseInfluence: number,
-    spikeMod: number
-  ) => {
-    const centerY = h * 0.5;
-    const amp = wave.amplitude * mouseInfluence * spikeMod;
-
-    ctx.beginPath();
-    for (let x = 0; x <= w; x += 2) {
-      const mx_ratio = mouseRef.current.smoothX / w;
-      const proximity = 1 - Math.abs((x / w) - mx_ratio) * 2;
-      const localAmp  = amp * (1 + Math.max(0, proximity) * 0.7);
-      const y = centerY + Math.sin(x * wave.frequency + t * wave.speed + wave.phase) * localAmp;
-      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-
-    if (wave.glow) {
-      ctx.shadowBlur  = 16;
-      ctx.shadowColor = '#00D9FF';
-    } else {
-      ctx.shadowBlur = 0;
-    }
-
-    ctx.strokeStyle = wave.color;
-    ctx.lineWidth   = wave.lineWidth;
-    ctx.stroke();
-    ctx.shadowBlur  = 0;
-  }, []);
+/**
+ * Voice waveform drawn on one canvas. No dependencies.
+ * - Runs only while on screen and while the tab is visible.
+ * - Respects prefers-reduced-motion (draws one still frame).
+ * - Pointer follows the whole window, so overlaying copy never blocks it.
+ * - A pulse every few seconds stands in for "a call just got answered".
+ */
+export function AvaWaveform({ centerY = 0.5, className }: AvaWaveformProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas    = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let t = 0;
     let visible = false;
+    let mouseX = -1;
+    let smoothX = -1;
+    let spike = 0;
+    let nextSpike = performance.now() + 3500;
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const cy = h * centerY;
+      const breathe = 0.85 + 0.15 * Math.sin(t * 0.45);
+      const pulse = 1 + spike * 1.6;
+      for (const wave of WAVES) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 3) {
+          const prox = smoothX >= 0 ? Math.max(0, 1 - Math.abs(x - smoothX) / (w * 0.45)) : 0;
+          const amp = wave.amplitude * breathe * pulse * (1 + prox * 0.6);
+          const y = cy + Math.sin(x * wave.frequency + t * wave.speed + wave.phase) * amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.shadowBlur = wave.glow ? 14 : 0;
+        ctx.shadowColor = '#00D9F5';
+        ctx.strokeStyle = wave.color;
+        ctx.lineWidth = wave.lineWidth;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = wrap.clientWidth;
+      h = wrap.clientHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const tick = (now: number) => {
+      t += 0.016;
+      if (mouseX >= 0) {
+        if (smoothX < 0) smoothX = mouseX;
+        smoothX += (mouseX - smoothX) * 0.06;
+      }
+      if (now > nextSpike) {
+        spike = 1;
+        nextSpike = now + 6000 + Math.random() * 3000;
+      }
+      if (spike > 0) spike = Math.max(0, spike - 0.02);
+      draw();
+      if (visible) raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!visible || reduced || document.hidden) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const r = wrap.getBoundingClientRect();
+      mouseX = e.clientX >= r.left && e.clientX <= r.right ? e.clientX - r.left : -1;
+    };
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else cancelAnimationFrame(raf);
+      },
+      { rootMargin: '100px' },
+    );
+    io.observe(wrap);
+
+    const onVisibility = () => (document.hidden ? cancelAnimationFrame(raf) : start());
+    document.addEventListener('visibilitychange', onVisibility);
+    if (!reduced && finePointer) window.addEventListener('pointermove', onMove, { passive: true });
 
     resize();
-    const obs = new ResizeObserver(resize);
-    obs.observe(container);
-
-    const onMove = (e: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      mouseRef.current.x = e.clientX - rect.left;
-      mouseRef.current.y = e.clientY - rect.top;
-    };
-    const onLeave = () => { mouseRef.current.x = -999; mouseRef.current.y = -999; };
-
-    if (!reduced) {
-      container.addEventListener('mousemove', onMove);
-      container.addEventListener('mouseleave', onLeave);
-    }
-
-    const tick = () => {
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const w = container.offsetWidth;
-      const h = container.offsetHeight;
-
-      timeRef.current += 0.016;
-      const t = timeRef.current;
-
-      // Smooth mouse lerp
-      mouseRef.current.smoothX += (mouseRef.current.x - mouseRef.current.smoothX) * 0.06;
-      mouseRef.current.smoothY += (mouseRef.current.y - mouseRef.current.smoothY) * 0.06;
-
-      // Breathing envelope
-      const breathe = 0.82 + 0.18 * Math.sin(t * 0.45);
-
-      // Mouse influence on amplitude
-      const mouseActive = mouseRef.current.x > 0;
-      const mY_ratio    = mouseActive ? mouseRef.current.smoothY / h : 0.5;
-      const mouseAmp    = mouseActive ? (1 + (1 - mY_ratio) * 0.55) : 1;
-      const influence   = breathe * mouseAmp;
-
-      // Spike system (simulates "incoming call answered")
-      const spike = spikeRef.current;
-      let spikeMod = 1;
-      if (!spike.active && Date.now() > spike.nextAt) {
-        spike.active    = true;
-        spike.intensity = 1;
-      }
-      if (spike.active) {
-        spikeMod         = 1 + spike.intensity * 2.2;
-        spike.intensity -= 0.045;
-        if (spike.intensity <= 0) {
-          spike.active = false;
-          spike.nextAt = Date.now() + 5000 + Math.random() * 4000;
-        }
-      }
-
-      // Clear
-      ctx.clearRect(0, 0, w, h);
-
-      // Draw waves back to front
-      WAVES.forEach(wave => drawWave(ctx, wave, w, h, t, influence, spikeMod));
-
-      // Center hairline accent
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.5);
-      ctx.lineTo(w, h * 0.5);
-      ctx.strokeStyle = 'rgba(0,217,255,0.07)';
-      ctx.lineWidth   = 1;
-      ctx.stroke();
-
-      if (visible) rafRef.current = requestAnimationFrame(tick);
-    };
-
-    // Hero scrolls out of view on a long homepage — stop the 5-wave sine
-    // computation (5 * ~600 points every frame) once it's no longer visible.
-    const io = new IntersectionObserver(([entry]) => {
-      const wasVisible = visible;
-      visible = entry.isIntersecting;
-      if (visible && !wasVisible) {
-        rafRef.current = requestAnimationFrame(tick);
-      } else if (!visible) {
-        cancelAnimationFrame(rafRef.current);
-      }
-    }, { rootMargin: '150px' });
-    io.observe(container);
 
     return () => {
-      obs.disconnect();
+      cancelAnimationFrame(raf);
+      ro.disconnect();
       io.disconnect();
-      container.removeEventListener('mousemove', onMove);
-      container.removeEventListener('mouseleave', onLeave);
-      cancelAnimationFrame(rafRef.current);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pointermove', onMove);
     };
-  }, [resize, drawWave]);
+  }, [centerY]);
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'auto',
-        cursor: 'crosshair',
-      }}
-    >
-      <canvas
-        ref={canvasRef}
-        style={{ display: 'block', width: '100%', height: '100%' }}
-      />
-      {/* Subtle radial glow behind the waveform center */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        background: `
-          radial-gradient(ellipse 70% 40% at 50% 50%,
-            rgba(0,217,255,0.04) 0%,
-            transparent 70%),
-          radial-gradient(ellipse 40% 60% at 75% 50%,
-            rgba(124,58,237,0.03) 0%,
-            transparent 65%)
-        `,
-        pointerEvents: 'none',
-      }} />
+    <div ref={wrapRef} aria-hidden="true" className={className} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      <canvas ref={canvasRef} style={{ display: 'block' }} />
     </div>
   );
 }
+
+export default AvaWaveform;

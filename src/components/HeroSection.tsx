@@ -1,361 +1,74 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React from 'react';
+import { Phone } from 'lucide-react';
 import { AvaWaveform } from '@/components/AvaWaveform';
-
-const SPOTLIGHT_R = 240;
+import { CallCard } from '@/components/home/CallDemo';
+import { BOOKING_LINKS, COMPANY, PROOF } from '@/data/company';
 
 const HeroSection: React.FC = () => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const heroRef      = useRef<HTMLDivElement>(null);
-
-  // ── Cursor spotlight reveal state (cyan "Ava answered" world beneath cursor) ──
-  const canvasRef  = useRef<HTMLCanvasElement>(null);
-  const revealRef  = useRef<HTMLDivElement>(null);
-  const spotMouseRef  = useRef({ x: -999, y: -999 });
-  const spotSmoothRef = useRef({ x: -999, y: -999 });
-  const spotRafRef    = useRef(0);
-
-  const sizeCanvas = useCallback(() => {
-    const c = canvasRef.current;
-    if (!c) return;
-    c.width  = window.innerWidth;
-    c.height = window.innerHeight;
-  }, []);
-
-  const spotlightTick = useCallback(() => {
-    const c = canvasRef.current;
-    const r = revealRef.current;
-    if (!c || !r) { spotRafRef.current = requestAnimationFrame(spotlightTick); return; }
-    const ctx = c.getContext('2d');
-    if (!ctx) { spotRafRef.current = requestAnimationFrame(spotlightTick); return; }
-
-    spotSmoothRef.current.x += (spotMouseRef.current.x - spotSmoothRef.current.x) * 0.09;
-    spotSmoothRef.current.y += (spotMouseRef.current.y - spotSmoothRef.current.y) * 0.09;
-
-    const { x, y } = spotSmoothRef.current;
-    ctx.clearRect(0, 0, c.width, c.height);
-
-    const grad = ctx.createRadialGradient(x, y, 0, x, y, SPOTLIGHT_R);
-    grad.addColorStop(0,    'rgba(255,255,255,1)');
-    grad.addColorStop(0.4,  'rgba(255,255,255,1)');
-    grad.addColorStop(0.65, 'rgba(255,255,255,0.72)');
-    grad.addColorStop(0.82, 'rgba(255,255,255,0.28)');
-    grad.addColorStop(0.94, 'rgba(255,255,255,0.06)');
-    grad.addColorStop(1,    'rgba(255,255,255,0)');
-
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(x, y, SPOTLIGHT_R, 0, Math.PI * 2);
-    ctx.fill();
-
-    const url = c.toDataURL();
-    r.style.maskImage       = `url(${url})`;
-    r.style.webkitMaskImage = `url(${url})`;
-    r.style.maskSize        = '100% 100%';
-    r.style.webkitMaskSize  = '100% 100%';
-
-    spotRafRef.current = requestAnimationFrame(spotlightTick);
-  }, []);
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    sizeCanvas();
-    window.addEventListener('resize', sizeCanvas);
-
-    const onMove = (e: MouseEvent) => {
-      spotMouseRef.current = { x: e.clientX, y: e.clientY };
-    };
-    const onLeave = () => { spotMouseRef.current = { x: -999, y: -999 }; };
-
-    if (!reduced) {
-      window.addEventListener('mousemove', onMove, { passive: true });
-      window.addEventListener('mouseleave', onLeave);
-      spotRafRef.current = requestAnimationFrame(spotlightTick);
-    }
-
-    return () => {
-      window.removeEventListener('resize', sizeCanvas);
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseleave', onLeave);
-      cancelAnimationFrame(spotRafRef.current);
-    };
-  }, [sizeCanvas, spotlightTick]);
-
-  // Track scroll to fade the scroll indicator as the section leaves viewport
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!heroRef.current) return;
-      const rect = heroRef.current.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, -rect.top / (window.innerHeight * 0.6)));
-      setScrollProgress(progress);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleTalkToAva = () => {
-    const section = document.getElementById('experience-ava');
-    if (section) section.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => {
-      const btn = document.querySelector('.wcw-state-container') as HTMLElement;
-      if (btn) btn.click();
-    }, 700);
-  };
-
-  const scrollToHowItWorks = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section
-      ref={heroRef}
-      className="hero-section-wrapper"
-      style={{
-        position: 'relative',
-        minHeight: '100vh',
-        background: '#000000',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingTop: 0,
-        paddingBottom: 0,
-      }}
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden bg-summit-midnight text-white"
     >
-      {/* ── Ava — abstract voice waveform, pure canvas, no Three.js ── */}
-      <AvaWaveform />
+      <AvaWaveform centerY={0.9} />
 
-      {/* Text protection gradient — dark-left fade so waveform doesn't bleed into copy */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 2,
-        background: 'linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.50) 28%, rgba(0,0,0,0.14) 52%, transparent 68%)',
-        pointerEvents: 'none',
-      }} />
-
-      {/* ── Cursor spotlight reveal: default state = dark "missed call", cursor reveals cyan "Ava answered" world ── */}
-      {/* Hidden mask-source canvas — never painted directly, only used to compute the reveal div's mask-image */}
-      <canvas
-        ref={canvasRef}
-        className="hero-spotlight-canvas"
-        aria-hidden="true"
+      {/* Brand mountain art sits low and quiet behind the copy */}
+      <img
+        src="/brand/mountain-banner.jpg"
+        alt=""
+        width={1600}
+        height={233}
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full select-none object-cover opacity-60"
       />
       <div
-        ref={revealRef}
-        className="hero-spotlight-reveal"
         aria-hidden="true"
-        style={{
-          background: `
-            radial-gradient(ellipse 60% 70% at 65% 45%,
-              rgba(0,217,255,0.14) 0%,
-              rgba(0,217,255,0.07) 40%,
-              transparent 75%),
-            radial-gradient(ellipse 40% 50% at 70% 38%,
-              rgba(124,58,237,0.10) 0%,
-              transparent 70%)
-          `,
-        }}
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,20,38,0.0)_55%,rgba(11,20,38,0.85)_100%)]"
       />
 
-      {/* ── Hero Content ── */}
-      <div style={{
-        position: 'relative',
-        zIndex: 10,
-        maxWidth: 1280,
-        width: '100%',
-        margin: '0 auto',
-        padding: '0 1.5rem',
-        paddingTop: '7rem',
-        paddingBottom: '6rem',
-      }}
-        className="hero-content"
-      >
-        <div style={{ flex: '1', minWidth: 0, maxWidth: 640 }}>
-          {/* Trust badge — liquid glass */}
-          <div
-            className="hero-fade glass"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              borderRadius: 999,
-              padding: '0.45rem 1.1rem',
-              marginBottom: '2rem',
-              animationDelay: '0s',
-            }}
-          >
-            <span style={{
-              width: 8, height: 8, borderRadius: '50%',
-              background: '#00D9FF',
-              boxShadow: '0 0 12px rgba(0,217,255,0.95)',
-              animation: 'pulse-glow 2.5s ease-in-out infinite',
-              display: 'inline-block',
-            }} />
-            <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'rgba(255,255,255,0.85)', letterSpacing: '0.04em' }}>
-              Trusted by 42+ Roofing Companies Across the US
-            </span>
-          </div>
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-10 px-5 pb-20 pt-[104px] lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-28 lg:pt-[132px]">
+        <div>
+          <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">
+            {COMPANY.divisionLine}
+          </p>
 
-          {/* Headline */}
           <h1
-            className="hero-rise"
-            style={{
-              animationDelay: '0.06s',
-              fontWeight: 900,
-              fontSize: 'clamp(2.6rem, 5.5vw, 4.8rem)',
-              lineHeight: 1.06,
-              letterSpacing: '-0.035em',
-              marginBottom: '1.5rem',
-              background: 'linear-gradient(135deg, #ffffff 0%, #ffffff 40%, #00D9FF 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>
-            Every Missed Call Is a Job Going to Your Competitor
+            id="hero-heading"
+            className="mt-4 font-display text-[34px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]"
+          >
+            We find where you lose calls, leads and cash. Then we fix it and keep it fixed.
           </h1>
 
-          {/* Sub-headline */}
-          <p
-            className="hero-rise"
-            style={{
-              animationDelay: '0.14s',
-              fontSize: 'clamp(1rem, 2vw, 1.2rem)',
-              lineHeight: 1.65,
-              color: 'rgba(255,255,255,0.62)',
-              marginBottom: '1.25rem',
-              maxWidth: 520,
-              fontWeight: 400,
-            }}>
-            Ava answers every call 24/7, books appointments automatically, follows up
-            with unsold estimates, reactivates old leads &mdash; and syncs everything
-            to your CRM. At a fraction of the cost of a receptionist.
+          <p className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/80 sm:text-lg">
+            We audit your phones, follow-up and CRM. We build the system that closes the leaks. Voice AI answers every
+            call 24/7 and books the job while you are on the roof.
           </p>
 
-          {/* Social proof line */}
-          <p
-            className="hero-rise"
-            style={{
-              animationDelay: '0.18s',
-              fontSize: '0.82rem',
-              fontStyle: 'italic',
-              color: 'rgba(0,217,255,0.75)',
-              margin: '0 0 24px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '7px',
-            }}>
-            🏆 Teo Roofing booked 582 appointments in 12 months.
-            That's $4.1M+ recovered from one AI receptionist.
-          </p>
-
-          {/* CTAs */}
-          <div
-            className="hero-rise"
-            style={{ animationDelay: '0.22s', display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}
-          >
-            <button
-              onClick={handleTalkToAva}
-              className="btn-primary hero-cta-pulse"
-              style={{ padding: '1rem 2.2rem', fontSize: '1rem' }}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={BOOKING_LINKS.book}
+              className="inline-flex items-center justify-center rounded-xl bg-summit-blue px-6 py-4 font-display text-base font-bold text-white shadow-[0_10px_30px_rgba(0,102,255,0.35)] transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>🎙️ Talk to Ava Now &mdash; It's Free</span>
-            </button>
-            <button
-              onClick={scrollToHowItWorks}
-              className="btn-outline glass"
-              style={{ padding: '1rem 2.2rem', fontSize: '1rem', border: 'none' }}
+              Book a 30 minute call
+            </a>
+            <a
+              href={COMPANY.phoneHref}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-summit-cyan px-6 py-[14px] font-display text-base font-bold text-summit-cyan transition-colors hover:bg-summit-cyan hover:text-summit-midnight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                See How It Works &rarr;</span>
-            </button>
+              <Phone size={18} aria-hidden="true" />
+              Hear it live: call {COMPANY.phone}
+            </a>
           </div>
 
-          {/* Trust pills — liquid glass */}
-          <div className="hero-fade" style={{ animationDelay: '0.34s', display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-            {['No credit card required', 'Live in 48–72 hours', 'Cancel anytime'].map((pill) => (
-              <span key={pill} className="glass" style={{
-                fontSize: '0.78rem',
-                color: 'rgba(255,255,255,0.5)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                fontWeight: 500,
-                padding: '5px 14px',
-                borderRadius: 999,
-              }}>
-                <span style={{ color: '#00D9FF' }}>✓</span>{pill}
-              </span>
-            ))}
-          </div>
-
-          {/* Feature Pills */}
-          <div className="hero-fade" style={{ animationDelay: '0.4s', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            {[
-              'Never Miss a Call',
-              'Auto Scheduling',
-              '24/7 Lead Capture',
-              'Billing & Invoicing',
-            ].map((feat) => (
-              <div key={feat} style={{
-                display: 'inline-flex', alignItems: 'center', gap: '0.45rem',
-                padding: '0.5rem 1rem',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                borderRadius: 999,
-                fontSize: '0.8rem',
-                color: 'rgba(255,255,255,0.75)',
-                fontWeight: 500,
-              }}>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00D9FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                {feat}
-              </div>
-            ))}
-          </div>
-
-          {/* Cursor hint — invites the spotlight discovery interaction */}
-          <p className="hero-fade" style={{
-            animationDelay: '1.2s',
-            fontSize: '0.68rem',
-            color: 'rgba(255,255,255,0.2)',
-            marginTop: '1.5rem',
-            letterSpacing: '0.08em',
-            fontStyle: 'italic',
-          }}>
-            ↖ Move your cursor through the wave — watch Ava's signal respond
+          <p className="mt-6 max-w-[520px] text-sm leading-relaxed text-white/70">
+            Built from work with {PROOF.companies} roofing and service companies.{' '}
+            <span className="text-white/90">Remote setup. No on-site visit.</span>
           </p>
         </div>
-      </div>
 
-      {/* ── Scroll Indicator ── */}
-      <div style={{
-        position: 'absolute',
-        bottom: '2.5rem',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        zIndex: 11,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '0.5rem',
-        opacity: Math.max(0, 1 - scrollProgress * 3),
-        transition: 'opacity 0.2s',
-      }}>
-        <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 500 }}>
-          Scroll to explore
-        </span>
-        <div style={{
-          width: 24, height: 38, borderRadius: 12,
-          border: '1.5px solid rgba(255,255,255,0.18)',
-          display: 'flex', justifyContent: 'center', paddingTop: '0.4rem',
-        }}>
-          <div style={{
-            width: 4, height: 8, borderRadius: 2, background: 'rgba(255,255,255,0.5)',
-            animation: 'float-y 1.5s ease-in-out infinite',
-          }} />
+        <div className="lg:justify-self-end lg:w-full lg:max-w-[440px]">
+          <CallCard />
         </div>
       </div>
     </section>
