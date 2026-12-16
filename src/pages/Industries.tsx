@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useInView } from "framer-motion";
 import { Wrench, Home, Building2, Scale, Car, Calculator, Scissors, Headphones, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO, getOrganizationSchema } from '@/lib/seo';
+import { SEO } from '@/lib/seo';
 import { getIndustryName } from '@/data/industryStats';
 
 function FadeUp({ children, delay = 0, className = '' }: {
@@ -31,7 +31,7 @@ const Industries = () => {
     {
       icon: <Wrench className="w-6 h-6" />,
       title: "AI Voice Assistant for Home Services",
-      description: "Our AI receptionist for home services (plumbing, HVAC, roofing, remodeling) captures every call, qualifies leads, and books jobs 24/7—never miss another opportunity.",
+      description: "Our AI receptionist for home services (plumbing, HVAC, roofing, remodeling) captures every call, qualifies leads, and books jobs 24/7, never miss another opportunity.",
       link: "/industries/home-services"
     },
     {
@@ -43,7 +43,7 @@ const Industries = () => {
     {
       icon: <Building2 className="w-6 h-6" />,
       title: "AI Voice Assistant for Healthcare Practices",
-      description: "No more IVR—24/7 human-like patient support answers questions, schedules appointments, and handles routine inquiries without frustrating phone trees.",
+      description: "No more IVR, 24/7 human-like patient support answers questions, schedules appointments, and handles routine inquiries without frustrating phone trees.",
       link: "/industries/healthcare"
     },
     {
@@ -97,8 +97,8 @@ const Industries = () => {
   return (
     <>
       <SEO
-        title="Industries We Service | AI Voice Assistant Solutions by Industry | SummitVoiceAI"
-        description="From Home Services to Healthcare and Law Firms, SummitVoiceAI's AI receptionist captures calls 24/7, qualifies leads, and books appointments for every industry—get ahead of competitors with our voice AI technology."
+        title="Who We Serve | Summit Voice AI, a division of Summit Systems"
+        description="Summit Voice AI starts with roofing and home service companies. The same missed call and slow follow-up problem shows up in other businesses that run on inbound calls."
         keywords={[
           "industry-specific AI voice assistant",
           "voice AI for home services",
@@ -111,26 +111,17 @@ const Industries = () => {
           "industry voice solutions"
         ]}
         canonical="/industries"
-        schema={[getOrganizationSchema(), industriesSchema]}
+        schema={[industriesSchema]}
       />
 
       <div className="pt-28 pb-20 bg-background">
         <div className="container mx-auto px-4">
-          <h1 className="heading-lg text-center mb-4">
-            <span style={{
-              background: 'linear-gradient(135deg, #00D9FF, #7C3AED)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              color: '#00D9FF'
-            }}>Industries We Service</span> with <span className="text-white">Voice AI Solutions</span>
-          </h1>
+          <h1 className="heading-lg text-center mb-4 font-display text-white">Who we serve</h1>
           <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
-            Don't be the last in your industry to adopt AI—your competitors will all be on it in 5 years. Get ahead today with SummitVoiceAI.
-          </p>
+            We started with roofing. The same problem shows up in every business that lives on inbound calls: missed calls, slow follow-up and leads that go cold. Pick your trade to see how we would set it up.</p>
         </div>
 
-        <section className="py-20 bg-background" style={{ position: 'relative', overflow: 'hidden' }}>
+        <section className="pb-12 bg-background" style={{ position: 'relative', overflow: 'hidden' }}>
           <div className="container mx-auto px-4" style={{ position: 'relative' }}>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {industries.map((industry, index) => (
@@ -141,7 +132,7 @@ const Industries = () => {
                 >
                   <div
                     className="inline-flex items-center justify-center w-12 h-12 mb-4 rounded-lg text-white shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #00D9FF, #7C3AED)', position: 'relative', zIndex: 1 }}
+                    style={{ background: 'linear-gradient(135deg, #00D9F5, #0066FF)', position: 'relative', zIndex: 1 }}
                   >
                     {industry.icon}
                   </div>
@@ -154,7 +145,7 @@ const Industries = () => {
                   <Link
                     to={industry.link}
                     className="inline-flex items-center font-bold text-white px-4 py-2 rounded-lg hover:scale-105 transition-transform shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #00D9FF, #7C3AED)', position: 'relative', zIndex: 1 }}
+                    style={{ background: 'linear-gradient(135deg, #00D9F5, #0066FF)', position: 'relative', zIndex: 1 }}
                     onClick={() => window.scrollTo(0, 0)}
                   >
                     Learn More <ChevronRight className="w-4 h-4 ml-1" />

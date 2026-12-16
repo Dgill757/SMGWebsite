@@ -9,14 +9,14 @@ interface IndustryIntroCardProps {
 }
 
 /**
- * Premium industry intro card — replaces the plain bg-muted text box
+ * Premium industry intro card, replaces the plain bg-muted text box
  * on every /industries/:slug page. Pass the industry's description text
  * and (optionally) its icon.
  */
 const IndustryIntroCard: React.FC<IndustryIntroCardProps> = ({
   description,
   icon,
-  accent = '#00D9FF',
+  accent = '#00D9F5',
 }) => {
   return (
     <div
@@ -26,7 +26,7 @@ const IndustryIntroCard: React.FC<IndustryIntroCardProps> = ({
         margin: '4rem auto 0',
         borderRadius: 22,
         padding: '0.15rem',               // gradient border trick
-        background: `linear-gradient(135deg, ${accent}55, rgba(124,58,237,0.35), rgba(255,255,255,0.06))`,
+        background: `linear-gradient(135deg, ${accent}55, rgba(0,102,255,0.35), rgba(255,255,255,0.06))`,
         boxShadow: `0 0 0 1px ${accent}18, 0 24px 60px rgba(0,0,0,0.45), 0 0 40px ${accent}10`,
       }}
     >
@@ -46,7 +46,7 @@ const IndustryIntroCard: React.FC<IndustryIntroCardProps> = ({
             position: 'absolute',
             top: 0, left: 0, right: 0,
             height: 2,
-            background: `linear-gradient(90deg, ${accent}, #7C3AED, transparent)`,
+            background: `linear-gradient(90deg, ${accent}, #0066FF, transparent)`,
           }}
         />
 
@@ -115,7 +115,7 @@ const IndustryIntroCard: React.FC<IndustryIntroCardProps> = ({
 
         {/* Bottom decorative dots row */}
         <div style={{ display: 'flex', gap: 6, marginTop: '1.75rem', alignItems: 'center' }}>
-          {[accent, '#7C3AED', 'rgba(255,255,255,0.2)'].map((c, i) => (
+          {[accent, '#0066FF', 'rgba(255,255,255,0.2)'].map((c, i) => (
             <div key={i} style={{ width: i === 2 ? 24 : 6, height: 6, borderRadius: 3, background: c, opacity: i === 2 ? 0.5 : 1 }} />
           ))}
         </div>

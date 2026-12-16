@@ -1,78 +1,37 @@
-
 import React from 'react';
-import { Calendar, PhoneCall, Calculator } from 'lucide-react';
-
-const CALENDLY = 'https://link.dlgsolution.com/widget/bookings/summitvoiceai';
+import { Phone } from 'lucide-react';
+import { COMPANY, BOOKING_LINKS } from '@/data/company';
 
 interface CtaSectionProps {
-  setCalendarOpen?: (open: boolean) => void;
   heading?: string;
   subheading?: string;
   buttonText?: string;
 }
 
 const CtaSection = ({
-  heading = "Ready to Transform Your Business?",
-  subheading = "Take the first step toward never missing another opportunity. Schedule your free consultation or request a personalized demo today.",
-  buttonText
+  heading = 'Find out where you are losing calls.',
+  subheading = 'Book a 30 minute call. We look at how your calls and leads are handled today and tell you what we would fix first.',
+  buttonText = 'Book a 30 minute call',
 }: CtaSectionProps) => {
   return (
-    <section className="py-20" style={{ background: 'linear-gradient(180deg, rgba(0,217,255,0.10), rgba(124,58,237,0.10))' }}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6">
-            {heading}
-          </h2>
-          <p className="text-lg text-muted-foreground mb-10 max-w-2xl mx-auto">
-            {subheading}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass card-hover-lift rounded-xl p-6 flex flex-col">
-              <div className="mx-auto mb-4 p-3 rounded-full" style={{ background: 'rgba(0,217,255,0.1)' }}>
-                <Calendar className="h-6 w-6" style={{ color: '#00D9FF' }} />
-              </div>
-              <h3 className="font-semibold text-lg mb-2 text-white">Schedule Consultation</h3>
-              <p className="text-sm text-white/70 mb-6">Book a 30-minute call with our solutions team</p>
-              <a
-                href={CALENDLY}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-auto btn-primary w-full text-center"
-                style={{ textDecoration: 'none' }}
-              >
-                Book Now
-              </a>
-            </div>
-
-            <div className="glass card-hover-lift rounded-xl p-6 flex flex-col">
-              <div className="mx-auto mb-4 p-3 rounded-full" style={{ background: 'rgba(0,217,255,0.1)' }}>
-                <PhoneCall className="h-6 w-6" style={{ color: '#00D9FF' }} />
-              </div>
-              <h3 className="font-semibold text-lg mb-2 text-white">Request Demo</h3>
-              <p className="text-sm text-white/70 mb-6">See our AI in action with a personalized demo</p>
-              <a
-                href={CALENDLY}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="mt-auto btn-primary w-full text-center"
-                style={{ textDecoration: 'none' }}
-              >
-                {buttonText || 'Get Demo'}
-              </a>
-            </div>
-
-            <div className="glass card-hover-lift rounded-xl p-6 flex flex-col">
-              <div className="mx-auto mb-4 p-3 rounded-full" style={{ background: 'rgba(0,217,255,0.1)' }}>
-                <Calculator className="h-6 w-6" style={{ color: '#00D9FF' }} />
-              </div>
-              <h3 className="font-semibold text-lg mb-2 text-white">Calculate ROI</h3>
-              <p className="text-sm text-white/70 mb-6">See how much you can save with SummitVoiceAI</p>
-              <a href="#roi-calculator" className="mt-auto btn-outline w-full text-center">
-                Calculate Now
-              </a>
-            </div>
-          </div>
+    <section className="bg-summit-midnight py-16 sm:py-20">
+      <div className="mx-auto max-w-3xl px-5 text-center">
+        <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">{heading}</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-white/80">{subheading}</p>
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <a
+            href={BOOKING_LINKS.book}
+            className="inline-flex min-h-[52px] items-center justify-center rounded-lg bg-summit-blue px-6 text-base font-semibold text-white transition-colors hover:bg-[#0058dd]"
+          >
+            {buttonText}
+          </a>
+          <a
+            href={COMPANY.phoneHref}
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg border border-summit-cyan px-6 text-base font-semibold text-summit-cyan transition-colors hover:bg-summit-cyan/10"
+          >
+            <Phone size={18} aria-hidden="true" />
+            Hear it live: call {COMPANY.phone}
+          </a>
         </div>
       </div>
     </section>

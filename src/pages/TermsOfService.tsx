@@ -1,131 +1,105 @@
-
 import React from 'react';
 import PolicyLayout from '@/components/PolicyLayout';
+import { COMPANY } from '@/data/company';
 
-const TermsOfService: React.FC = () => {
-  return (
-    <PolicyLayout title="Terms of Service">
-      <p className="text-lg text-muted-foreground mb-6">
-        Last Updated: July 17, 2025
-      </p>
-      
-      <p className="mb-6">
-        This Agreement ("Agreement") is entered into by and between Summit AI, a division of Summit Marketing Group operating in Frederick, MD ("Provider"), and the individual or entity ("Customer") accessing or using the Provider's services ("Services"). By accessing or using the Services, Customer acknowledges that they have read, understood, and agree to be bound by this Agreement.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">1. Definitions</h2>
-      <p className="mb-4">
-        <strong>Services:</strong> AI-powered automation tools, smart website integrations, AI voice assistant functionality, CRM automation, lead qualification systems, and other digital solutions provided by Summit AI.
-      </p>
-      <p className="mb-4">
-        <strong>Customer Content:</strong> All data, input, leads, and business information submitted or integrated by the Customer into the Services.
-      </p>
-      <p className="mb-6">
-        <strong>Subscription Period:</strong> The recurring term (monthly or annually) during which Customer pays for and receives access to the Services.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">2. Access and Use of Services</h2>
-      <p className="mb-4">
-        2.1 Provider grants Customer a non-exclusive, non-transferable, revocable right to access and use the Services during the Subscription Period.
-      </p>
-      <p className="mb-4">
-        2.2 Customer agrees to:
-      </p>
-      <ul className="list-disc pl-6 mb-4">
-        <li>Use the Services in compliance with applicable laws.</li>
-        <li>Not use the Services to engage in unlawful or harmful activities.</li>
-      </ul>
-      
-      <p className="mb-4">
-        2.3 Customer agrees not to:
-      </p>
-      <ul className="list-disc pl-6 mb-6">
-        <li>Copy, modify, or reverse-engineer the Services.</li>
-        <li>Resell, sublicense, or lease the Services to third parties.</li>
-        <li>Upload or transmit harmful, infringing, or deceptive content.</li>
-      </ul>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">3. Intellectual Property</h2>
-      <p className="mb-4">
-        3.1 Provider retains full ownership of all intellectual property associated with the Services, including software, automation systems, AI voice agents, and all related technologies.
-      </p>
-      <p className="mb-6">
-        3.2 Customer retains ownership of all Customer Content and data used within the Services.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">4. Data Privacy & Security</h2>
-      <p className="mb-4">
-        4.1 Summit AI does not sell, share, or distribute Customer data with any third party, except as required to deliver the core Services (e.g., CRM syncing, call transcriptions initiated by Customer).
-      </p>
-      <p className="mb-4">
-        4.2 Any use of data is solely for the purpose of operating, maintaining, and improving the Services delivered to the Customer.
-      </p>
-      <p className="mb-6">
-        4.3 Summit AI complies with standard data protection and security best practices. See our Privacy Policy for full details.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Fees & Payments</h2>
-      <p className="mb-4">
-        5.1 Customer agrees to pay the applicable fees for the Services as outlined in the pricing plans or written agreement.
-      </p>
-      <p className="mb-4">
-        5.2 All fees are billed in advance and non-refundable unless otherwise agreed.
-      </p>
-      <p className="mb-4">
-        5.3 Provider may update pricing with 30-day prior notice. New rates apply at the start of the next billing cycle.
-      </p>
-      <p className="mb-6">
-        5.4 Customer is responsible for all taxes, excluding Provider's income taxes.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">6. Term & Termination</h2>
-      <p className="mb-4">
-        6.1 This Agreement begins on the signup or onboarding date and continues until terminated by either party.
-      </p>
-      <p className="mb-4">
-        6.2 Customer may cancel the subscription at any time. Cancellation will take effect at the end of the current billing cycle.
-      </p>
-      <p className="mb-6">
-        6.3 Upon termination, Customer access to the Services will be revoked, and all associated content will be removed from active systems.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">7. Warranty Disclaimer</h2>
-      <p className="mb-6">
-        7.1 The Services are provided "as is" and "as available." Summit AI makes no guarantees regarding uptime, specific outcomes, or suitability for Customer's intended use.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">8. Limitation of Liability</h2>
-      <p className="mb-4">
-        8.1 Summit AI shall not be liable for indirect, incidental, or consequential damages arising from use of the Services.
-      </p>
-      <p className="mb-6">
-        8.2 Maximum liability is limited to the total amount paid by Customer in the preceding 12 months.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">9. Governing Law & Dispute Resolution</h2>
-      <p className="mb-4">
-        9.1 This Agreement shall be governed by the laws of the State of Maryland, without regard to its conflict of laws principles.
-      </p>
-      <p className="mb-6">
-        9.2 Any disputes shall be resolved by binding arbitration in Frederick, MD or in state or federal court located in Maryland.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">10. Miscellaneous</h2>
-      <p className="mb-4">
-        10.1 This Agreement represents the full understanding between the parties.
-      </p>
-      <p className="mb-4">
-        10.2 Provider may revise this Agreement at any time by updating its website or notifying Customers via email.
-      </p>
-      <p className="mb-6">
-        10.3 If any provision of this Agreement is deemed invalid or unenforceable, the remainder shall remain in full force and effect.
-      </p>
-      
-      <p className="italic">
-        By using the Services provided by Summit AI, the Customer agrees to all terms outlined above.
-      </p>
-    </PolicyLayout>
-  );
-};
+const TermsOfService: React.FC = () => (
+  <PolicyLayout
+    title="Terms of Service"
+    path="/terms-of-service"
+    description="The terms that apply when you use the services of Summit Systems, including Summit Voice AI."
+  >
+    <p>
+      These terms are between {COMPANY.legalEntity} ("Summit", "we", "us") and the person or company using our services
+      ("Customer", "you"). Summit Systems is the umbrella brand. Its divisions are Summit Marketing Group, Summit Voice AI
+      and Summit Estimates. This website is the Summit Voice AI division.
+    </p>
+    <p>
+      <strong>The signed agreement controls.</strong> If you sign a Master Services Agreement or an Order Form with us and
+      it conflicts with this page, the signed agreement wins.
+    </p>
+
+    <h2>1. Services and the Order Form</h2>
+    <p>
+      The services you buy, and their prices, are defined in a signed Order Form. Anything not listed in the Order Form is
+      not included. Work outside the Order Form is quoted to you in writing before we start it.
+    </p>
+
+    <h2>2. Using the services</h2>
+    <p>You agree to:</p>
+    <ul>
+      <li>Use the services in line with applicable law, including rules on calling, texting and recording.</li>
+      <li>Give us accurate information and the access we need to do the work.</li>
+      <li>Get any consent required from your own customers and leads before we contact them for you.</li>
+    </ul>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Copy, modify or reverse-engineer the services.</li>
+      <li>Resell, sublicense or lease the services to others.</li>
+      <li>Use the services for unlawful, harmful or deceptive purposes.</li>
+    </ul>
+
+    <h2>3. Ownership</h2>
+    <p>
+      We keep ownership of our software, automation systems, templates, AI configurations and related know-how. You keep
+      ownership of your customer data and business content that you put into the services.
+    </p>
+
+    <h2>4. Data</h2>
+    <p>
+      We use your data to run, support and improve the services we deliver to you. We share it only with service providers
+      we need to deliver the work, such as phone, texting, email, calendar and CRM platforms. See our Privacy Policy for
+      details.
+    </p>
+
+    <h2>5. Fees and payment</h2>
+    <ul>
+      <li>Setup fees are due at signing unless your Order Form says otherwise.</li>
+      <li>Monthly fees are billed in advance.</li>
+      <li>If a payment fails, we retry it and tell you before anything is paused.</li>
+      <li>Fees are non-refundable unless your Order Form says otherwise.</li>
+      <li>You are responsible for taxes, other than our income taxes.</li>
+    </ul>
+
+    <h2>6. Term and cancellation</h2>
+    <p>
+      The agreement starts on the date you sign and runs for the term in your Order Form. Cancellation terms are in your
+      Order Form. When the agreement ends, we turn off the services and remove your content from our active systems.
+    </p>
+
+    <h2>7. Guarantees and disclaimers</h2>
+    <p>
+      Except for any guarantee written in your Order Form, Summit does not guarantee any number of calls answered, leads,
+      booked appointments, jobs, revenue, rankings or profit. A guarantee in your Order Form is the only guarantee and
+      applies on the terms written there. AI systems can make mistakes, and we fix issues we are told about.
+    </p>
+
+    <h2>8. Limit of liability</h2>
+    <p>
+      Summit is not liable for indirect, incidental or consequential damages, or for lost profits. Our total liability is
+      limited to the fees you paid in the 12 months before the claim.
+    </p>
+
+    <h2>9. Governing law and disputes</h2>
+    <p>
+      Maryland law governs these terms, without regard to its conflict of laws rules. Disputes are resolved by binding
+      arbitration in Frederick, MD, or in a state or federal court located in Maryland.
+    </p>
+
+    <h2>10. General</h2>
+    <p>
+      These terms and your signed agreement are the full understanding between us. We may update this page by posting a new
+      version. If a part of these terms is found unenforceable, the rest still applies.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      {COMPANY.founder}, {COMPANY.founderTitle}
+      <br />
+      <a href={COMPANY.emailHref}>{COMPANY.email}</a> | <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+      <br />
+      {COMPANY.address.line}
+    </p>
+  </PolicyLayout>
+);
 
 export default TermsOfService;

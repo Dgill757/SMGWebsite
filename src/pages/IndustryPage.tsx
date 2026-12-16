@@ -6,14 +6,11 @@ import { toast } from '@/hooks/use-toast';
 
 import ProblemStatementSection from '@/components/industry/ProblemStatementSection';
 import SolutionBenefitsSection from '@/components/industry/SolutionBenefitsSection';
-import CostComparisonSection from '@/components/industry/CostComparisonSection';
 import UseCaseExamplesSection from '@/components/industry/UseCaseExamplesSection';
-import IndustryTestimonial from '@/components/industry/IndustryTestimonial';
 import IndustryFAQSection from '@/components/industry/IndustryFAQSection';
 import CtaSection from '@/components/industry/CtaSection';
-import IndustryStatsSection from '@/components/industry/IndustryStatsSection';
 import IndustryIntroCard from '@/components/industry/IndustryIntroCard';
-import { getIndustryStats, getIndustryName } from '@/data/industryStats';
+import { getIndustryName } from '@/data/industryStats';
 
 // Define the interface for use case steps
 interface UseCaseStep {
@@ -35,9 +32,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Healthcare</span>: <span className='text-gradient'>Transforming Patient Experience</span>",
     subheading: "Eliminate frustrating IVR systems and missed calls while improving CAHPS scores and patient satisfaction",
     icon: <Building2 className="w-12 h-12" />,
-    description: "Healthcare practices face unique challenges with high call volumes, complex scheduling needs, and after-hours emergencies. SummitVoiceAI for Healthcare delivers 24/7 patient support that understands medical terminology, handles appointment scheduling, and ensures no patient call goes unanswered.",
-    metaTitle: "AI Voice Assistant for Healthcare | 24/7 Patient Support | SummitVoiceAI",
-    metaDescription: "Transform patient experience with SummitVoiceAI's healthcare voice assistant. Schedule appointments, screen patients, and improve CAHPS scores with 24/7 AI receptionist designed for medical practices.",
+    description: "Healthcare practices face unique challenges with high call volumes, complex scheduling needs, and after-hours emergencies. Summit Voice AI for Healthcare delivers 24/7 patient support that understands medical terminology, handles appointment scheduling, and ensures no patient call goes unanswered.",
+    metaTitle: "AI Voice Assistant for Healthcare | 24/7 Patient Support | Summit Voice AI",
+    metaDescription: "Transform patient experience with Summit Voice AI's healthcare voice assistant. Schedule appointments, screen patients, and improve CAHPS scores with 24/7 AI receptionist designed for medical practices.",
     problems: [
       {
         title: "High Call Abandonment During Peak Hours",
@@ -70,7 +67,7 @@ const industriesData = {
       "Intelligent appointment scheduling that considers provider availability, reason for visit, and patient preferences",
       "Automated appointment reminders that reduce no-show rates by up to 30%",
       "Patient symptom screening to prioritize urgent cases and prepare providers",
-      "Documentation of all calls for quality assurance and HIPAA compliance",
+      "Call recordings and transcripts you can review for quality",
       "Integration with major EHR/EMR systems for seamless workflow",
       "Multi-language support to serve diverse patient populations"
     ],
@@ -219,16 +216,16 @@ const industriesData = {
     },
     faqs: [
       {
-        question: "Is SummitVoiceAI HIPAA compliant?",
-        answer: "Yes, SummitVoiceAI is fully HIPAA compliant. We maintain strict data security protocols, regularly conduct security audits, and have signed Business Associate Agreements (BAAs) with all our healthcare clients. All patient data is encrypted both in transit and at rest, and our systems are designed with privacy and compliance as top priorities."
+        question: "Does Summit Voice AI make us HIPAA compliant?",
+        answer: "We do not claim HIPAA certification, and we do not sign Business Associate Agreements as a standard part of our service. If your practice handles protected health information on calls, talk to us before anything is built so we can tell you plainly what we can and cannot do. Your own compliance obligations stay with your practice."
       },
       {
         question: "How does the AI handle complex medical terminology?",
         answer: "Our AI is specifically trained on medical vocabulary and healthcare scenarios. It recognizes thousands of medical terms, conditions, specialties, and procedure names. For unusual or highly specialized terminology it doesn't recognize, the system is designed to gracefully handle the interaction and ensure accurate information gathering without confusion."
       },
       {
-        question: "Can SummitVoiceAI integrate with our existing EMR/EHR system?",
-        answer: "Yes, we offer integration with major EMR/EHR systems including Epic, Cerner, Allscripts, athenahealth, eClinicalWorks, NextGen, and many others. We have a dedicated integration team that handles the technical aspects of connecting our system with your existing software for seamless operation and data exchange."
+        question: "Can Summit Voice AI integrate with our existing EMR/EHR system?",
+        answer: "Integrations are scoped case by case and written into the Order Form. Tell us which scheduling or records system you use on the call and we will say plainly whether we can connect to it. Anything not listed in the Order Form is not included."
       },
       {
         question: "How does the AI assistant handle emergency situations?",
@@ -244,7 +241,7 @@ const industriesData = {
       },
       {
         question: "Will the AI assistant work with our multi-location practice?",
-        answer: "Yes, SummitVoiceAI is designed to support healthcare practices with multiple locations. The system can route calls to the appropriate location, schedule appointments at specific locations based on availability and patient preference, and maintain distinct scheduling rules for each location while providing a unified patient experience."
+        answer: "Yes, Summit Voice AI is designed to support healthcare practices with multiple locations. The system can route calls to the appropriate location, schedule appointments at specific locations based on availability and patient preference, and maintain distinct scheduling rules for each location while providing a unified patient experience."
       }
     ]
   },
@@ -252,9 +249,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Home Services</span>: <span className='text-gradient'>Never Miss Another Call</span>",
     subheading: "Transform how your service business handles calls, schedules appointments, and captures emergency jobs 24/7",
     icon: <Wrench className="w-12 h-12" />,
-    description: "Home service businesses face unique communication challenges with technicians in the field and a constant stream of urgent service requests. SummitVoiceAI for Home Services gives plumbers, electricians, HVAC specialists and other contractors a sophisticated AI receptionist that handles calls, qualifies leads, and schedules appointments around the clock.",
-    metaTitle: "AI Voice Assistant for Home Services | 24/7 Call Management | SummitVoiceAI",
-    metaDescription: "Never miss another service call! SummitVoiceAI handles emergency requests, schedules appointments, and qualifies leads 24/7 for plumbers, HVAC, electricians, and contractors.",
+    description: "Home service businesses face unique communication challenges with technicians in the field and a constant stream of urgent service requests. Summit Voice AI for Home Services gives plumbers, electricians, HVAC specialists and other contractors a sophisticated AI receptionist that handles calls, qualifies leads, and schedules appointments around the clock.",
+    metaTitle: "AI Voice Assistant for Home Services | 24/7 Call Management | Summit Voice AI",
+    metaDescription: "Never miss another service call! Summit Voice AI handles emergency requests, schedules appointments, and qualifies leads 24/7 for plumbers, HVAC, electricians, and contractors.",
     problems: [
       {
         title: "Missed Emergency Service Calls After Hours",
@@ -427,7 +424,7 @@ const industriesData = {
       role: "Owner",
       companyName: "Turner Plumbing & Heating",
       image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80",
-      quote: "Our HVAC company was missing at least 5 emergency calls per day after hours. With SummitVoiceAI, we're capturing those high-value service calls and have increased revenue by 38% in just two months. The system paid for itself in the first week.",
+      quote: "Our HVAC company was missing at least 5 emergency calls per day after hours. With Summit Voice AI, we're capturing those high-value service calls and have increased revenue by 38% in just two months. The system paid for itself in the first week.",
       metrics: [
         { label: "Increase in Revenue", value: "38%" },
         { label: "Emergency Calls Captured", value: "100%" },
@@ -440,7 +437,7 @@ const industriesData = {
         answer: "Our AI receptionist dispatches emergency service calls within 60 seconds of the call ending. It immediately notifies your on-call technician through your preferred communication channel (text, app notification, or email). For urgent situations, the system can be configured to escalate using multiple notification methods to ensure the fastest possible response time."
       },
       {
-        question: "Can SummitVoiceAI integrate with our existing field service management software?",
+        question: "Can Summit Voice AI integrate with our existing field service management software?",
         answer: "Yes, we offer seamless integration with all major field service management platforms including ServiceTitan, housecall Pro, Service Fusion, Jobber, and many others. Our integration capabilities allow for two-way sync of appointment data, customer information, and service history. We also offer a REST API for custom integrations with proprietary systems."
       },
       {
@@ -460,7 +457,7 @@ const industriesData = {
         answer: "Our AI integrates with your actual scheduling system in real-time, ensuring it always has the most current availability information. It considers technician specialties, service zones, job duration estimates, and travel time between appointments to optimize scheduling. The system also maintains buffer times between appointments based on your preferences to accommodate jobs that may run longer than expected."
       },
       {
-        question: "Can SummitVoiceAI help with follow-up and customer satisfaction surveys?",
+        question: "Can Summit Voice AI help with follow-up and customer satisfaction surveys?",
         answer: "Absolutely! The system can automatically follow up after service appointments with satisfaction surveys via text or email. It can also schedule routine maintenance reminders and seasonal service promotions. All customer feedback is logged, categorized, and flagged if immediate attention is needed, helping you maintain high customer satisfaction and address any issues promptly."
       }
     ]
@@ -469,9 +466,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Real Estate</span>: <span className='text-gradient'>Never Miss Another Lead</span>",
     subheading: "Capture inquiries 24/7, qualify buyers and sellers, and schedule showings while you're with clients",
     icon: <Home className="w-12 h-12" />,
-    description: "Real estate professionals juggle client meetings, showings, and constant inquiries—often missing valuable leads when unavailable. SummitVoiceAI for Real Estate captures every call, qualifies prospects, schedules showings, and delivers property information 24/7, ensuring no opportunity slips through the cracks.",
-    metaTitle: "AI Voice Assistant for Real Estate | Lead Capture & Scheduling | SummitVoiceAI",
-    metaDescription: "Never miss another real estate lead! SummitVoiceAI captures inquiries 24/7, qualifies buyers and sellers, schedules showings, and delivers property information while you're with clients.",
+    description: "Real estate professionals juggle client meetings, showings, and constant inquiries, often missing valuable leads when unavailable. Summit Voice AI for Real Estate captures every call, qualifies prospects, schedules showings, and delivers property information 24/7, ensuring no opportunity slips through the cracks.",
+    metaTitle: "AI Voice Assistant for Real Estate | Lead Capture & Scheduling | Summit Voice AI",
+    metaDescription: "Never miss another real estate lead! Summit Voice AI captures inquiries 24/7, qualifies buyers and sellers, schedules showings, and delivers property information while you're with clients.",
     problems: [
       {
         title: "Missed Lead Opportunities",
@@ -644,7 +641,7 @@ const industriesData = {
       role: "Realtor",
       companyName: "Premium Properties",
       image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2338&q=80",
-      quote: "My real estate business is booming since implementing SummitVoiceAI. It handles all initial inquiries, pre-qualifies buyers, and only sends me serious prospects. I've closed 11 additional transactions this year that I would have missed while in showings or meetings—that's over $92,000 in extra commission!",
+      quote: "My real estate business is booming since implementing Summit Voice AI. It handles all initial inquiries, pre-qualifies buyers, and only sends me serious prospects. I've closed 11 additional transactions this year that I would have missed while in showings or meetings, that's over $92,000 in extra commission!",
       metrics: [
         { label: "Additional Transactions", value: "42%" },
         { label: "Lead Response Time", value: "<1 min" },
@@ -669,7 +666,7 @@ const industriesData = {
         answer: "Absolutely. The AI is trained on your listing inventory and can answer questions about property features, dimensions, age, materials, utilities, taxes, HOA fees, and more. For questions it can't answer, it collects the prospect's information and specific question for you to follow up on while setting proper expectations about when they'll hear from you."
       },
       {
-        question: "How does SummitVoiceAI integrate with my existing CRM system?",
+        question: "How does Summit Voice AI integrate with my existing CRM system?",
         answer: "We offer direct integrations with popular real estate CRMs including Top Producer, Follow Up Boss, Wise Agent, Realvolve, kvCORE, and many others. The system automatically creates new contact records, logs all interactions, attaches call recordings and transcripts, and updates lead status based on conversation outcomes. For specialized CRMs, we offer Zapier integration or API access."
       },
       {
@@ -678,7 +675,7 @@ const industriesData = {
       },
       {
         question: "How does the AI handle sensitive fair housing compliance issues?",
-        answer: "Our AI is programmed with a thorough understanding of fair housing laws and best practices. It avoids asking or answering questions that could violate fair housing regulations. The system focuses on objective property features and buyer requirements rather than demographic information, helping ensure your business remains fully compliant with all applicable fair housing regulations."
+        answer: "The receptionist is set up to stick to objective property features and what the buyer is looking for, and not to ask about protected characteristics. You stay responsible for your own fair housing compliance, and we review the call scripts with you before anything goes live."
       }
     ]
   },
@@ -686,13 +683,13 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Legal Practices</span>: <span className='text-gradient'>Transform Client Intake</span>",
     subheading: "Capture leads 24/7, qualify potential clients, and schedule consultations while maximizing billable hours",
     icon: <Scale className="w-12 h-12" />,
-    description: "Law firms and legal practices face unique challenges balancing client acquisition with billable time. SummitVoiceAI for Legal creates a seamless intake process that screens potential clients, schedules consultations, and collects case information—allowing attorneys to focus on high-value casework rather than administrative tasks.",
-    metaTitle: "AI Voice Assistant for Legal Practices | Case Intake Automation | SummitVoiceAI",
-    metaDescription: "SummitVoiceAI transforms legal practice management by automating client intake, qualifying potential cases, scheduling consultations, and collecting case information 24/7.",
+    description: "Law firms and legal practices face unique challenges balancing client acquisition with billable time. Summit Voice AI for Legal creates a seamless intake process that screens potential clients, schedules consultations, and collects case information, allowing attorneys to focus on high-value casework rather than administrative tasks.",
+    metaTitle: "AI Voice Assistant for Legal Practices | Case Intake Automation | Summit Voice AI",
+    metaDescription: "Summit Voice AI transforms legal practice management by automating client intake, qualifying potential cases, scheduling consultations, and collecting case information 24/7.",
     problems: [
       {
         title: "Billable Hour Dilemma",
-        description: "Attorneys face constant tension between client development and billable work. Phone interruptions for initial inquiries cost the average attorney 2-3 billable hours daily—equating to $75,000+ in annual lost revenue.",
+        description: "Attorneys face constant tension between client development and billable work. Phone interruptions for initial inquiries cost the average attorney 2-3 billable hours daily, equating to $75,000+ in annual lost revenue.",
         statistic: "$75K Lost Revenue"
       },
       {
@@ -870,8 +867,8 @@ const industriesData = {
     },
     faqs: [
       {
-        question: "Is SummitVoiceAI compliant with attorney-client privilege requirements?",
-        answer: "Absolutely. Our system is designed with attorney-client privilege considerations at its core. All communications are encrypted end-to-end, and we implement strict data segregation to maintain confidentiality. The AI is programmed to include appropriate privilege disclaimers at the beginning of conversations, and all data is handled in accordance with legal ethics requirements. We also provide BAA agreements when required."
+        question: "Does this affect attorney-client privilege?",
+        answer: "We do not give legal advice, and we do not promise privilege protection. Before anything goes live we agree in writing what the receptionist asks and records, and you review it against your own ethics rules. Your firm remains responsible for its professional obligations."
       },
       {
         question: "How does the AI handle initial conflict checking?",
@@ -882,7 +879,7 @@ const industriesData = {
         answer: "Yes, the system supports practice-specific intake workflows. For example, personal injury intakes collect incident details, insurance information, and injury documentation. Estate planning intakes focus on family structure and asset questions. Business formation intakes gather entity type preferences and growth projections. You can customize intake questions for each practice area to ensure you collect exactly the information your attorneys need."
       },
       {
-        question: "How does SummitVoiceAI integrate with our practice management software?",
+        question: "How does Summit Voice AI integrate with our practice management software?",
         answer: "We offer direct integrations with popular legal practice management systems including Clio, MyCase, PracticePanther, Smokeball, Rocket Matter, and others. The AI can create new contacts, schedule consultations, attach intake forms, and log communication records directly in your existing system. For specialized or proprietary systems, we provide API access or custom integration development."
       },
       {
@@ -903,9 +900,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Automotive</span>: <span className='text-gradient'>Transform Service Scheduling</span>",
     subheading: "Capture service requests 24/7, schedule appointments efficiently, and boost customer satisfaction",
     icon: <Car className="w-12 h-12" />,
-    description: "Dealerships and automotive service centers struggle with phone bottlenecks, missed calls, and inefficient scheduling. SummitVoiceAI for Automotive creates a seamless service scheduling experience that handles appointment bookings, recalls, service inquiries, and parts availability—improving customer satisfaction while maximizing service bay utilization.",
-    metaTitle: "AI Voice Assistant for Automotive | Service Scheduling Automation | SummitVoiceAI",
-    metaDescription: "SummitVoiceAI transforms automotive service departments by automating appointment scheduling, handling vehicle inquiries, and providing 24/7 customer support for dealerships and repair shops.",
+    description: "Dealerships and automotive service centers struggle with phone bottlenecks, missed calls, and inefficient scheduling. Summit Voice AI for Automotive creates a seamless service scheduling experience that handles appointment bookings, recalls, service inquiries, and parts availability, improving customer satisfaction while maximizing service bay utilization.",
+    metaTitle: "AI Voice Assistant for Automotive | Service Scheduling Automation | Summit Voice AI",
+    metaDescription: "Summit Voice AI transforms automotive service departments by automating appointment scheduling, handling vehicle inquiries, and providing 24/7 customer support for dealerships and repair shops.",
     problems: [
       {
         title: "Service Department Call Bottlenecks",
@@ -1078,7 +1075,7 @@ const industriesData = {
       role: "Service Manager",
       companyName: "Precision Auto Care",
       image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80",
-      quote: "Our dealership service department has increased appointment bookings by 35% and virtually eliminated no-shows with SummitVoiceAI. Our service advisors now spend quality time with customers instead of juggling phones, and our CSI scores have improved by 23 points since implementation.",
+      quote: "Our dealership service department has increased appointment bookings by 35% and virtually eliminated no-shows with Summit Voice AI. Our service advisors now spend quality time with customers instead of juggling phones, and our CSI scores have improved by 23 points since implementation.",
       metrics: [
         { label: "Increase in Appointments", value: "35%" },
         { label: "Reduction in No-Shows", value: "28%" },
@@ -1091,7 +1088,7 @@ const industriesData = {
         answer: "The AI is trained on comprehensive automotive service information including maintenance schedules, common diagnostic symptoms, and recall information for major brands. It can answer general questions about maintenance intervals, service procedures, and estimated repair times. For highly technical questions requiring diagnostic expertise, the system collects vehicle symptoms in a structured format and creates detailed notes for your technicians to review."
       },
       {
-        question: "Can SummitVoiceAI integrate with our DMS system?",
+        question: "Can Summit Voice AI integrate with our DMS system?",
         answer: "Yes, we offer direct integrations with major Dealer Management Systems including CDK Global, Reynolds & Reynolds, Dealertrack, PBS, Auto/Mate, and others. These integrations allow the AI to access customer records, vehicle service history, parts inventory, technician availability, and open service bays for accurate scheduling. All interactions are automatically logged in your DMS for seamless record-keeping."
       },
       {
@@ -1107,7 +1104,7 @@ const industriesData = {
         answer: "The AI can distinguish between warranty and non-warranty service requests based on vehicle age, mileage, and service type. For warranty work, it collects additional documentation requirements and sets appropriate expectations regarding manufacturer coverage. For non-warranty work, the system can provide transparent pricing estimates and facilitate service contract verification when applicable."
       },
       {
-        question: "Can SummitVoiceAI provide service status updates to customers?",
+        question: "Can Summit Voice AI provide service status updates to customers?",
         answer: "Yes, the system can provide automated service status updates via the customer's preferred communication channel (text, email, or phone). When integrated with your DMS, it can inform customers when their vehicle enters service, when diagnosis is complete (including findings), when parts are ordered, and when the vehicle is ready for pickup. This proactive communication dramatically reduces inbound status inquiry calls."
       },
       {
@@ -1120,9 +1117,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Professional Services</span>: <span className='text-gradient'>Streamline Client Acquisition</span>",
     subheading: "Capture inquiries 24/7, qualify prospects, and schedule consultations without interrupting billable work",
     icon: <Calculator className="w-12 h-12" />,
-    description: "Financial advisors, CPAs, consultants, and other professional service providers face the constant challenge of balancing client acquisition with revenue-generating work. SummitVoiceAI for Professional Services handles prospect inquiries, schedules consultations, and collects intake information—allowing professionals to focus on delivering high-value services rather than administrative tasks.",
-    metaTitle: "AI Voice Assistant for Professional Services | Client Acquisition | SummitVoiceAI",
-    metaDescription: "SummitVoiceAI streamlines client acquisition for financial advisors, CPAs, and consultants by automating prospect qualification, scheduling consultations, and collecting intake information 24/7.",
+    description: "Financial advisors, CPAs, consultants, and other professional service providers face the constant challenge of balancing client acquisition with revenue-generating work. Summit Voice AI for Professional Services handles prospect inquiries, schedules consultations, and collects intake information, allowing professionals to focus on delivering high-value services rather than administrative tasks.",
+    metaTitle: "AI Voice Assistant for Professional Services | Client Acquisition | Summit Voice AI",
+    metaDescription: "Summit Voice AI streamlines client acquisition for financial advisors, CPAs, and consultants by automating prospect qualification, scheduling consultations, and collecting intake information 24/7.",
     problems: [
       {
         title: "Productivity Interruptions",
@@ -1141,7 +1138,7 @@ const industriesData = {
       },
       {
         title: "High Client Acquisition Costs",
-        description: "The fully-loaded cost of acquiring a new client—including marketing, administrative time, and consultation hours—has risen dramatically, making efficient lead conversion essential for profitability.",
+        description: "The fully-loaded cost of acquiring a new client, including marketing, administrative time, and consultation hours, has risen dramatically, making efficient lead conversion essential for profitability.",
         statistic: "$1,200 Per Client"
       },
       {
@@ -1295,7 +1292,7 @@ const industriesData = {
       role: "Managing Partner",
       companyName: "Morgan Financial Advisors",
       image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80",
-      quote: "Our financial advisory practice used to waste countless hours on unqualified prospect calls. Now SummitVoiceAI pre-screens all inquiries against our minimum asset requirements and schedules meetings only with qualified prospects. My calendar is protected for client work and high-value activities, and our client acquisition efficiency has improved by 42%.",
+      quote: "Our financial advisory practice used to waste countless hours on unqualified prospect calls. Now Summit Voice AI pre-screens all inquiries against our minimum asset requirements and schedules meetings only with qualified prospects. My calendar is protected for client work and high-value activities, and our client acquisition efficiency has improved by 42%.",
       metrics: [
         { label: "Increase in Qualified Leads", value: "36%" },
         { label: "Reduction in Admin Costs", value: "28%" },
@@ -1308,19 +1305,19 @@ const industriesData = {
         answer: "The AI is fully customizable to your exact qualification criteria, whether that's minimum asset levels for financial advisors, revenue thresholds for business consultants, or complexity factors for CPAs. The system asks a tailored sequence of qualification questions designed to identify your ideal clients while gracefully handling prospects who don't meet your criteria. For those who qualify, it collects detailed information to prepare you for the consultation. For those who don't fit your practice, it can provide alternative resources or referrals."
       },
       {
-        question: "Can SummitVoiceAI handle scheduling around my productivity patterns?",
+        question: "Can Summit Voice AI handle scheduling around my productivity patterns?",
         answer: "Absolutely. The system integrates with your calendar and respects your designated focus time, deep work blocks, and preferred meeting schedule. You can create rules like 'consultations only on Tuesday and Thursday afternoons' or 'no more than 3 prospect meetings per week' to protect your productivity. The AI offers only available times that conform to your rules while still accommodating high-value prospects efficiently."
       },
       {
         question: "How does the system handle confidentiality for sensitive financial or business information?",
-        answer: "Client confidentiality is paramount in our design. All communications are encrypted end-to-end, and we implement strict data segregation and access controls. The system includes appropriate confidentiality disclaimers during conversations and collects only the information you specify as necessary for the qualification process. We comply with industry regulations including SEC, FINRA, and GLBA requirements for financial services, and offer BAA agreements for professionals subject to HIPAA regulations."
+        answer: "We agree in writing what the receptionist asks and what it records, and we collect only the information you specify. We do not claim compliance certifications. If your business is subject to rules such as SEC, FINRA or GLBA requirements, you review the setup against them before it goes live."
       },
       {
         question: "Can the AI help with seasonal capacity challenges like tax season?",
         answer: "Yes, the system excels at managing seasonal demand fluctuations. During peak periods, it can implement specialized scheduling protocols, dynamically adjust qualification criteria, provide accurate wait time estimates, and implement queue management for urgent requests. The AI can also assist with capacity planning by tracking inquiry volume patterns and helping you optimize staffing and availability during peak seasons."
       },
       {
-        question: "How does SummitVoiceAI integrate with our CRM and other professional systems?",
+        question: "How does Summit Voice AI integrate with our CRM and other professional systems?",
         answer: "We offer direct integrations with popular CRM systems including Salesforce, HubSpot, Redtail, Wealthbox, Microsoft Dynamics, and practice-specific platforms like CCH Axcess and Karbon. The AI creates new prospect records, schedules appointments, attaches intake forms, and logs all interactions automatically. For specialized systems, we provide API access or custom integration development to ensure seamless data flow."
       },
       {
@@ -1337,9 +1334,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Landscaping & Outdoor Services</span>: <span className='text-gradient'>Never Miss a Service Opportunity</span>",
     subheading: "Capture inquiries 24/7, schedule estimates, and manage seasonal demand while you're on job sites",
     icon: <Scissors className="w-12 h-12" />,
-    description: "Landscaping and outdoor service providers face unique challenges with weather dependence, seasonal demand patterns, and communication while working on job sites. SummitVoiceAI for Landscaping handles service inquiries, schedules estimates, manages weather rescheduling, and ensures no new business opportunity is missed while your team is focused on current projects.",
-    metaTitle: "AI Voice Assistant for Landscaping & Outdoor Services | SummitVoiceAI",
-    metaDescription: "SummitVoiceAI helps landscapers and outdoor service providers capture inquiries 24/7, schedule estimates, and manage seasonal demand fluctuations while maximizing crew productivity.",
+    description: "Landscaping and outdoor service providers face unique challenges with weather dependence, seasonal demand patterns, and communication while working on job sites. Summit Voice AI for Landscaping handles service inquiries, schedules estimates, manages weather rescheduling, and ensures no new business opportunity is missed while your team is focused on current projects.",
+    metaTitle: "AI Voice Assistant for Landscaping & Outdoor Services | Summit Voice AI",
+    metaDescription: "Summit Voice AI helps landscapers and outdoor service providers capture inquiries 24/7, schedule estimates, and manage seasonal demand fluctuations while maximizing crew productivity.",
     problems: [
       {
         title: "Missed Service Opportunities",
@@ -1508,7 +1505,7 @@ const industriesData = {
       role: "Owner",
       companyName: "Green Horizons Landscaping",
       image: "https://images.unsplash.com/photo-1578774296842-c45e472b3028?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80",
-      quote: "During spring rush, we used to miss dozens of calls while crews were on job sites. With SummitVoiceAI, we've captured 100% of incoming inquiries, increased our estimate conversion rate by 34%, and grown our maintenance contract business by over $195,000 this year alone. The system paid for itself in the first month.",
+      quote: "During spring rush, we used to miss dozens of calls while crews were on job sites. With Summit Voice AI, we've captured 100% of incoming inquiries, increased our estimate conversion rate by 34%, and grown our maintenance contract business by over $195,000 this year alone. The system paid for itself in the first month.",
       metrics: [
         { label: "Increase in New Clients", value: "46%" },
         { label: "Revenue Growth", value: "$195K" },
@@ -1521,7 +1518,7 @@ const industriesData = {
         answer: "The system is configured with customized conversation flows for different service categories including maintenance (mowing, trimming, cleanup), installations (plants, trees, sod), hardscaping (patios, walkways, retaining walls), irrigation, design services, and specialty services like tree removal. Each flow collects the specific information needed for that service type, ensuring accurate estimates and proper crew preparation. The AI can even handle complex combinations of services for comprehensive projects."
       },
       {
-        question: "Can SummitVoiceAI verify if an address is within our service area?",
+        question: "Can Summit Voice AI verify if an address is within our service area?",
         answer: "Absolutely. The system integrates with mapping services to verify addresses against your defined service boundaries. You can set up different service areas for different types of work (e.g., maintenance within 15 miles, installations within 25 miles), and the AI will automatically check each inquiry against these parameters. For addresses outside your service area, the system can provide a courteous explanation and alternative options if you have partner companies you refer to."
       },
       {
@@ -1533,7 +1530,7 @@ const industriesData = {
         answer: "Yes, the system excels at seasonal transitions and contract renewals. It can conduct outbound campaigns for spring cleanup, fall services, snow removal contracts, or other seasonal offerings. For existing clients, it handles renewal conversations, service adjustments, and upsell opportunities. The system can also manage early bird discounts, tiered pricing, or other promotional strategies for seasonal service enrollments."
       },
       {
-        question: "How does SummitVoiceAI integrate with field service management software?",
+        question: "How does Summit Voice AI integrate with field service management software?",
         answer: "We offer direct integrations with popular field service platforms including LMN, Jobber, ServiceTitan, HindSite, Real Green, and others. These integrations allow the AI to access customer records, create new leads, schedule estimates and services, route notifications to the right team members, and update job statuses. All customer interactions are automatically logged in your system for seamless record-keeping and follow-up."
       },
       {
@@ -1550,9 +1547,9 @@ const industriesData = {
     title: "<span className='text-gradient'>AI Voice Assistant</span> for <span className='text-white'>Call Centers</span>: <span className='text-gradient'>Transform Customer Experience</span>",
     subheading: "Handle routine inquiries, reduce hold times, and support human agents during volume spikes",
     icon: <Headphones className="w-12 h-12" />,
-    description: "Call centers struggle with unpredictable volume spikes, high agent turnover, and balancing quality with efficiency. SummitVoiceAI for Call Centers creates a hybrid model where AI handles routine inquiries and data collection while seamlessly escalating complex situations to your human agents—improving customer experience, reducing costs, and maintaining service quality.",
-    metaTitle: "AI Voice Assistant for Call Centers | Customer Service Automation | SummitVoiceAI",
-    metaDescription: "SummitVoiceAI transforms call center operations by automating routine inquiries, reducing hold times, supporting human agents during volume spikes, and improving customer satisfaction.",
+    description: "Call centers struggle with unpredictable volume spikes, high agent turnover, and balancing quality with efficiency. Summit Voice AI for Call Centers creates a hybrid model where AI handles routine inquiries and data collection while seamlessly escalating complex situations to your human agents, improving customer experience, reducing costs, and maintaining service quality.",
+    metaTitle: "AI Voice Assistant for Call Centers | Customer Service Automation | Summit Voice AI",
+    metaDescription: "Summit Voice AI transforms call center operations by automating routine inquiries, reducing hold times, supporting human agents during volume spikes, and improving customer satisfaction.",
     problems: [
       {
         title: "Unpredictable Call Volume Spikes",
@@ -1725,7 +1722,7 @@ const industriesData = {
       role: "Customer Experience Director",
       companyName: "Global Connect Services",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80",
-      quote: "Implementing SummitVoiceAI allowed us to handle a 45% increase in call volume without adding staff. Our average handle time decreased by 35%, customer satisfaction scores improved by 24 points, and we reduced our cost per contact by 42%. Most importantly, our human agents now focus on complex issues where they add the most value.",
+      quote: "Implementing Summit Voice AI allowed us to handle a 45% increase in call volume without adding staff. Our average handle time decreased by 35%, customer satisfaction scores improved by 24 points, and we reduced our cost per contact by 42%. Most importantly, our human agents now focus on complex issues where they add the most value.",
       metrics: [
         { label: "Reduction in Cost Per Contact", value: "42%" },
         { label: "Improvement in CSAT", value: "+24 pts" },
@@ -1738,7 +1735,7 @@ const industriesData = {
         answer: "The system uses a sophisticated decision engine with multiple factors: 1) Intent recognition identifies the customer's specific need, 2) Complexity assessment evaluates whether the issue falls within AI capabilities, 3) Emotional analysis detects customer frustration or sensitivity requiring human empathy, and 4) Customer preference honors requests to speak with a human. You configure which inquiry types are AI-eligible versus always-escalate, and the system continuously learns from successful and unsuccessful interactions."
       },
       {
-        question: "Can SummitVoiceAI integrate with our existing call center infrastructure?",
+        question: "Can Summit Voice AI integrate with our existing call center infrastructure?",
         answer: "Yes, we offer flexible integration options with all major call center platforms including Genesys, NICE inContact, Five9, Talkdesk, Avaya, and others. The system can be deployed as a front-end solution that hands off to your existing IVR or agent desktop, or as a comprehensive replacement for certain call flows. We also integrate with CRM systems like Salesforce, Zendesk, and ServiceNow to maintain a unified customer record across all interactions."
       },
       {
@@ -1750,7 +1747,7 @@ const industriesData = {
         answer: "Absolutely. The AI supports over 30 languages and can automatically detect the caller's language and respond accordingly. This enables truly global 24/7 support without maintaining multilingual staff around the clock. For each supported language, you can customize the voice, terminology, and cultural nuances to ensure an authentic, localized experience that respects regional differences in communication styles."
       },
       {
-        question: "How does SummitVoiceAI maintain compliance with required disclosures and procedures?",
+        question: "How does Summit Voice AI maintain compliance with required disclosures and procedures?",
         answer: "The system is programmed to consistently deliver required disclosures, consent language, and compliance statements based on your industry regulations and company policies. Whether it's financial services disclosures, healthcare privacy statements, or recorded call notifications, these elements are delivered with 100% consistency. The system also maintains detailed compliance logs and can be configured for mandatory supervisor review of sensitive transactions."
       },
       {
@@ -1758,7 +1755,7 @@ const industriesData = {
         answer: "Our comprehensive analytics dashboard provides detailed insights including: 1) Call volume patterns by time, date and inquiry type, 2) Automation rate and escalation reasons, 3) Customer sentiment analysis, 4) Common questions and emerging issues, 5) Resolution rate by issue type, and 6) Opportunity analysis for automation improvement. These insights help continuously optimize both AI and human agent performance while identifying product or policy issues early."
       },
       {
-        question: "How can we measure the ROI of implementing SummitVoiceAI in our call center?",
+        question: "How can we measure the ROI of implementing Summit Voice AI in our call center?",
         answer: "We provide a detailed ROI framework that measures multiple value dimensions: 1) Direct labor savings from automation of routine inquiries, 2) Reduced cost-per-contact across your operation, 3) Decreased abandonment rate value based on your conversion metrics, 4) Improved first-call resolution value, 5) Extended hours value without incremental staffing, and 6) Customer satisfaction impact on retention and lifetime value. Most clients achieve full ROI within 3-6 months of implementation."
       }
     ]
@@ -1767,8 +1764,8 @@ const industriesData = {
 
 // Helper component for the hero section
 const IconWithCircle = ({ icon }: { icon: React.ReactNode }) => (
-  <div className="h-24 w-24 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,217,255,0.1)' }}>
-    <div style={{ color: '#00D9FF' }}>{icon}</div>
+  <div className="h-24 w-24 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,217,245,0.1)' }}>
+    <div style={{ color: '#00D9F5' }}>{icon}</div>
   </div>
 );
 
@@ -1793,7 +1790,6 @@ const IndustryPage = () => {
   const industry = industriesData[industrySlug as keyof typeof industriesData];
   
   // Get industry-specific stats data
-  const statsData = getIndustryStats(industrySlug);
   const industryName = getIndustryName(industrySlug);
   
   const scrollToCalculator = () => {
@@ -1802,7 +1798,7 @@ const IndustryPage = () => {
       calculatorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
       toast({
         title: "ROI Calculator",
-        description: "See how much you can save with SummitVoiceAI!",
+        description: "See how much you can save with Summit Voice AI!",
       });
     }
   };
@@ -1821,7 +1817,7 @@ const IndustryPage = () => {
               "description": "${industry.metaDescription}",
               "provider": {
                 "@type": "Organization",
-                "name": "SummitVoiceAI"
+                "name": "Summit Systems"
               }
             }
           `}
@@ -1852,8 +1848,8 @@ const IndustryPage = () => {
           <div className="max-w-5xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="lg:w-2/3 space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(0,217,255,0.1)', color: '#00D9FF' }}>
-                  <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#00D9FF' }}></span>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(0,217,245,0.1)', color: '#00D9F5' }}>
+                  <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#00D9F5' }}></span>
                   <span className="text-sm font-medium">Industry Solution</span>
                 </div>
                 
@@ -1865,11 +1861,11 @@ const IndustryPage = () => {
                 </p>
                 
                 <div className="pt-4 flex flex-wrap gap-4">
-                  <a href="https://link.dlgsolution.com/widget/bookings/summitvoiceai" target="_blank" rel="noreferrer noopener" className="btn-primary" style={{ textDecoration: 'none' }}>
-                    Get Started
+                  <a href="/book" className="btn-primary" style={{ textDecoration: "none" }}>
+                    Book a 30 minute call
                   </a>
                   <button onClick={scrollToCalculator} className="btn-secondary">
-                    Calculate ROI
+                    Do the math
                   </button>
                 </div>
               </div>
@@ -1901,15 +1897,7 @@ const IndustryPage = () => {
         </div>
       </section>
       
-      {/* Add the new Industry Stats section right after the hero section */}
-      {statsData && (
-        <IndustryStatsSection 
-          stats={statsData.stats} 
-          industryName={industryName} 
-          keywords={statsData.keywords} 
-        />
-      )}
-      
+      {/* Industry stat cards removed 2026-12-16: cited third-party statistics could not be verified. See src/data/industryStats.ts. */}
       {/* Main Content */}
       <div id="problems-section">
         <ProblemStatementSection 
@@ -1925,11 +1913,7 @@ const IndustryPage = () => {
         />
       </div>
       
-      <CostComparisonSection costs={industry.costs} />
-      
       <UseCaseExamplesSection useCases={industry.useCases} />
-      
-      <IndustryTestimonial {...industry.testimonial} />
       
       <IndustryFAQSection 
         faqs={industry.faqs}
@@ -1937,9 +1921,9 @@ const IndustryPage = () => {
       />
       
       <CtaSection 
-        heading="Ready to transform your customer experience?" 
-        subheading={`Boost your ${industryName} business with our AI Voice Assistant.`}
-        buttonText="Book a Demo"
+        heading="Find out where you are losing calls." 
+        subheading={`We look at how your ${industryName} calls and leads are handled today and tell you what we would fix first.`}
+        buttonText="Book a 30 minute call"
       />
       
       {/* Fix this later - we need a CalendarDialog component that accepts a boolean state */}

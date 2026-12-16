@@ -1,7 +1,6 @@
 
 import React from 'react';
 import { CheckCircle, XCircle } from 'lucide-react';
-import ROICalculator from '@/components/ROICalculator';
 
 interface Comparison {
   feature: string;
@@ -20,11 +19,11 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
       <div className="container mx-auto px-4">
         <h2 className="heading-md text-center mb-4">
           The <span style={{
-            background: 'linear-gradient(135deg, #00D9FF, #7C3AED)',
+            background: 'linear-gradient(135deg, #00D9F5, #0066FF)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
-          }}>SummitVoiceAI</span> Solution
+          }}>Summit Voice AI</span> Solution
         </h2>
         <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
           Transform your business with AI voice technology designed specifically for your industry
@@ -36,7 +35,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
             <ul className="space-y-4">
               {benefits.map((benefit, index) => (
                 <li key={index} className="flex items-start">
-                  <div className="mr-4 mt-1" style={{ color: '#00D9FF' }}>
+                  <div className="mr-4 mt-1" style={{ color: '#00D9F5' }}>
                     <CheckCircle className="h-5 w-5" />
                   </div>
                   <p>{benefit}</p>
@@ -53,7 +52,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
                   <tr>
                     <th className="text-left pb-2 border-b">Feature</th>
                     <th className="px-4 pb-2 border-b text-center">Traditional Approach</th>
-                    <th className="px-4 pb-2 border-b text-center">SummitVoiceAI</th>
+                    <th className="px-4 pb-2 border-b text-center">Summit Voice AI</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -67,7 +66,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
                       </td>
                       <td className="px-4 py-3 text-center">
                         {item.voiceAI ?
-                          <CheckCircle className="h-5 w-5 inline" style={{ color: '#00D9FF' }} /> :
+                          <CheckCircle className="h-5 w-5 inline" style={{ color: '#00D9F5' }} /> :
                           <XCircle className="h-5 w-5 inline text-muted-foreground" />}
                       </td>
                     </tr>
@@ -78,9 +77,10 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
           </div>
         </div>
 
-        <div className="glass rounded-xl p-8 max-w-5xl mx-auto">
-          <h3 className="text-xl font-semibold mb-6 text-center text-white">Calculate Your Potential ROI</h3>
-          <ROICalculator />
+        <div className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-white/[0.03] p-8 text-center">
+          <h3 className="mb-2 text-xl font-semibold text-white">Do the math on your own phones</h3>
+          <p className="mb-5 text-white/70">Move three sliders and see what your missed calls could be worth. It is arithmetic, not a promise.</p>
+          <a href="/#problem" className="inline-flex min-h-[48px] items-center rounded-lg bg-summit-blue px-6 font-semibold text-white hover:bg-[#0058dd]">Open the calculator</a>
         </div>
       </div>
     </section>

@@ -1,89 +1,83 @@
-
 import React from 'react';
 import PolicyLayout from '@/components/PolicyLayout';
+import { COMPANY } from '@/data/company';
 
-const PrivacyPolicy: React.FC = () => {
-  return (
-    <PolicyLayout title="Privacy Policy">
-      <p className="text-lg text-muted-foreground mb-6">
-        Effective Date: June 23, 2024
-      </p>
-      
-      <p className="mb-6">
-        Summit AI, a division of Summit Marketing Group
-      </p>
-      
-      <p className="mb-6">
-        At Summit AI, your privacy matters. This policy outlines what data we collect, how we use it, and how we protect your information as you use our AI-powered services—including smart websites, voice assistants, and automation systems.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">1. Information We Collect</h2>
-      <p className="mb-4">
-        We collect and process only what is necessary to deliver our services effectively:
-      </p>
-      <ul className="list-disc pl-6 mb-4">
-        <li>Contact Info: Names, phone numbers, emails.</li>
-        <li>Service Interactions: Booking data, chat logs, form submissions, call metadata (but not recordings unless authorized).</li>
-        <li>Business Preferences: CRM settings, automation flows, AI assistant configurations.</li>
-        <li>Website Usage: Analytics and usage patterns (non-identifiable) for optimization.</li>
-      </ul>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">2. How We Use Your Information</h2>
-      <p className="mb-4">
-        We use this data to:
-      </p>
-      <ul className="list-disc pl-6 mb-4">
-        <li>Set up and operate your AI assistant, smart website, and automations.</li>
-        <li>Send confirmations, reminders, or updates based on your usage.</li>
-        <li>Improve service performance and personalization.</li>
-        <li>Provide customer support and onboarding assistance.</li>
-        <li>Fulfill legal obligations and security protections.</li>
-      </ul>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">3. Data Storage & Protection</h2>
-      <p className="mb-4">
-        All data is encrypted in transit and at rest using modern security protocols.
-      </p>
-      <p className="mb-4">
-        Access is limited to trained team members and governed by strict confidentiality.
-      </p>
-      <p className="mb-6">
-        Data is retained only as long as required to provide services or comply with law.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">4. Third-Party Technology Use</h2>
-      <p className="mb-6">
-        We may utilize third-party AI models strictly for processing tasks initiated by you (e.g., voice transcriptions or chatbot logic). These services do not retain or reuse your data beyond each request. We do not sell, rent, or share your information with any third parties for advertising or marketing.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">5. Your Rights</h2>
-      <p className="mb-4">
-        You are in control of your data. You may:
-      </p>
-      <ul className="list-disc pl-6 mb-4">
-        <li>Request access to your stored information.</li>
-        <li>Correct or delete inaccurate information.</li>
-        <li>Withdraw consent at any time (for marketing or data handling).</li>
-        <li>Request complete deletion of your stored data if no longer using our services.</li>
-      </ul>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">6. Updates to This Policy</h2>
-      <p className="mb-6">
-        We may occasionally update this Privacy Policy to reflect changes in our operations or legal requirements. When we do, we'll post the updates on our website and notify you directly when necessary.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">7. Contact Us</h2>
-      <p className="mb-4">
-        Have questions or need to make a request?
-      </p>
-      <p className="mb-4">
-        Email: <a href="mailto:dan@summitmktggroup.com" className="hover:underline" style={{ color: '#00D9FF' }}>dan@summitmktggroup.com</a>
-      </p>
-      <p className="mb-6">
-        Website: <a href="https://www.summitmktggroup.com" className="hover:underline" style={{ color: '#00D9FF' }}>www.summitmktggroup.com</a>
-      </p>
-    </PolicyLayout>
-  );
-};
+const PrivacyPolicy: React.FC = () => (
+  <PolicyLayout
+    title="Privacy Policy"
+    path="/privacy-policy"
+    description="What Summit Systems and Summit Voice AI collect, how we use it, who we share it with, and how to ask us to delete it."
+  >
+    <p>
+      This policy explains how {COMPANY.legalEntity} ("Summit") handles personal information. Summit Voice AI is a division
+      of Summit Systems. We keep this plain on purpose.
+    </p>
+
+    <h2>1. What we collect</h2>
+    <ul>
+      <li>Contact information, such as name, phone number, email and company name.</li>
+      <li>Form submissions and messages you send us.</li>
+      <li>
+        Call recordings and transcripts from our AI receptionist, including calls to our demo line and calls handled for
+        our clients.
+      </li>
+      <li>CRM data that our clients give us so we can run their systems, such as leads, appointments and notes.</li>
+      <li>Basic technical data from this website, such as browser type and pages viewed.</li>
+    </ul>
+
+    <h2>2. How we use it</h2>
+    <ul>
+      <li>To answer calls, book appointments and follow up for our clients.</li>
+      <li>To respond to your questions and set up calls.</li>
+      <li>To support, maintain and improve our services.</li>
+      <li>To meet legal obligations and protect against misuse.</li>
+    </ul>
+    <p>We do not sell personal information.</p>
+
+    <h2>3. Who we share it with</h2>
+    <p>
+      We share information with service providers that help us deliver the work, such as phone, texting, email, calendar,
+      voice AI and CRM platforms. They may process it only to provide their service to us. We may also share information
+      when the law requires it.
+    </p>
+
+    <h2>4. Retention</h2>
+    <p>
+      We keep information only as long as we need it to deliver the services or meet legal duties. Clients can ask us to
+      delete their data when the agreement ends.
+    </p>
+
+    <h2>5. Texts and calls</h2>
+    <p>
+      If you receive text messages from us or from a Summit client, you can opt out at any time by replying STOP. Message
+      and data rates may apply.
+    </p>
+
+    <h2>6. Your choices and deletion requests</h2>
+    <p>
+      You can ask to see, correct or delete the information we hold about you. Email{' '}
+      <a href={COMPANY.emailHref}>{COMPANY.email}</a> and tell us what you need. If you are a customer of one of our
+      clients, we may send your request to that client, because they control that data.
+    </p>
+
+    <h2>7. Security</h2>
+    <p>
+      We use reasonable technical and organizational safeguards, including limiting access to people who need it. No system
+      is perfectly secure. We do not claim any security certification we do not hold.
+    </p>
+
+    <h2>8. Changes</h2>
+    <p>We may update this policy. The effective date at the top shows the latest version.</p>
+
+    <h2>Contact</h2>
+    <p>
+      {COMPANY.founder}, {COMPANY.founderTitle}
+      <br />
+      <a href={COMPANY.emailHref}>{COMPANY.email}</a> | <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+      <br />
+      {COMPANY.address.line}
+    </p>
+  </PolicyLayout>
+);
 
 export default PrivacyPolicy;

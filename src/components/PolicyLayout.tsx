@@ -1,36 +1,32 @@
-
 import React from 'react';
-import Navbar from './Navbar';
-import Footer from './Footer';
 import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { SEO } from '@/lib/seo';
+import { COMPANY } from '@/data/company';
 
 interface PolicyLayoutProps {
   children: React.ReactNode;
   title: string;
+  path: string;
+  description: string;
 }
 
-const PolicyLayout: React.FC<PolicyLayoutProps> = ({ children, title }) => {
-  return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <Navbar />
-      <main className="flex-grow container mx-auto py-12 px-4 md:px-6">
-        <div className="max-w-3xl mx-auto">
-          <Link to="/" className="hover:underline mb-6 inline-flex items-center" style={{ color: '#00D9FF' }}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-              <path d="m12 19-7-7 7-7"></path>
-              <path d="M19 12H5"></path>
-            </svg>
-            Back to Home
-          </Link>
-          <h1 className="text-3xl font-bold mt-4 mb-8">{title}</h1>
-          <div className="prose prose-lg max-w-none">
-            {children}
-          </div>
-        </div>
-      </main>
-      <Footer />
+/** Shared shell for the legal pages. Navbar and Footer come from App. */
+const PolicyLayout: React.FC<PolicyLayoutProps> = ({ children, title, path, description }) => (
+  <main id="main" className="bg-background pb-20 pt-28 text-foreground">
+    <SEO title={`${title} | Summit Voice AI`} description={description} canonical={path} />
+    <div className="mx-auto max-w-3xl px-5">
+      <Link to="/" className="mb-6 inline-flex items-center gap-2 text-summit-cyan hover:underline">
+        <ArrowLeft size={18} aria-hidden="true" />
+        Back to home
+      </Link>
+      <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+      <p className="mt-2 text-sm text-white/60">Effective {COMPANY.effectiveDate}</p>
+      <div className="prose prose-invert prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-3 mt-8 max-w-none prose-headings:font-display prose-a:text-summit-cyan prose-strong:text-white">
+        {children}
+      </div>
     </div>
-  );
-};
+  </main>
+);
 
 export default PolicyLayout;

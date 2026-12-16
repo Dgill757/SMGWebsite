@@ -1,29 +1,17 @@
 {
-  "name": "SummitVoiceAI - #1 Voice AI for Service Businesses",
-  "short_name": "SummitVoiceAI",
-  "description": "Best voice AI for service-based businesses. Never miss calls, automate scheduling, qualify leads 24/7 with the number one voice AI company in United States.",
+  "name": "Summit Voice AI, a division of Summit Systems",
+  "short_name": "Summit Voice AI",
+  "description": "We find where roofing and home service companies lose calls, leads and cash, fix it, and keep it fixed. Voice AI answers every call 24/7 and books the job.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#7C3AED",
+  "background_color": "#0B1426",
+  "theme_color": "#0B1426",
   "orientation": "portrait-primary",
-  "categories": ["business", "productivity", "voice AI", "automation"],
   "icons": [
-    {
-      "src": "/favicon.ico",
-      "sizes": "16x16 32x32",
-      "type": "image/x-icon"
-    }
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "lang": "en-US",
   "dir": "ltr",
-  "scope": "/",
-  "keywords": [
-    "voice AI",
-    "voice AI service-based business", 
-    "best voice AI for businesses",
-    "voice AI receptionist",
-    "voice AI automation",
-    "number one voice AI company in United States"
-  ]
+  "scope": "/"
 }

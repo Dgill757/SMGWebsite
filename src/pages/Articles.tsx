@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Tag, ExternalLink } from 'lucide-react';
+import { Calendar, Tag } from 'lucide-react';
 import { SEO } from '@/lib/seo';
 import { getAllArticles, getArticlesByTag } from '@/data/articles';
 import { Button } from '@/components/ui/button';
@@ -25,21 +25,20 @@ const Articles: React.FC = () => {
   return (
     <>
       <SEO 
-        title="Articles & Reports | Insights, Statistics & Case Studies"
-        description="Actionable industry insights, AI statistics, and lead-generation reports for service businesses."
+        title="Articles | Summit Voice AI, a division of Summit Systems"
+        description="Plain-language articles for roofing and home service owners on missed calls, follow-up and keeping leads from going cold."
         keywords={["voice ai articles", "industry reports", "service business insights", "AI statistics", "lead generation"]}
       />
       
       <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/20">
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 pb-12 pt-28">
           {/* Header Section */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Articles & Reports
+              Articles
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Discover actionable industry insights, cutting-edge AI statistics, and proven lead-generation strategies that help service businesses thrive in the digital age.
-            </p>
+              Plain-language reads for roofing and home service owners on missed calls, follow-up and leads that go cold.</p>
           </div>
 
           {/* Tag Filter */}
@@ -122,10 +121,10 @@ const Articles: React.FC = () => {
           {/* Global CTA Section */}
           <div className="bg-gradient-to-r from-primary to-primary/90 rounded-xl p-8 md:p-12 text-center text-primary-foreground">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Want to see this in action?
+              Find out where you are losing jobs.
             </h2>
             <p className="text-lg md:text-xl mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-              Discover how Voice AI can transform your service business with a personalized demo tailored to your industry and needs.
+              Book a 30 minute call. We look at how your calls and leads are handled today and tell you what we would fix first.
             </p>
             <Button
               asChild
@@ -134,13 +133,10 @@ const Articles: React.FC = () => {
               className="text-lg px-8 py-3"
             >
               <a
-                href="https://link.dlgsolution.com/widget/bookings/summitvoiceai"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book"
                 className="inline-flex items-center"
               >
-                Book a Demo
-                <ExternalLink className="w-5 h-5 ml-2" />
+                Book a 30 minute call
               </a>
             </Button>
           </div>

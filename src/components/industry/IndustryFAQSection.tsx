@@ -25,7 +25,7 @@ const IndustryFAQSection = ({ faqs, industryName }: IndustryFAQSectionProps) => 
           Frequently Asked Questions
         </h2>
         <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
-          Common questions about SummitVoiceAI for {industryName}
+          Common questions about Summit Voice AI for {industryName}
         </p>
 
         <div className="max-w-3xl mx-auto">

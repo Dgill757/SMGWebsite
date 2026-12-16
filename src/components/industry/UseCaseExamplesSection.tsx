@@ -75,7 +75,7 @@ const ConversationFlow = ({ useCase }: { useCase: UseCase }) => {
               }`}
               style={{
                 background: step.type === 'ai'
-                  ? 'linear-gradient(135deg, #00D9FF, #7C3AED)'
+                  ? 'linear-gradient(135deg, #00D9F5, #0066FF)'
                   : 'rgba(255,255,255,0.08)',
               }}
             >
@@ -99,7 +99,7 @@ const UseCaseInfo = ({ useCase }: { useCase: UseCase }) => {
 
       <div className="glass rounded-lg p-4 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Check style={{ color: '#00D9FF' }} />
+          <Check style={{ color: '#00D9F5' }} />
           <h4 className="font-semibold">Outcome</h4>
         </div>
         <p>{useCase.outcome}</p>

@@ -285,7 +285,7 @@ const ArticleDetail: React.FC = () => {
               {
                 label: 'With Summit Voice AI (Gain)',
                 data: [0, 0, 0, 0, 0],
-                backgroundColor: '#8b5cf6',
+                backgroundColor: '#0066FF',
                 borderRadius: 6
               }
             ]
@@ -357,7 +357,7 @@ const ArticleDetail: React.FC = () => {
 
         const roiBlurb = $('roiBlurb');
         if (roiBlurb) {
-          roiBlurb.textContent = `Based on ${m} missed calls/month, an average client value of ${fmt(v)}, and a ${pct(cr*100)} close rate, you are potentially leaving ${fmt(missedNowRevenue + afterHoursLostNow)} on the table every month from missed and after-hours calls. Implementing Voice AI recovers an estimated ${fmt(recoveredMissedRevenue)} from calls alone, adds ${fmt(webUpliftRevenue)} from website conversations, revives ${fmt(dbReactivationRevenue)} from dormant leads, and offsets about ${fmt(receptionistSavings)} in receptionist workload — for an estimated monthly net ROI of ${fmt(net)} after a $${PLAN_PRICE} plan.`;
+          roiBlurb.textContent = `Based on ${m} missed calls/month, an average client value of ${fmt(v)}, and a ${pct(cr*100)} close rate, you are potentially leaving ${fmt(missedNowRevenue + afterHoursLostNow)} on the table every month from missed and after-hours calls. Implementing Voice AI recovers an estimated ${fmt(recoveredMissedRevenue)} from calls alone, adds ${fmt(webUpliftRevenue)} from website conversations, revives ${fmt(dbReactivationRevenue)} from dormant leads, and offsets about ${fmt(receptionistSavings)} in receptionist workload, for an estimated monthly net ROI of ${fmt(net)} after a $${PLAN_PRICE} plan.`;
         }
 
         const sixMo = Math.max(0, net) * 6;
@@ -388,7 +388,7 @@ const ArticleDetail: React.FC = () => {
   return (
     <>
       <SEO 
-        title={`${article.title} | SummitVoiceAI`}
+        title={`${article.title} | Summit Voice AI`}
         description={article.excerpt}
         keywords={article.tags}
       />
@@ -487,12 +487,12 @@ const ArticleDetail: React.FC = () => {
                 className="text-lg px-10 py-4 font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <a
-                  href={article.cta_calendly_url}
+                  href={article.cta_booking_url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center"
                 >
-                  Book Your Free Demo
+                  Book a 30 minute call
                   <ExternalLink className="w-5 h-5 ml-2" />
                 </a>
               </Button>
@@ -521,12 +521,12 @@ const ArticleDetail: React.FC = () => {
                   font-size: 1.125rem;               /* text-lg */
                   line-height: 1.2;
                   border-radius: 0.75rem;
-                  caret-color: #7c3aed;              /* visible caret */
+                  caret-color: #0066FF;              /* visible caret */
                   font-variant-numeric: tabular-nums;
                 }
                 .svai-input:focus {
                   outline: none;
-                  box-shadow: 0 0 0 3px rgba(124,58,237,.7);  /* clear purple focus ring */
+                  box-shadow: 0 0 0 3px rgba(0,102,255,.7);  /* clear purple focus ring */
                 }
                 
                 /* Ensure chart containers have proper height and Chart.js can render */
@@ -546,10 +546,10 @@ const ArticleDetail: React.FC = () => {
             <div className="bg-card/95 backdrop-blur rounded-3xl shadow-2xl p-8 md:p-12 border border-border/50">
               <div className="mb-8 text-center">
                 <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
-                  ROI Calculator — Summit Voice AI
+                  ROI Calculator, Summit Voice AI
                 </h2>
                 <p className="mt-3 text-muted-foreground max-w-3xl mx-auto">
-                  Plug in your numbers to see how much revenue you're leaving on the table from missed calls, slow follow-up, and silent web visitors — and what flips when AI answers <em>every</em> call, follows up instantly, and reactivates dormant leads.
+                  Plug in your numbers to see how much revenue you're leaving on the table from missed calls, slow follow-up, and silent web visitors, and what flips when AI answers <em>every</em> call, follows up instantly, and reactivates dormant leads.
                 </p>
               </div>
 
@@ -650,7 +650,7 @@ const ArticleDetail: React.FC = () => {
                       defaultValue="3500"
                       className="svai-input mt-1 w-full border border-input bg-background text-foreground focus:ring-0" 
                     />
-                    <p className="text-xs text-muted-foreground mt-1">If you don't have one, set to 0 — AI handles overflow & after-hours regardless.</p>
+                    <p className="text-xs text-muted-foreground mt-1">If you don't have one, set to 0, AI handles overflow & after-hours regardless.</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
@@ -712,7 +712,7 @@ const ArticleDetail: React.FC = () => {
                   Calculate ROI
                 </button>
                 <a 
-                  href={article.cta_calendly_url} 
+                  href={article.cta_booking_url} 
                   target="_blank" 
                   rel="noopener"
                   className="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 rounded-lg font-semibold border border-border text-foreground hover:border-foreground"
@@ -748,7 +748,7 @@ const ArticleDetail: React.FC = () => {
 
                   <div className="mt-5 rounded-lg bg-card border p-4">
                     <p id="roiBlurb" className="text-sm text-foreground leading-6">
-                      Enter your numbers and click "Calculate ROI" to see what you're leaving on the table — and what flips when every call is answered and every lead is followed up.
+                      Enter your numbers and click "Calculate ROI" to see what you're leaving on the table, and what flips when every call is answered and every lead is followed up.
                     </p>
                   </div>
                 </div>
@@ -900,7 +900,7 @@ const ArticleDetail: React.FC = () => {
                     // Narrative blurb
                     if (roiBlurb) {
                       roiBlurb.textContent =
-                        'Based on ' + m + ' missed calls/month, an average client value of ' + fmt(v) + ', and a ' + pct(cr*100) + ' close rate, you\'re potentially leaving ' + fmt(missedNowRevenue + afterHoursLostNow) + ' on the table every month from missed and after-hours calls that often drive straight to competitors. Implementing Voice AI now recovers an estimated ' + fmt(recoveredMissedRevenue) + ' from calls alone, adds ' + fmt(webUpliftRevenue) + ' from website conversations, revives ' + fmt(dbReactivationRevenue) + ' from dormant leads, and offsets about ' + fmt(receptionistSavings) + ' in receptionist workload — for an estimated monthly net ROI of ' + fmt(net) + ' after a $' + PLAN_PRICE + ' plan.';
+                        'Based on ' + m + ' missed calls/month, an average client value of ' + fmt(v) + ', and a ' + pct(cr*100) + ' close rate, you\'re potentially leaving ' + fmt(missedNowRevenue + afterHoursLostNow) + ' on the table every month from missed and after-hours calls that often drive straight to competitors. Implementing Voice AI now recovers an estimated ' + fmt(recoveredMissedRevenue) + ' from calls alone, adds ' + fmt(webUpliftRevenue) + ' from website conversations, revives ' + fmt(dbReactivationRevenue) + ' from dormant leads, and offsets about ' + fmt(receptionistSavings) + ' in receptionist workload, for an estimated monthly net ROI of ' + fmt(net) + ' after a $' + PLAN_PRICE + ' plan.';
                     }
 
                     // 6–12 month outlook
