@@ -13,7 +13,7 @@ export default {
 	theme: {
 		container: {
 			center: true,
-			padding: '2rem',
+			padding: { DEFAULT: '1rem', sm: '1.5rem', lg: '2rem' },
 			screens: {
 				'2xl': '1400px'
 			}
@@ -63,14 +63,29 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Custom colors
+				// Summit Systems palette
+				summit: {
+					midnight: '#0B1426',
+					'midnight-2': '#101C33',
+					blue: '#0066FF',
+					cyan: '#00D9F5',
+					indigo: '#1539E8',
+					platinum: '#F5F7FA',
+					ink: '#1A2233',
+					slate: '#5A6577',
+					line: '#DCE3EE',
+				},
 				voiceai: {
-					primary: '#7C3AED',
-					secondary: '#3B82F6',
-					accent: '#F472B6',
-					dark: '#1A1E36',
-					light: '#F9FAFB',
+					primary: '#0066FF',
+					secondary: '#00D9F5',
+					accent: '#00D9F5',
+					dark: '#0B1426',
+					light: '#F5F7FA',
 				}
+			},
+			fontFamily: {
+				sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
+				display: ['Montserrat', 'Inter', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -132,9 +147,9 @@ export default {
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 					'neural-pattern': 'radial-gradient(circle at 1px 1px, rgba(255,255,255,.18) 1px, transparent 0)',
-				'hero-gradient': 'linear-gradient(90deg, #7C3AED 0%, #3B82F6 50%, #F472B6 100%)',
+				'hero-gradient': 'linear-gradient(90deg, #0066FF 0%, #0066FF 50%, #00D9F5 100%)',
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
 } satisfies Config;
