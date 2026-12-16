@@ -1,4 +1,4 @@
-// Service pages for Summit Systems. No prices here. Pricing is set in a written Order Form.
+// Service pages for Summit Voice AI. No prices here. Pricing is set in a written Order Form.
 
 export interface ServiceFaq { question: string; answer: string }
 export interface ServiceItem {
@@ -20,9 +20,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'voice-ai-receptionist',
     title: 'Voice AI receptionist for contractors',
     short: 'Answers every call 24/7, asks the right questions and books the job.',
-    metaTitle: 'AI Receptionist for Contractors | Voice AI Receptionist | Summit Systems',
+    metaTitle: 'AI Receptionist for Contractors | Voice AI Receptionist | Summit Voice AI',
     metaDescription:
-      'A voice AI receptionist for roofers and home service contractors. Answers every call 24/7, qualifies the caller and books the job. Nationwide, built in Germantown, Maryland by Summit Systems.',
+      'A voice AI receptionist for roofers and home service contractors. Answers every call 24/7, qualifies the caller and books the job. Nationwide, built in Germantown, Maryland by Summit Voice AI.',
     keywords: ['voice AI receptionist', 'AI receptionist for contractors', 'AI receptionist for roofers', '24/7 call answering', 'AI phone answering for home services'],
     lead: 'Your crew is on a roof. The phone rings. A homeowner with a leak calls the next company on the list. A voice AI receptionist makes sure that call gets answered every time.',
     body: [
@@ -48,9 +48,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'revenue-leak-audit',
     title: 'Revenue leak audit',
     short: 'We look at your calls, follow-up and CRM and find where the money leaks out.',
-    metaTitle: 'Revenue Leak Audit for Roofing and Home Service Companies | Summit Systems',
+    metaTitle: 'Revenue Leak Audit for Roofing and Home Service Companies | Summit Voice AI',
     metaDescription:
-      'A revenue leak audit finds where your company loses calls, leads and cash: missed calls, slow follow-up, cold estimates and dead CRM contacts. Done by Summit Systems, nationwide.',
+      'A revenue leak audit finds where your company loses calls, leads and cash: missed calls, slow follow-up, cold estimates and dead CRM contacts. Done by Summit Voice AI, a division of Summit Systems, nationwide.',
     keywords: ['revenue leak audit', 'business systems audit', 'missed call audit', 'roofing business audit', 'lead leakage'],
     lead: 'Most contractors do not have a lead problem. They have a leak problem. The audit shows you exactly where it is.',
     body: [
@@ -75,9 +75,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'missed-call-recovery',
     title: 'Missed call recovery',
     short: 'Turn calls that go to voicemail into booked jobs.',
-    metaTitle: 'Missed Call Recovery for Roofers and Contractors | Summit Systems',
+    metaTitle: 'Missed Call Recovery for Roofers and Contractors | Summit Voice AI',
     metaDescription:
-      'Missed call recovery for roofing and home service companies. 67% of calls to small businesses go unanswered. We answer them, text back and book the job. Summit Systems, nationwide.',
+      'Missed call recovery for roofing and home service companies. 67% of calls to small businesses go unanswered. We answer them, text back and book the job. Summit Voice AI, nationwide.',
     keywords: ['missed call recovery', 'missed call text back', 'roofing missed calls', 'voice AI for contractors', 'after hours call answering'],
     lead: 'At a $9,500 average job, one missed call is a real number. Missing three to five a day adds up fast.',
     body: [
@@ -99,9 +99,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'crm-follow-up-automation',
     title: 'CRM and follow-up automation',
     short: 'Speed to lead, estimate rescue and database reactivation that run themselves.',
-    metaTitle: 'CRM and Follow-Up Automation for Contractors | Summit Systems',
+    metaTitle: 'CRM and Follow-Up Automation for Contractors | Summit Voice AI',
     metaDescription:
-      'CRM setup, speed to lead, estimate follow-up and database reactivation for roofers and home service companies. Built and kept running by Summit Systems, nationwide.',
+      'CRM setup, speed to lead, estimate follow-up and database reactivation for roofers and home service companies. Built and kept running by Summit Voice AI, nationwide.',
     keywords: ['CRM automation for contractors', 'speed to lead', 'database reactivation', 'estimate follow up automation', 'roofing CRM'],
     lead: 'New leads, open estimates and old contacts all need a follow-up. Doing it by hand does not scale. We build it into your CRM and keep it running.',
     body: [
@@ -124,9 +124,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'ai-automations',
     title: 'Business systems builder and AI automations',
     short: 'Custom automations that tie your phones, CRM, calendar and reporting together.',
-    metaTitle: 'Business Systems Builder and Automation Specialist | Summit Systems',
+    metaTitle: 'Business Systems Builder and Automation Specialist | Summit Voice AI',
     metaDescription:
-      'Summit Systems is a business systems builder and automation specialist. We build AI automations that connect calls, leads, CRM, scheduling and reporting for contractors and service companies nationwide.',
+      'Summit Voice AI, a division of Summit Systems, is a business systems builder and automation specialist. We build AI automations that connect calls, leads, CRM, scheduling and reporting for contractors and service companies nationwide.',
     keywords: ['business systems builder', 'automation specialist', 'AI automations', 'workflow automation for contractors', 'business automation'],
     lead: 'A pile of apps is not a system. We build the connected system behind your front office and keep it working.',
     body: [
@@ -172,9 +172,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'smart-websites',
     title: 'Smart website builder',
     short: 'New websites built to turn visitors into calls and booked jobs.',
-    metaTitle: 'Smart Website Builder for Contractors | Summit Systems',
+    metaTitle: 'Smart Website Builder for Contractors | Summit Voice AI',
     metaDescription:
-      'A smart website builder for roofing and home service companies. New websites with voice AI, online booking and CRM follow-up built in. Summit Systems, nationwide.',
+      'A smart website builder for roofing and home service companies. New websites with voice AI, online booking and CRM follow-up built in. Summit Voice AI, nationwide.',
     keywords: ['smart website builder', 'website for roofers', 'contractor website design', 'AI website', 'voice enabled website'],
     lead: 'Your website should work like a front desk that never closes.',
     body: [
@@ -196,9 +196,9 @@ export const SERVICES: ServiceItem[] = [
     slug: 'review-automation',
     title: 'Review automation',
     short: 'Ask happy customers for a Google review right after the job.',
-    metaTitle: 'Review Automation for Roofers and Contractors | Summit Systems',
+    metaTitle: 'Review Automation for Roofers and Contractors | Summit Voice AI',
     metaDescription:
-      'Automated Google review requests for roofing and home service companies. Ask customers right after the job and build the reviews that win the next call. Summit Systems.',
+      'Automated Google review requests for roofing and home service companies. Ask customers right after the job and build the reviews that win the next call. Summit Voice AI.',
     keywords: ['review automation', 'Google review requests', 'roofing reviews', 'reputation management for contractors'],
     lead: 'Reviews decide who gets the call. Most happy customers just never get asked.',
     body: [
@@ -220,7 +220,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'estimating-software',
     title: 'Estimating software (Summit Estimates)',
     short: 'Faster, more consistent estimates for roofing and home service companies.',
-    metaTitle: 'Estimating Software for Roofers | Summit Estimates by Summit Systems',
+    metaTitle: 'Estimating Software for Roofers | Summit Estimates, a Summit Systems division',
     metaDescription:
       'Summit Estimates is the estimating software division of Summit Systems. Build faster, more consistent estimates for roofing and home service companies, nationwide.',
     keywords: ['estimating software', 'roofing estimating software', 'Summit Estimates', 'contractor estimating', 'roof estimate software'],

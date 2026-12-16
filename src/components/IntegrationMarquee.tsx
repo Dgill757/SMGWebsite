@@ -24,33 +24,28 @@ export function IntegrationMarquee() {
     <div style={{
       padding: '32px 0 28px',
       overflow: 'hidden',
-      borderTop: '1px solid rgba(255,255,255,0.04)',
-      borderBottom: '1px solid rgba(255,255,255,0.04)',
-      position: 'relative',
-    }}>
+      borderTop: '1px solid #DCE3EE',
+      borderBottom: '1px solid #DCE3EE',
+      position: 'relative'}}>
       <div style={{
         position: 'absolute', top: 0, left: 0, width: '120px', height: '100%',
-        background: 'linear-gradient(to right, rgba(0,8,16,1), transparent)',
-        zIndex: 2, pointerEvents: 'none',
-      }} />
+        background: 'linear-gradient(to right, transparent, transparent)',
+        zIndex: 2, pointerEvents: 'none'}} />
       <div style={{
         position: 'absolute', top: 0, right: 0, width: '120px', height: '100%',
-        background: 'linear-gradient(to left, rgba(0,8,16,1), transparent)',
-        zIndex: 2, pointerEvents: 'none',
-      }} />
+        background: 'linear-gradient(to left, transparent, transparent)',
+        zIndex: 2, pointerEvents: 'none'}} />
       <p style={{
-        textAlign: 'center', fontSize: '0.67rem', letterSpacing: '0.14em',
-        color: 'rgba(0,217,245,0.55)', fontWeight: 700, marginBottom: '20px',
-        textTransform: 'uppercase',
-      }}>
+        textAlign: 'center', fontSize: '0.8125rem', letterSpacing: '0.14em',
+        color: '#0066FF', fontWeight: 700, marginBottom: '20px',
+        textTransform: 'uppercase'}}>
         Integrates With Tools You Already Use
       </p>
       <div
         style={{
           display: 'flex',
           width: 'max-content',
-          animation: 'im-scroll 38s linear infinite',
-        }}
+          animation: 'im-scroll 38s linear infinite'}}
         onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.animationPlayState = 'paused'}
         onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.animationPlayState = 'running'}
       >
@@ -61,12 +56,11 @@ export function IntegrationMarquee() {
             gap: '8px',
             padding: '8px 18px',
             margin: '0 6px',
-            border: '1px solid rgba(255,255,255,0.08)',
+            border: '1px solid #DCE3EE',
             borderRadius: '999px',
-            background: 'rgba(255,255,255,0.03)',
+            background: '#FFFFFF',
             whiteSpace: 'nowrap',
-            flexShrink: 0,
-          }}>
+            flexShrink: 0}}>
             <img
               src={item.logo}
               alt={item.name}
@@ -75,17 +69,15 @@ export function IntegrationMarquee() {
                 height: '20px',
                 objectFit: 'contain',
                 borderRadius: '3px',
-                display: 'block',
-              }}
+                display: 'block'}}
               onError={e => {
                 e.currentTarget.style.display = 'none';
               }}
             />
             <span style={{
-              fontSize: '0.78rem',
+              fontSize: '0.8125rem',
               fontWeight: 600,
-              color: 'rgba(255,255,255,0.72)',
-            }}>
+              color: 'rgba(26,34,51,0.85)'}}>
               {item.name}
             </span>
           </div>

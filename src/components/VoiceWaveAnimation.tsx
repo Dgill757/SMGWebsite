@@ -26,8 +26,7 @@ const VoiceWaveAnimation: React.FC<VoiceWaveAnimationProps> = ({
           style={{ 
             animationDelay: `${getRandomDelay()}s`,
             height: isAnimating ? '20px' : '12px',
-            opacity: isAnimating ? 1 : 0.5
-          }}
+            opacity: isAnimating ? 1 : 0.5}}
         />
       ))}
     </div>

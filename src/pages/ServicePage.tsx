@@ -95,7 +95,7 @@ const ServicePage: React.FC = () => {
 
         <section className="bg-white py-16 text-summit-ink">
           <div className="mx-auto max-w-[1000px] px-5">
-            <h2 className="font-display text-2xl font-extrabold">More from Summit Systems</h2>
+            <h2 className="font-display text-2xl font-extrabold">More from Summit Voice AI</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {related.map((r) => (
                 <li key={r.slug}>
@@ -107,7 +107,7 @@ const ServicePage: React.FC = () => {
               ))}
             </ul>
             <p className="mt-8 text-sm text-summit-slate">
-              Summit Systems, {COMPANY.address.line}. Serving contractors nationwide, with Maryland, DC and Baltimore local coverage.
+              {COMPANY.divisionLine}, {COMPANY.address.line}. Serving contractors nationwide, with Maryland, DC and Baltimore local coverage.
             </p>
           </div>
         </section>

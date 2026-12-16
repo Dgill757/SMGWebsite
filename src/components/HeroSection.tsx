@@ -32,20 +32,18 @@ const HeroSection: React.FC = () => {
       <div className="mx-auto flex min-h-[max(640px,88svh)] max-w-[1200px] flex-col justify-center px-5 pb-24 pt-[112px] lg:pt-[136px]">
         <div className="max-w-[660px]">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-summit-cyan">
-            Nationwide Voice AI and business systems builder
+            Summit Voice AI, a division of Summit Systems
           </p>
 
           <h1
             id="hero-heading"
             className="mt-5 font-display text-[36px] font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[60px]"
           >
-            We find where you lose calls, leads and cash. Then we fix it and keep it fixed.
+            Stop losing jobs to missed calls. A voice AI receptionist that answers every one.
           </h1>
 
           <p className="mt-6 max-w-[580px] text-[17px] leading-relaxed text-white/80 sm:text-lg">
-            Summit Systems audits your company for revenue leaks and builds the system that closes them: a voice AI
-            receptionist that answers every call 24/7, AI follow-up, smart websites, SEO and estimating software, for
-            roofers and home service companies across the United States.
+            Ava answers every call 24/7, books the inspection and follows up on every lead, so the roofing and home service companies we work with, nationwide, stop handing jobs to whoever picks up first. We also audit your company for revenue leaks and build the automation, SEO and smart websites that keep it fixed.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">

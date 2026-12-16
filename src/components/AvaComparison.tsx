@@ -31,7 +31,7 @@ const after = [
   { icon: '🏆', text: 'You get the job before they even hang up' },
   { icon: '🔄', text: 'Auto-syncs to ServiceTitan, HubSpot, GHL' },
   { icon: '🌙', text: '24/7/365 - Ava never sleeps or calls in sick' },
-  { icon: '💵', text: 'Costs as little as $16/day vs. $180+/day for a receptionist' },
+  { icon: '💵', text: 'Costs far less than the $180+/day a full-time receptionist does' },
 ];
 
 export function AvaComparison() {
@@ -41,19 +41,17 @@ export function AvaComparison() {
       style={{
         padding: '96px 24px',
         maxWidth: '1100px',
-        margin: '0 auto',
-      }}
+        margin: '0 auto'}}
     >
-      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '64px'}}>
         <p
           style={{
-            fontSize: '0.72rem',
+            fontSize: '0.8125rem',
             letterSpacing: '0.14em',
-            color: 'rgba(0,217,245,0.7)',
+            color: '#0066FF',
             fontWeight: 700,
             marginBottom: '16px',
-            textTransform: 'uppercase',
-          }}
+            textTransform: 'uppercase'}}
         >
           The Difference Is Immediate
         </p>
@@ -61,18 +59,13 @@ export function AvaComparison() {
           style={{
             fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
             fontWeight: 800,
-            color: '#ffffff',
+            color: '#1A2233',
             lineHeight: 1.2,
-            margin: 0,
-          }}
+            margin: 0}}
         >
           Your Roofing Business,{' '}
           <span
-            style={{
-              background: 'linear-gradient(135deg, #00D9F5, #0066FF)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
+            style={{ color: '#0066FF'}}
           >
             Before and After Ava
           </span>
@@ -80,11 +73,10 @@ export function AvaComparison() {
         <p
           style={{
             fontSize: '0.98rem',
-            color: 'rgba(255,255,255,0.72)',
+            color: 'rgba(26,34,51,0.85)',
             lineHeight: 1.65,
             maxWidth: '760px',
-            margin: '18px auto 0',
-          }}
+            margin: '18px auto 0'}}
         >
           Teo Roofing booked 582 appointments in 12 months - that's $4.1M+ in
           revenue they would have left on the table. Now replicated across 42+ companies.
@@ -95,26 +87,23 @@ export function AvaComparison() {
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: '24px',
-        }}
+          gap: '24px'}}
         className="comparison-grid"
       >
         <FadeUp delay={0}>
           <div
             style={{
-              background: 'rgba(239,68,68,0.05)',
-              border: '1px solid rgba(239,68,68,0.2)',
+              background: 'rgba(239,68,68,0.070)',
+              border: '1px solid rgba(239,68,68,0.26)',
               borderRadius: '20px',
-              padding: '32px',
-            }}
+              padding: '32px'}}
           >
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                marginBottom: '28px',
-              }}
+                marginBottom: '28px'}}
             >
               <div
                 style={{
@@ -122,17 +111,15 @@ export function AvaComparison() {
                   height: '10px',
                   borderRadius: '50%',
                   background: '#EF4444',
-                  boxShadow: '0 0 10px rgba(239,68,68,0.6)',
-                }}
+                  boxShadow: '0 8px 28px rgba(11,20,38,0.08)'}}
               />
               <span
                 style={{
-                  fontSize: '0.8rem',
+                  fontSize: '0.9375rem',
                   fontWeight: 700,
                   letterSpacing: '0.1em',
-                  color: 'rgba(239,68,68,0.9)',
-                  textTransform: 'uppercase',
-                }}
+                  color: '#DC2626',
+                  textTransform: 'uppercase'}}
               >
                 Without Ava
               </span>
@@ -147,11 +134,10 @@ export function AvaComparison() {
                   marginBottom: i < before.length - 1 ? '16px' : 0,
                   padding: '12px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(239,68,68,0.04)',
-                }}
+                  background: 'rgba(239,68,68,0.056)'}}
               >
-                <span style={{ fontSize: '1.1rem', flexShrink: 0 }}>{item.icon}</span>
-                <span style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
+                <span style={{ fontSize: '1.1rem', flexShrink: 0}}>{item.icon}</span>
+                <span style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.85)', lineHeight: 1.5}}>
                   {item.text}
                 </span>
               </div>
@@ -162,39 +148,35 @@ export function AvaComparison() {
         <FadeUp delay={0.15}>
           <div
             style={{
-              background: 'rgba(0,217,245,0.04)',
-              border: '1px solid rgba(0,217,245,0.25)',
+              background: 'rgba(0,102,255,0.056)',
+              border: '1px solid rgba(0,102,255,0.35)',
               borderRadius: '20px',
               padding: '32px',
-              boxShadow: '0 0 40px rgba(0,217,245,0.06)',
-            }}
+              boxShadow: '0 8px 28px rgba(11,20,38,0.08)'}}
           >
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                marginBottom: '28px',
-              }}
+                marginBottom: '28px'}}
             >
               <div
                 style={{
                   width: '10px',
                   height: '10px',
                   borderRadius: '50%',
-                  background: '#00D9F5',
-                  boxShadow: '0 0 10px rgba(0,217,245,0.8)',
-                  animation: 'pulse 2s ease-in-out infinite',
-                }}
+                  background: 'rgba(0,102,255,0.120)',
+                  boxShadow: '0 8px 28px rgba(11,20,38,0.08)',
+                  animation: 'pulse 2s ease-in-out infinite'}}
               />
               <span
                 style={{
-                  fontSize: '0.8rem',
+                  fontSize: '0.9375rem',
                   fontWeight: 700,
                   letterSpacing: '0.1em',
-                  color: '#00D9F5',
-                  textTransform: 'uppercase',
-                }}
+                  color: '#0066FF',
+                  textTransform: 'uppercase'}}
               >
                 With Ava
               </span>
@@ -209,11 +191,10 @@ export function AvaComparison() {
                   marginBottom: i < after.length - 1 ? '16px' : 0,
                   padding: '12px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(0,217,245,0.03)',
-                }}
+                  background: 'rgba(0,102,255,0.042)'}}
               >
-                <span style={{ fontSize: '1.1rem', flexShrink: 0 }}>{item.icon}</span>
-                <span style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.5 }}>
+                <span style={{ fontSize: '1.1rem', flexShrink: 0}}>{item.icon}</span>
+                <span style={{ fontSize: '0.9375rem', color: '#1A2233', lineHeight: 1.5}}>
                   {item.text}
                 </span>
               </div>

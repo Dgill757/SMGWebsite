@@ -62,10 +62,10 @@ const Footer: React.FC = () => {
       <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
           <div>
-            <img src="/brand/summit-systems-lockup-dark.png" alt="Summit Systems" width={190} height={42} loading="lazy" className="h-9 w-auto" />
+            <img src="/assets/summitvoiceai-logo.png" alt="Summit Voice AI" width={190} height={44} loading="lazy" className="h-10 w-auto" />
             <p className="mt-3 font-display text-sm font-semibold text-summit-cyan">{COMPANY.divisionLine}</p>
             <p className="mt-3 max-w-[300px] text-[15px] leading-relaxed text-white/70">
-              Nationwide Voice AI and business systems builder. We find where roofing and home service companies lose calls, leads and cash, fix it, and build the system that keeps it fixed.
+              A voice AI receptionist that answers every call, books the job and follows up, built for roofers and home service companies nationwide. Sister divisions: Summit Marketing Group (SEO and websites) and Summit Estimates (roof estimating).
             </p>
             <ul className="mt-5 space-y-2.5 text-[15px] text-white/85">
               <li>

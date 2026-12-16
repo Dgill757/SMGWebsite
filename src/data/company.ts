@@ -2,7 +2,8 @@
 // Do not hard-code the phone number, address or email anywhere else.
 
 export const COMPANY = {
-  brand: 'Summit Systems',
+  brand: 'Summit Voice AI',
+  parent: 'Summit Systems',
   division: 'Summit Voice AI',
   divisionLine: 'Summit Voice AI, a division of Summit Systems',
   // Existing legal entity. Use in legal pages and JSON-LD legalName only.

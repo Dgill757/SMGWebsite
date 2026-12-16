@@ -77,13 +77,8 @@ const ProofSection: React.FC = () => {
           Real companies. Real numbers.
         </h2>
 
-        <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {COUNTER_STATS.map((s) => (
-            <Counter key={s.label} stat={s} />
-          ))}
-        </dl>
 
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SECONDARY_FACTS.map((f) => (
             <li key={f.label} className="flex items-baseline gap-3 rounded-xl border border-summit-line bg-white px-5 py-4">
               <span className="font-display text-2xl font-extrabold text-summit-ink">{f.value}</span>
@@ -127,9 +122,9 @@ const ProofSection: React.FC = () => {
               )}
             </div>
 
-            <dl className="grid grid-cols-2 content-center gap-px bg-white/10 lg:border-l lg:border-white/10">
+            <dl className="grid grid-cols-2 grid-rows-2 gap-px bg-white/10 lg:border-l lg:border-white/10">
               {featured.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col bg-summit-midnight-2 p-6 sm:p-8">
+                <div key={m.label} className="flex flex-col justify-center bg-summit-midnight-2 p-6 sm:p-8">
                   <dd className="order-1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-[40px]">{m.value}</dd>
                   <dt className="order-2 mt-1.5 text-[13.5px] leading-snug text-white/65">{m.label}</dt>
                 </div>

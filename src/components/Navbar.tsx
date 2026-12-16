@@ -4,11 +4,15 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { COMPANY, BOOKING_LINKS } from '@/data/company';
 
 const NAV_LINKS = [
+  { label: 'Features', id: 'features' },
   { label: 'How it works', id: 'how-it-works' },
-  { label: 'What we build', id: 'what-we-build' },
+  { label: 'Industries', id: 'use-cases' },
   { label: 'Results', id: 'results' },
+  { label: 'Services', id: 'what-we-build' },
   { label: 'FAQ', id: 'faq' },
 ];
+
+const REVENUE_RECOVERY_URL = 'https://revenuerecovery.summitvoiceai.com';
 
 const linkClass =
   'whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors';
@@ -18,6 +22,7 @@ const Navbar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const solid = scrolled || menuOpen || location.pathname !== '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -39,7 +44,7 @@ const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || menuOpen ? 'bg-summit-midnight/95 backdrop-blur border-b border-white/10' : 'bg-transparent'
+        solid ? 'bg-summit-midnight/95 backdrop-blur border-b border-white/10' : 'bg-transparent'
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-4 px-5">
@@ -47,27 +52,32 @@ const Navbar: React.FC = () => {
           to="/"
           onClick={() => window.scrollTo(0, 0)}
           className="flex items-center gap-3 shrink-0"
-          aria-label="Summit Systems, Summit Voice AI home"
+          aria-label="Summit Voice AI, a division of Summit Systems. Home"
         >
           <img
-            src="/brand/summit-systems-lockup-dark.png"
-            alt="Summit Systems"
-            width={154}
-            height={34}
-            className="h-[30px] w-auto sm:h-[34px]"
+            src="/assets/summitvoiceai-logo.png"
+            alt="Summit Voice AI"
+            width={174}
+            height={40}
+            className="h-[32px] w-auto sm:h-[38px]"
           />
-          <span className="hidden sm:block h-6 w-px bg-white/25" aria-hidden="true" />
-          <span className="hidden sm:block font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
-            Voice AI
+          <span className="hidden 2xl:block h-6 w-px bg-white/25" aria-hidden="true" />
+          <span className="hidden 2xl:block text-[11px] font-medium leading-tight text-white/70">
+            a division of
+            <br />
+            <span className="font-display font-semibold uppercase tracking-[0.12em] text-white/90">Summit Systems</span>
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden xl:flex items-center gap-1">
           {NAV_LINKS.map(({ label, id }) => (
             <a key={id} href={`/#${id}`} onClick={(e) => goTo(id, e)} className={linkClass}>
               {label}
             </a>
           ))}
+          <a href={REVENUE_RECOVERY_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            Revenue Recovery
+          </a>
           <Link to="/industries" className={linkClass}>
             Who we serve
           </Link>
@@ -100,7 +110,7 @@ const Navbar: React.FC = () => {
           </a>
           <button
             type="button"
-            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/10"
+            className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/10"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
@@ -112,7 +122,7 @@ const Navbar: React.FC = () => {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-menu" className="lg:hidden border-t border-white/10 bg-summit-midnight">
+        <div id="mobile-menu" className="xl:hidden border-t border-white/10 bg-summit-midnight">
           <div className="mx-auto flex max-w-[1200px] flex-col px-5 py-3">
             {NAV_LINKS.map(({ label, id }) => (
               <a
@@ -124,6 +134,9 @@ const Navbar: React.FC = () => {
                 {label}
               </a>
             ))}
+            <a href={REVENUE_RECOVERY_URL} target="_blank" rel="noopener noreferrer" className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
+              Revenue Recovery
+            </a>
             <Link to="/industries" onClick={() => setMenuOpen(false)} className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
               Who we serve
             </Link>

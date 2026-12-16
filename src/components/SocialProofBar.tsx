@@ -10,19 +10,17 @@ const stats = [
 export function SocialProofBar() {
   return (
     <div style={{
-      background: 'rgba(0,217,245,0.03)',
-      borderTop: '1px solid rgba(0,217,245,0.1)',
-      borderBottom: '1px solid rgba(0,217,245,0.1)',
-      padding: '28px 24px',
-    }}>
+      background: 'rgba(0,102,255,0.042)',
+      borderTop: '1px solid rgba(0,102,255,0.20)',
+      borderBottom: '1px solid rgba(0,102,255,0.20)',
+      padding: '28px 24px'}}>
       <div style={{
         maxWidth: '900px',
         margin: '0 auto',
         display: 'grid',
         gridTemplateColumns: 'repeat(4, 1fr)',
         gap: '24px',
-        textAlign: 'center',
-      }}
+        textAlign: 'center'}}
       className="social-proof-grid"
       >
         {stats.map((stat, i) => (
@@ -30,19 +28,17 @@ export function SocialProofBar() {
             <div style={{
               fontSize: 'clamp(1.4rem, 3vw, 2rem)',
               fontWeight: 800,
-              color: '#00D9F5',
+              color: '#0066FF',
               lineHeight: 1.1,
               marginBottom: '4px',
-              textShadow: '0 0 20px rgba(0,217,245,0.4)',
-            }}>
+              textShadow: 'none'}}>
               {stat.value}
             </div>
             <div style={{
-              fontSize: '0.72rem',
-              color: 'rgba(255,255,255,0.5)',
+              fontSize: '0.8125rem',
+              color: 'rgba(26,34,51,0.72)',
               fontWeight: 500,
-              letterSpacing: '0.03em',
-            }}>
+              letterSpacing: '0.03em'}}>
               {stat.label}
             </div>
           </div>

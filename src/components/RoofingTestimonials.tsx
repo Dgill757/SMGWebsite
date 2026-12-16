@@ -66,24 +66,23 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
         flexShrink: 0,
         width: '320px',
         margin: '0 10px',
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: '#FFFFFF',
+        border: '1px solid #DCE3EE',
         borderRadius: '16px',
         padding: '24px',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
         transition: 'border-color 0.25s ease',
-        cursor: 'default',
-      }}
+        cursor: 'default'}}
       onMouseEnter={e => {
         e.currentTarget.style.borderColor = `${t.color}40`;
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)';
+        e.currentTarget.style.borderColor = '#DCE3EE';
       }}
     >
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: '12px', alignItems: 'center'}}>
         <div
           style={{
             width: '44px',
@@ -94,19 +93,18 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '0.75rem',
+            fontSize: '0.8125rem',
             fontWeight: 800,
             color: t.color,
-            flexShrink: 0,
-          }}
+            flexShrink: 0}}
         >
           {t.initials}
         </div>
         <div>
-          <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'rgba(255,255,255,0.9)' }}>
+          <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#1A2233'}}>
             {t.company}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.4)', fontWeight: 500 }}>
+          <div style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)', fontWeight: 500}}>
             {t.name} · {t.role}
           </div>
         </div>
@@ -114,12 +112,11 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
 
       <p
         style={{
-          fontSize: '0.85rem',
-          color: 'rgba(255,255,255,0.65)',
+          fontSize: '0.9375rem',
+          color: 'rgba(26,34,51,0.85)',
           lineHeight: 1.65,
           margin: 0,
-          fontStyle: 'italic',
-        }}
+          fontStyle: 'italic'}}
       >
         "{t.quote}"
       </p>
@@ -133,12 +130,11 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
           borderRadius: '999px',
           background: `${t.color}12`,
           border: `1px solid ${t.color}25`,
-          fontSize: '0.7rem',
+          fontSize: '0.8125rem',
           fontWeight: 700,
           color: t.color,
           letterSpacing: '0.04em',
-          alignSelf: 'flex-start',
-        }}
+          alignSelf: 'flex-start'}}
       >
         📊 {t.metric}
       </div>
@@ -148,17 +144,16 @@ function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
 
 export function RoofingTestimonials() {
   return (
-    <section style={{ padding: '80px 0', overflow: 'hidden' }}>
-      <div style={{ textAlign: 'center', marginBottom: '48px', padding: '0 24px' }}>
+    <section style={{ padding: '80px 0', overflow: 'hidden'}}>
+      <div style={{ textAlign: 'center', marginBottom: '48px', padding: '0 24px'}}>
         <p
           style={{
-            fontSize: '0.72rem',
+            fontSize: '0.8125rem',
             letterSpacing: '0.14em',
-            color: 'rgba(0,217,245,0.7)',
+            color: '#0066FF',
             fontWeight: 700,
             marginBottom: '12px',
-            textTransform: 'uppercase',
-          }}
+            textTransform: 'uppercase'}}
         >
           WHAT ROOFING BUSINESS OWNERS ARE SAYING
         </p>
@@ -166,19 +161,18 @@ export function RoofingTestimonials() {
           style={{
             fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
             fontWeight: 800,
-            color: '#ffffff',
+            color: '#1A2233',
             margin: '0 0 12px',
-            lineHeight: 1.2,
-          }}
+            lineHeight: 1.2}}
         >
           42+ Businesses. Millions Recovered.
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.9rem', maxWidth: '500px', margin: '0 auto' }}>
+        <p style={{ color: 'rgba(26,34,51,0.72)', fontSize: '0.9375rem', maxWidth: '500px', margin: '0 auto'}}>
           Real results from roofing companies that stopped losing leads after hours.
         </p>
       </div>
 
-      <div style={{ position: 'relative' }}>
+      <div style={{ position: 'relative'}}>
         <div
           style={{
             position: 'absolute',
@@ -186,10 +180,9 @@ export function RoofingTestimonials() {
             left: 0,
             width: '120px',
             height: '100%',
-            background: 'linear-gradient(to right, rgba(0,8,16,1), transparent)',
+            background: 'linear-gradient(to right, transparent, transparent)',
             zIndex: 2,
-            pointerEvents: 'none',
-          }}
+            pointerEvents: 'none'}}
         />
         <div
           style={{
@@ -198,14 +191,13 @@ export function RoofingTestimonials() {
             right: 0,
             width: '120px',
             height: '100%',
-            background: 'linear-gradient(to left, rgba(0,8,16,1), transparent)',
+            background: 'linear-gradient(to left, transparent, transparent)',
             zIndex: 2,
-            pointerEvents: 'none',
-          }}
+            pointerEvents: 'none'}}
         />
 
         <div
-          style={{ display: 'flex', width: 'max-content', animation: 'testimonial-scroll 50s linear infinite' }}
+          style={{ display: 'flex', width: 'max-content', animation: 'testimonial-scroll 50s linear infinite'}}
           onMouseEnter={e => {
             e.currentTarget.style.animationPlayState = 'paused';
           }}

@@ -103,7 +103,7 @@ void main(){
 
   vec4 clip = u_mvp * vec4(p, 1.0);
   gl_Position = clip;
-  gl_PointSize = (1.6 + a_seed.w * 2.2) * u_scale / clip.w;
+  gl_PointSize = (1.6 + a_seed.w * 2.2) * (u_scale / 900.0) * (3.7 / clip.w);
   v_col = col;
   v_a = alpha;
 }`;

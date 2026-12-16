@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 
-// ── Video data — swap YouTube IDs when real demos are ready ──────────────────
+// ── Video data, swap YouTube IDs when real demos are ready ──────────────────
 const VIDEOS = [
   {
     src: '/Demo-videos/Roofing-Demo-compressed.mp4',
@@ -62,23 +62,20 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
       style={{
         borderRadius: 20,
         overflow: 'hidden',
-        border: `1px solid ${hovered ? accent + '66' : 'rgba(255,255,255,0.08)'}`,
-        background: 'rgba(255,255,255,0.025)',
-        boxShadow: hovered
-          ? `0 0 0 1px ${accent}30, 0 28px 70px rgba(0,0,0,0.55), 0 0 60px ${accent}22, inset 0 1px 0 rgba(255,255,255,0.06)`
-          : '0 4px 24px rgba(0,0,0,0.35)',
+        border: `1px solid ${hovered ? accent + '66' : '#DCE3EE'}`,
+        background: '#FFFFFF',
+        boxShadow: 'none',
         transition: 'all 0.32s ease',
         transform: hovered ? 'translateY(-4px) scale(1.012)' : 'none',
         opacity: inView ? 1 : 0,
         animation: inView ? `fadeSlideUp 0.55s ease ${delay} both` : 'none',
-        willChange: 'transform',
-      }}
+        willChange: 'transform'}}
     >
-      {/* 16:9 Local Video — the poster thumbnail (a small JPG) shows immediately;
+      {/* 16:9 Local Video, the poster thumbnail (a small JPG) shows immediately;
           the actual <video> isn't mounted with a src until the section scrolls
           near viewport, so none of the 4 large demo files are fetched on initial
           page load. The poster attribute also means no black flash once it mounts. */}
-      <div style={{ position: 'relative', paddingBottom: '56.25%', background: '#000' }}>
+      <div style={{ position: 'relative', paddingBottom: '56.25%', background: 'transparent'}}>
         {inView ? (
           <video
             src={`${src}#t=0.1`}
@@ -90,14 +87,12 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
             style={{
               position: 'absolute', top: 0, left: 0,
               width: '100%', height: '100%',
-              objectFit: 'cover',
-            }}
+              objectFit: 'cover'}}
           />
         ) : (
           <div style={{
             position: 'absolute', inset: 0,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
+            display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
             <img
               src={poster}
               alt={title}
@@ -105,8 +100,7 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
               style={{
                 position: 'absolute', inset: 0,
                 width: '100%', height: '100%',
-                objectFit: 'cover',
-              }}
+                objectFit: 'cover'}}
             />
             <div style={{
               position: 'relative',
@@ -114,8 +108,7 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
               background: `${accent}33`,
               backdropFilter: 'blur(4px)',
               border: `1px solid ${accent}60`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
+              display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
                 <polygon points="5 3 19 12 5 21 5 3"/>
               </svg>
@@ -127,15 +120,14 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
       {/* Card footer */}
       <div style={{
         padding: '1rem 1.25rem',
-        background: `linear-gradient(135deg, ${accent}0A, rgba(255,255,255,0.01))`,
+        background: `linear-gradient(135deg, ${accent}0A, #FFFFFF)`,
         borderTop: `1px solid ${accent}20`,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      }}>
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
         <div>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: accent, marginBottom: '0.2rem' }}>
+          <div style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: accent, marginBottom: '0.2rem'}}>
             {tag}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.01em' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#1A2233', letterSpacing: '-0.01em'}}>
             {title}
           </div>
         </div>
@@ -145,8 +137,7 @@ const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, 
           background: `${accent}22`,
           border: `1px solid ${accent}40`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          flexShrink: 0,
-        }}>
+          flexShrink: 0}}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill={accent}>
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
@@ -165,33 +156,33 @@ const DemoCallsSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="demo-calls"
-      style={{ position: 'relative', background: '#05050A', padding: '7rem 0', overflow: 'hidden' }}
+      style={{ position: 'relative', background: 'transparent', padding: '7rem 0', overflow: 'hidden'}}
     >
       {/* BG glows */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', width: 600, height: 400, top: '40%', left: '25%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,217,245,0.05) 0%, transparent 65%)' }} />
-        <div style={{ position: 'absolute', width: 500, height: 350, top: '60%', left: '75%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.06) 0%, transparent 65%)' }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+        <div style={{ position: 'absolute', width: 600, height: 400, top: '40%', left: '25%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.070) 0%, transparent 65%)'}} />
+        <div style={{ position: 'absolute', width: 500, height: 350, top: '60%', left: '75%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.06) 0%, transparent 65%)'}} />
       </div>
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,217,245,0.08)', border: '1px solid rgba(0,217,245,0.22)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.75rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>
+        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.112)', border: '1px solid rgba(0,102,255,0.31)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
             Real Demos
           </div>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#fff', marginBottom: '1.2rem' }}>
+          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#1A2233', marginBottom: '1.2rem'}}>
             SummitVoiceAI{' '}
-            <span style={{ background: 'linear-gradient(135deg,#00D9F5,#0066FF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Demo Calls</span>
+            <span style={{ color: '#0066FF'}}>Demo Calls</span>
           </h2>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.65, maxWidth: 520, margin: '0 auto' }}>
-            Hear Ava in real conversations — handling calls, qualifying leads, and booking appointments across industries.
+          <p style={{ fontSize: '1.05rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.65, maxWidth: 520, margin: '0 auto'}}>
+            Hear Ava in real conversations, handling calls, qualifying leads, and booking appointments across industries.
           </p>
         </div>
 
         {/* 2 × 2 video grid */}
         <div
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.75rem' }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.75rem'}}
           className="demo-grid"
         >
           {VIDEOS.map((v, i) => (

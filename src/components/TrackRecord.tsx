@@ -63,20 +63,18 @@ export function TrackRecord() {
         position: 'relative',
         padding: '80px 24px',
         borderTop: '1px solid rgba(0,217,245,0.07)',
-        background: 'linear-gradient(180deg, rgba(0,217,245,0.025) 0%, transparent 100%)',
-      }}
+        background: 'linear-gradient(180deg, rgba(0,217,245,0.025) 0%, transparent 100%)'}}
     >
       <TrackRecordParticles />
-      <div style={{ position: 'relative', zIndex: 1, maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: '1000px', margin: '0 auto', textAlign: 'center'}}>
         <p
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.8125rem',
             letterSpacing: '0.14em',
             fontWeight: 700,
             color: 'rgba(0,217,245,0.65)',
             marginBottom: '12px',
-            textTransform: 'uppercase',
-          }}
+            textTransform: 'uppercase'}}
         >
           4 Years of Documented Results
         </p>
@@ -86,19 +84,17 @@ export function TrackRecord() {
             fontWeight: 900,
             color: '#fff',
             lineHeight: 1.15,
-            margin: '0 0 14px',
-          }}
+            margin: '0 0 14px'}}
         >
           The Cumulative Track Record
         </h2>
         <p
           style={{
-            color: 'rgba(255,255,255,0.4)',
-            fontSize: '0.9rem',
+            color: 'rgba(255,255,255,0.78)',
+            fontSize: '0.9375rem',
             maxWidth: '500px',
             margin: '0 auto 52px',
-            lineHeight: 1.7,
-          }}
+            lineHeight: 1.7}}
         >
           Every client, every call, every year since 2022.
           Not projections - documented results.
@@ -112,8 +108,7 @@ export function TrackRecord() {
             background: 'rgba(0,217,245,0.07)',
             borderRadius: '20px',
             overflow: 'hidden',
-            border: '1px solid rgba(0,217,245,0.12)',
-          }}
+            border: '1px solid rgba(0,217,245,0.12)'}}
           className="tr-grid"
         >
           {items.map((item, i) => (
@@ -122,8 +117,7 @@ export function TrackRecord() {
                 style={{
                   padding: '40px 20px',
                   background: 'rgba(0,8,16,0.85)',
-                  textAlign: 'center',
-                }}
+                  textAlign: 'center'}}
               >
                 <div
                   style={{
@@ -133,15 +127,14 @@ export function TrackRecord() {
                     letterSpacing: '-0.02em',
                     lineHeight: 1,
                     marginBottom: '10px',
-                    textShadow: '0 0 24px rgba(0,217,245,0.35)',
-                  }}
+                    textShadow: 'none'}}
                 >
                   <CountUp end={item.end} prefix={item.prefix || ''} suffix={item.suffix || ''} delay={i * 200} />
                 </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'rgba(255,255,255,0.85)', marginBottom: '4px' }}>
+                <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'rgba(255,255,255,0.88)', marginBottom: '4px'}}>
                   {item.label}
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.78)', fontWeight: 500}}>
                   {item.sub}
                 </div>
               </div>
@@ -149,7 +142,7 @@ export function TrackRecord() {
           ))}
         </div>
 
-        <p style={{ marginTop: '20px', fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.03em' }}>
+        <p style={{ marginTop: '20px', fontSize: '0.8125rem', color: 'rgba(255,255,255,0.78)', letterSpacing: '0.03em'}}>
           Revenue figures based on client-reported close rates and average job values across live deployments since 2022.
         </p>
       </div>

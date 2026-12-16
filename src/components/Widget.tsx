@@ -71,11 +71,10 @@ const Widget: React.FC = () => {
       id="experience-ava"
       style={{
         position: 'relative',
-        background: '#050507',
+        background: '#0B1426',
         padding: '5rem 1.5rem',
         overflow: 'hidden',
-        scrollMarginTop: '80px',
-      }}
+        scrollMarginTop: '80px'}}
     >
       <div
         style={{
@@ -83,8 +82,7 @@ const Widget: React.FC = () => {
           inset: 0,
           overflow: 'hidden',
           pointerEvents: 'none',
-          zIndex: 0,
-        }}
+          zIndex: 0}}
       >
         {stars.map(([left, top], i) => (
           <div
@@ -98,8 +96,7 @@ const Widget: React.FC = () => {
               borderRadius: '50%',
               background: 'rgba(255,255,255,0.3)',
               animation: `summit-star-twinkle ${2 + (i % 3)}s ease-in-out infinite`,
-              animationDelay: `${(i * 0.3) % 3}s`,
-            }}
+              animationDelay: `${(i * 0.3) % 3}s`}}
           />
         ))}
         <style>{`
@@ -113,10 +110,10 @@ const Widget: React.FC = () => {
       <div
         ref={mouseGlowRef}
         aria-hidden="true"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+        style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1}}
       />
 
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}>
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1}}>
         <div
           style={{
             position: 'absolute',
@@ -126,8 +123,7 @@ const Widget: React.FC = () => {
             left: '50%',
             transform: 'translate(-50%, -50%)',
             background: 'radial-gradient(ellipse, rgba(0,217,245,0.09) 0%, rgba(0,102,255,0.06) 40%, transparent 70%)',
-            animation: 'widgetGlowBreath 7s ease-in-out infinite',
-          }}
+            animation: 'widgetGlowBreath 7s ease-in-out infinite'}}
         />
       </div>
 
@@ -143,8 +139,7 @@ const Widget: React.FC = () => {
           alignItems: 'center',
           pointerEvents: 'none',
           opacity: 1,
-          zIndex: 2,
-        }}
+          zIndex: 2}}
       >
         {[0.6, 1, 1.4, 1, 0.7, 1.2, 0.9, 1.5, 0.8, 1.1, 0.6, 1.3].map((h, i) => (
           <div
@@ -155,14 +150,13 @@ const Widget: React.FC = () => {
               height: `${h * 14}px`,
               background: '#00D9F5',
               animation: `wave ${0.9 + i * 0.07}s ease-in-out infinite`,
-              animationDelay: `${i * 0.08}s`,
-            }}
+              animationDelay: `${i * 0.08}s`}}
           />
         ))}
       </div>
 
-      <div style={{ maxWidth: 980, margin: '0 auto', position: 'relative', zIndex: 3 }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+      <div style={{ maxWidth: 980, margin: '0 auto', position: 'relative', zIndex: 3}}>
+        <div style={{ textAlign: 'center', marginBottom: '2.75rem'}}>
           <div
             className="badge-live-pulse"
             style={{
@@ -171,11 +165,10 @@ const Widget: React.FC = () => {
               gap: '0.5rem',
               border: '1px solid rgba(0,217,245, 0.5)',
               background: 'rgba(0,217,245, 0.08)',
-              boxShadow: '0 0 16px rgba(0,217,245, 0.2), inset 0 0 8px rgba(0,217,245, 0.05)',
+              boxShadow: '0 8px 28px rgba(0,0,0,0.25), inset 0 8px 28px rgba(0,0,0,0.25)',
               borderRadius: 999,
               padding: '0.4rem 1.1rem',
-              marginBottom: '1.25rem',
-            }}
+              marginBottom: '1.25rem'}}
           >
             <span
               style={{
@@ -184,21 +177,19 @@ const Widget: React.FC = () => {
                 height: 7,
                 borderRadius: '50%',
                 background: '#00D9F5',
-                boxShadow: '0 0 6px #00D9F5, 0 0 12px rgba(0,217,245,0.6)',
-                animation: 'ping-slow 2s cubic-bezier(0,0,0.2,1) infinite',
-              }}
+                boxShadow: '0 0 6px #00D9F5, 0 8px 28px rgba(0,0,0,0.25)',
+                animation: 'ping-slow 2s cubic-bezier(0,0,0.2,1) infinite'}}
             />
             <span
               style={{
-                fontSize: '0.72rem',
+                fontSize: '0.8125rem',
                 color: '#ffffff',
-                textShadow: '0 0 12px rgba(0,217,245, 0.7)',
+                textShadow: 'none',
                 fontWeight: 600,
                 letterSpacing: '0.05em',
-                textTransform: 'uppercase',
-              }}
+                textTransform: 'uppercase'}}
             >
-              LIVE DEMO — TALK TO AVA NOW
+              LIVE DEMO, TALK TO AVA NOW
             </span>
           </div>
           <h2
@@ -209,16 +200,11 @@ const Widget: React.FC = () => {
               letterSpacing: '-0.025em',
               color: '#fff',
               marginBottom: '0.85rem',
-              overflowWrap: 'break-word',
-            }}
+              overflowWrap: 'break-word'}}
           >
             Experience Ava{' '}
             <span
-              style={{
-                background: 'linear-gradient(135deg, #00D9F5, #0066FF)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
+              style={{ color: '#00D9F5'}}
             >
               First-Hand
             </span>
@@ -229,18 +215,13 @@ const Widget: React.FC = () => {
               fontSize: '0.95rem',
               lineHeight: 1.65,
               maxWidth: 440,
-              margin: '0 auto',
-              background: 'linear-gradient(135deg, #ffffff 0%, #00D9F5 60%, #00D9F5 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
+              margin: '0 auto', color: '#00D9F5'}}
           >
             Click below and have a real conversation with our AI voice agent. No sign-up required.
           </p>
         </div>
 
-        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', marginBottom: '1.75rem' }}>
+        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', marginBottom: '1.75rem'}}>
           <div
             style={{
               position: 'absolute',
@@ -250,15 +231,13 @@ const Widget: React.FC = () => {
               width: '600px',
               height: '600px',
               borderRadius: '50%',
-              background:
-                'radial-gradient(circle, rgba(6,182,212,0.06) 0%, rgba(0,102,255,0.04) 40%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(6,182,212,0.06) 0%, rgba(0,102,255,0.04) 40%, transparent 70%)',
               filter: 'blur(40px)',
               pointerEvents: 'none',
-              zIndex: 0,
-            }}
+              zIndex: 0}}
           />
 
-          <div id="widget-container" style={{ position: 'relative', zIndex: 2 }}>
+          <div id="widget-container" style={{ position: 'relative', zIndex: 2}}>
             <SummitWidget />
             <RawHtmlBlock
               html='<div data-widget-key="8ba094ef-bcf2-4aec-bcef-ee65c95b0492"></div>'
@@ -271,9 +250,8 @@ const Widget: React.FC = () => {
           style={{
             textAlign: 'center',
             marginTop: '1.25rem',
-            fontSize: '0.75rem',
-            color: 'rgba(255,255,255,0.25)',
-          }}
+            fontSize: '0.8125rem',
+            color: 'rgba(255,255,255,0.78)'}}
         >
           Powered by SummitVoiceAI · No data stored · End-to-end encrypted
         </p>

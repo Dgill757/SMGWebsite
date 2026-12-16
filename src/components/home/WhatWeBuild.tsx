@@ -29,7 +29,7 @@ const WhatWeBuild: React.FC = () => (
         One system from the first ring to the finished job.
       </h2>
       <p className="mt-4 max-w-[700px] text-lg leading-relaxed text-summit-slate">
-        Summit Systems audits, builds and optimizes the systems behind a roofing or home service company. What goes live
+        Summit Voice AI, a division of Summit Systems, audits, builds and optimizes the systems behind a roofing or home service company. What goes live
         for you is defined in a written Order Form. Anything not listed is not included.
       </p>
 

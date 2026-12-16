@@ -9,8 +9,8 @@ const BackgroundElements = () => {
       
       {/* Large animated gradient orbs */}
       <div className="absolute -top-96 -right-96 w-[800px] h-[800px] bg-gradient-radial from-voiceai-primary/20 via-voiceai-primary/10 to-transparent rounded-full filter blur-3xl animate-pulse-glow"></div>
-      <div className="absolute -bottom-96 -left-96 w-[800px] h-[800px] bg-gradient-radial from-voiceai-secondary/20 via-voiceai-secondary/10 to-transparent rounded-full filter blur-3xl animate-pulse-glow" style={{ animationDelay: '4s' }}></div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-voiceai-accent/15 via-voiceai-accent/5 to-transparent rounded-full filter blur-3xl animate-pulse-glow" style={{ animationDelay: '8s' }}></div>
+      <div className="absolute -bottom-96 -left-96 w-[800px] h-[800px] bg-gradient-radial from-voiceai-secondary/20 via-voiceai-secondary/10 to-transparent rounded-full filter blur-3xl animate-pulse-glow" style={{ animationDelay: '4s'}}></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-voiceai-accent/15 via-voiceai-accent/5 to-transparent rounded-full filter blur-3xl animate-pulse-glow" style={{ animationDelay: '8s'}}></div>
       
       {/* Animated lines/waves */}
       <svg className="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
@@ -53,8 +53,7 @@ const BackgroundElements = () => {
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
               animation: `floatOrb ${15 + Math.random() * 10}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 20}s`
-            }}
+              animationDelay: `${Math.random() * 20}s`}}
           />
         ))}
       </div>

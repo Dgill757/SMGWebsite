@@ -5,9 +5,9 @@ import { COMPANY, IMPLEMENTATION_GUARANTEE } from '@/data/company';
 
 export const FAQS: { question: string; answer: string }[] = [
   {
-    question: 'What does Summit Systems do?',
+    question: 'What does Summit Voice AI do?',
     answer:
-      'Summit Systems is a nationwide Voice AI and business systems builder. We audit your company for revenue leaks, then build the system that closes them: a voice AI receptionist, AI automations, CRM and follow-up, SEO, smart websites, review automation and estimating software. We serve roofers, home service companies and other industries across the United States.',
+      'Summit Voice AI, a division of Summit Systems, is a nationwide Voice AI and business systems builder. We audit your company for revenue leaks, then build the system that closes them: a voice AI receptionist, AI automations, CRM and follow-up, SEO, smart websites, review automation and estimating software. We serve roofers, home service companies and other industries across the United States.',
   },
   {
     question: 'What is a voice AI receptionist for contractors?',

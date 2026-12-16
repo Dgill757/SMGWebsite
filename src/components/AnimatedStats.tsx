@@ -43,7 +43,7 @@ const stats: StatItem[] = [
     end: 100,
     suffix: '%',
     label: 'Call Answer Rate',
-    subLabel: '24/7/365 — Ava never misses',
+    subLabel: '24/7/365, Ava never misses',
   },
   {
     end: 42,
@@ -81,18 +81,17 @@ function AnimatedStatCard({ stat, delay }: { stat: StatItem; delay: number }) {
         textAlign: 'center',
         padding: '32px 24px',
         borderRadius: '16px',
-        background: 'rgba(0,217,245, 0.03)',
-        border: '1px solid rgba(0,217,245, 0.1)',
+        background: 'rgba(0,102,255,0.042)',
+        border: '1px solid rgba(0,102,255,0.20)',
         transition: 'border-color 0.3s ease, background 0.3s ease',
-        cursor: 'default',
-      }}
+        cursor: 'default'}}
       onMouseEnter={e => {
-        e.currentTarget.style.borderColor = 'rgba(0,217,245, 0.35)';
-        e.currentTarget.style.background = 'rgba(0,217,245, 0.07)';
+        e.currentTarget.style.borderColor = 'rgba(0,102,255,0.35)';
+        e.currentTarget.style.background = 'rgba(0,102,255,0.098)';
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.borderColor = 'rgba(0,217,245, 0.1)';
-        e.currentTarget.style.background = 'rgba(0,217,245, 0.03)';
+        e.currentTarget.style.borderColor = 'rgba(0,102,255,0.20)';
+        e.currentTarget.style.background = 'rgba(0,102,255,0.042)';
       }}
     >
       <div
@@ -101,11 +100,10 @@ function AnimatedStatCard({ stat, delay }: { stat: StatItem; delay: number }) {
           fontWeight: 900,
           lineHeight: 1,
           marginBottom: '8px',
-          color: '#00D9F5',
-          textShadow: '0 0 30px rgba(0,217,245,0.4)',
+          color: '#0066FF',
+          textShadow: 'none',
           fontVariantNumeric: 'tabular-nums',
-          letterSpacing: '-0.02em',
-        }}
+          letterSpacing: '-0.02em'}}
       >
         {stat.prefix && <span>{stat.prefix}</span>}
         <NumberFlow
@@ -117,21 +115,19 @@ function AnimatedStatCard({ stat, delay }: { stat: StatItem; delay: number }) {
       </div>
       <div
         style={{
-          fontSize: '0.9rem',
+          fontSize: '0.9375rem',
           fontWeight: 700,
-          color: 'rgba(255,255,255,0.85)',
-          marginBottom: '4px',
-        }}
+          color: '#1A2233',
+          marginBottom: '4px'}}
       >
         {stat.label}
       </div>
       {stat.subLabel && (
         <div
           style={{
-            fontSize: '0.72rem',
-            color: 'rgba(255,255,255,0.4)',
-            fontWeight: 500,
-          }}
+            fontSize: '0.8125rem',
+            color: 'rgba(26,34,51,0.72)',
+            fontWeight: 500}}
         >
           {stat.subLabel}
         </div>
@@ -142,18 +138,17 @@ function AnimatedStatCard({ stat, delay }: { stat: StatItem; delay: number }) {
 
 export function AnimatedStats() {
   return (
-    <section style={{ padding: '80px 24px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+    <section style={{ padding: '80px 24px'}}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto'}}>
         <p
           style={{
             textAlign: 'center',
-            fontSize: '0.72rem',
+            fontSize: '0.8125rem',
             letterSpacing: '0.14em',
-            color: 'rgba(0,217,245,0.7)',
+            color: '#0066FF',
             fontWeight: 700,
             marginBottom: '12px',
-            textTransform: 'uppercase',
-          }}
+            textTransform: 'uppercase'}}
         >
           Real Results From Real Clients
         </p>
@@ -162,10 +157,9 @@ export function AnimatedStats() {
             textAlign: 'center',
             fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)',
             fontWeight: 800,
-            color: '#ffffff',
+            color: '#1A2233',
             marginBottom: '48px',
-            lineHeight: 1.2,
-          }}
+            lineHeight: 1.2}}
         >
           What Happens When Roofing Companies Add Ava
         </h2>
@@ -174,8 +168,7 @@ export function AnimatedStats() {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '20px',
-          }}
+            gap: '20px'}}
         >
           {stats.map((stat, i) => (
             <FadeUp key={i} delay={i * 0.1}>
@@ -190,21 +183,19 @@ export function AnimatedStats() {
             padding: '24px 28px',
             borderRadius: '14px',
             background: 'rgba(0,102,255, 0.06)',
-            border: '1px solid rgba(0,102,255, 0.2)',
-            textAlign: 'center',
-          }}
+            border: '1px solid rgba(0,102,255,0.26)',
+            textAlign: 'center'}}
         >
           <p
             style={{
-              fontSize: '0.85rem',
-              color: 'rgba(255,255,255,0.6)',
+              fontSize: '0.9375rem',
+              color: 'rgba(26,34,51,0.85)',
               margin: 0,
-              lineHeight: 1.7,
-            }}
+              lineHeight: 1.7}}
           >
-            🏆 <strong style={{ color: 'rgba(255,255,255,0.9)' }}>Teo Roofing</strong> — 582 appointments booked in 12 months via Ava.
+            🏆 <strong style={{ color: '#1A2233'}}>Teo Roofing</strong>, 582 appointments booked in 12 months via Ava.
             At a 55% close rate averaging $13,100/job, that&apos;s{' '}
-            <strong style={{ color: '#00D9F5' }}>$4,190,400+ in recovered revenue</strong>.
+            <strong style={{ color: '#0066FF'}}>$4,190,400+ in recovered revenue</strong>.
             {' '}From one AI receptionist. Now replicated across 42+ companies.
           </p>
         </div>

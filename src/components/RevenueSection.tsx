@@ -29,7 +29,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Smart Learning AI',
-    desc: 'Continuously adapts from every interaction—becoming more precise at converting leads and handling your specific business.',
+    desc: 'Continuously adapts from every interaction-becoming more precise at converting leads and handling your specific business.',
     accent: '#00D9F5',
   },
   {
@@ -49,7 +49,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Seamless Scheduling',
-    desc: 'Auto-coordinate appointments, sync confirmations, and manage your calendar—zero manual intervention required.',
+    desc: 'Auto-coordinate appointments, sync confirmations, and manage your calendar-zero manual intervention required.',
     accent: '#0066FF',
   },
   {
@@ -134,7 +134,7 @@ const STATS = [
   { value: '7', label: 'Calls Answered Per Day', sub: 'Per active client - every call, every time' },
   { value: '3', label: 'Appointments Booked Daily', sub: '~45% of answered calls convert to bookings' },
   { value: '$11,500', label: 'Avg. Job Value Captured', sub: 'Based on roofing industry averages' },
-  { value: 'As little as $16/day', label: 'Total Cost of Ava', sub: 'vs. $180+/day for a receptionist' },
+  { value: '$180+/day', label: 'Cost of a Full-Time Receptionist', sub: 'Ava answers every call, around the clock, for far less' },
 ];
 
 function useInView(ref: React.RefObject<Element>, threshold = 0.1) {
@@ -157,7 +157,7 @@ const RevenueSection: React.FC = () => {
   const calls = useCountUp({ end: 7, duration: 2200 });
   const appointments = useCountUp({ end: 3, duration: 2000 });
   const revenue = useCountUp({ end: 11500, prefix: '$', duration: 2200 });
-  const cost = useCountUp({ end: 16, prefix: 'As little as $', suffix: '/day', duration: 2000 });
+  const cost = useCountUp({ end: 180, prefix: '$', suffix: '+/day', duration: 2000 });
   const statCounters = [calls, appointments, revenue, cost];
 
   return (
@@ -166,55 +166,46 @@ const RevenueSection: React.FC = () => {
       id="features"
       style={{
         position: 'relative',
-        background: '#050507',
+        background: 'transparent',
         padding: '7rem 0',
-        overflow: 'hidden',
-      }}
+        overflow: 'hidden'}}
     >
       {/* BG glows */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
         <div style={{
           position: 'absolute', width: 700, height: 700, top: -200, right: -200,
           background: 'radial-gradient(circle, rgba(0,102,255,0.07) 0%, transparent 65%)',
-          borderRadius: '50%',
-        }} />
+          borderRadius: '50%'}} />
         <div style={{
           position: 'absolute', width: 500, height: 500, bottom: -100, left: -100,
           background: 'radial-gradient(circle, rgba(0,102,255,0.05) 0%, transparent 65%)',
-          borderRadius: '50%',
-        }} />
+          borderRadius: '50%'}} />
       </div>
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
 
         {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '5rem'}}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.22)',
+            background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.29)',
             borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem',
-            fontSize: '0.75rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)',
-            letterSpacing: '0.06em', textTransform: 'uppercase',
-          }}>
+            fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)',
+            letterSpacing: '0.06em', textTransform: 'uppercase'}}>
             Why SummitVoiceAI
           </div>
           <h2 style={{
             fontWeight: 800, fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-            lineHeight: 1.1, letterSpacing: '-0.025em', color: '#fff',
-            marginBottom: '1.2rem',
-          }}>
+            lineHeight: 1.1, letterSpacing: '-0.025em', color: '#1A2233',
+            marginBottom: '1.2rem'}}>
             What Ava Does For Each Client,<br />
-            <span style={{
-              background: 'linear-gradient(135deg,#0066FF,#0066FF)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-            }}>
+            <span style={{ color: '#0066FF'}}>
               Every Day
             </span>
           </h2>
           <p style={{
-            fontSize: '1.1rem', color: 'rgba(255,255,255,0.52)', lineHeight: 1.65,
-            maxWidth: 560, margin: '0 auto',
-          }}>
+            fontSize: '1.1rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.65,
+            maxWidth: 560, margin: '0 auto'}}>
             These are per-client daily averages across our 42+ active deployments.
             Not totals - what each individual company experiences.
           </p>
@@ -225,55 +216,49 @@ const RevenueSection: React.FC = () => {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(180px,1fr))',
           gap: '1px',
-          background: 'rgba(255,255,255,0.06)',
+          background: '#FFFFFF',
           borderRadius: 20,
           overflow: 'hidden',
           marginBottom: '5rem',
-          border: '1px solid rgba(255,255,255,0.06)',
-        }}>
+          border: '1px solid #DCE3EE'}}>
           {STATS.map((stat, i) => (
             <div key={stat.label} style={{
               padding: '2.5rem 2rem',
-              background: '#050507',
+              background: 'transparent',
               textAlign: 'center',
               opacity: inView ? 1 : 0,
               transform: inView ? 'none' : 'translateY(20px)',
-              transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`,
-            }}>
+              transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`}}>
               <div style={{
                 fontSize: 'clamp(2.2rem,4vw,3rem)',
                 fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1,
-                background: 'linear-gradient(135deg,#0066FF,#0066FF)',
-                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                marginBottom: '0.5rem',
-              }}>
+                marginBottom: '0.5rem', color: '#0066FF'}}>
                 <span ref={statCounters[i].ref}>{statCounters[i].displayValue}</span>
               </div>
-              <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#fff', marginBottom: '0.25rem' }}>
+              <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#1A2233', marginBottom: '0.25rem'}}>
                 {stat.label}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)' }}>
+              <div style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)'}}>
                 {stat.sub}
               </div>
             </div>
           ))}
         </div>
 
-        {/* Feature Grid — 4 cols desktop / 2 tablet / 1 mobile */}
+        {/* Feature Grid, 4 cols desktop / 2 tablet / 1 mobile */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '1.25rem',
-          }}
+            gap: '1.25rem'}}
           className="revenue-feature-grid"
         >
           {FEATURES.map((feat, i) => (
             <div
               key={feat.title}
               style={{
-                background: 'rgba(255,255,255,0.028)',
-                border: '1px solid rgba(255,255,255,0.07)',
+                background: '#FFFFFF',
+                border: '1px solid #DCE3EE',
                 borderRadius: 20,
                 padding: '2rem',
                 cursor: 'default',
@@ -283,8 +268,7 @@ const RevenueSection: React.FC = () => {
                 transitionDelay: `${0.05 * i}s`,
                 willChange: 'transform',
                 display: 'flex',
-                flexDirection: 'column',
-              }}
+                flexDirection: 'column'}}
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x  = (e.clientX - rect.left) / rect.width  - 0.5;
@@ -294,19 +278,19 @@ const RevenueSection: React.FC = () => {
                 e.currentTarget.style.transform =
                   `perspective(700px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-3px)`;
                 e.currentTarget.style.background =
-                  `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.022) 65%)`;
+                  `radial-gradient(circle at ${gx}% ${gy}%, #FFFFFF 0%, #FFFFFF 65%)`;
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget;
                 el.style.transform   = 'translateY(-3px)';
                 el.style.borderColor = `${feat.accent}55`;
-                el.style.boxShadow   = `0 20px 50px rgba(0,0,0,0.45), 0 0 0 1px ${feat.accent}28, 0 0 40px ${feat.accent}18`;
+                el.style.boxShadow   = `0 8px 28px rgba(11,20,38,0.08)`;
                 el.style.transition  = 'border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease';
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget;
-                el.style.background  = 'rgba(255,255,255,0.028)';
-                el.style.borderColor = 'rgba(255,255,255,0.07)';
+                el.style.background  = '#FFFFFF';
+                el.style.borderColor = '#DCE3EE';
                 el.style.transform   = 'none';
                 el.style.boxShadow   = 'none';
                 el.style.transition  = 'all 0.45s ease';
@@ -319,21 +303,18 @@ const RevenueSection: React.FC = () => {
                 border: `1px solid ${feat.accent}30`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 color: feat.accent,
-                marginBottom: '1.25rem',
-              }}>
+                marginBottom: '1.25rem'}}>
                 {feat.icon}
               </div>
               <h3 style={{
-                fontWeight: 700, fontSize: '1rem', color: '#fff',
-                marginBottom: '0.6rem', letterSpacing: '-0.01em',
-              }}>
+                fontWeight: 700, fontSize: '1rem', color: '#1A2233',
+                marginBottom: '0.6rem', letterSpacing: '-0.01em'}}>
                 {feat.title}
               </h3>
               <p style={{
-                fontSize: '0.875rem', color: 'rgba(255,255,255,0.5)',
+                fontSize: '0.9375rem', color: 'rgba(26,34,51,0.72)',
                 lineHeight: 1.6,
-                flex: 1,
-              }}>
+                flex: 1}}>
                 {feat.desc}
               </p>
             </div>

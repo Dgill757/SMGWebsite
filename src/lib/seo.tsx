@@ -14,9 +14,9 @@ interface SEOProps {
 
 const siteUrl = COMPANY.site;
 
-const defaultTitle = 'Summit Systems | Voice AI Receptionist and Business Systems Builder';
+const defaultTitle = 'Summit Voice AI | Voice AI Receptionist and Missed Call Recovery for Contractors';
 const defaultDescription =
-  'Nationwide Voice AI and business systems builder. We find your revenue leaks, then build the AI receptionist, automations, SEO and smart websites that close them.';
+  'Summit Voice AI, a division of Summit Systems. A voice AI receptionist that answers every call 24/7 and books the job for roofers and contractors nationwide. Revenue leak audits, missed call recovery and business automation.';
 const defaultKeywords = [
   'voice AI receptionist',
   'AI receptionist for contractors',
@@ -29,8 +29,8 @@ const defaultKeywords = [
   'SEO for roofers',
   'estimating software for roofers',
   'CRM and follow-up automation',
-  'Summit Systems',
   'Summit Voice AI',
+  'Summit Systems',
   'Germantown Maryland',
   'Frederick Maryland',
 ];
@@ -67,9 +67,9 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={metaOgImage} />
-      <meta property="og:image:alt" content="Summit Systems. Voice AI, automation, SEO and business systems for contractors." />
+      <meta property="og:image:alt" content="Summit Voice AI, a division of Summit Systems. Voice AI receptionist, missed call recovery and automation for contractors." />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:site_name" content="Summit Systems" />
+      <meta property="og:site_name" content="Summit Voice AI" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
@@ -110,7 +110,9 @@ export const getOrganizationSchema = () => ({
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${siteUrl}/#organization`,
   name: COMPANY.brand,
+  alternateName: COMPANY.divisionLine,
   legalName: COMPANY.legalName,
+  parentOrganization: { '@type': 'Organization', name: COMPANY.parent, url: siteUrl },
   url: siteUrl,
   logo: `${siteUrl}/brand/summit-systems-lockup-light.png`,
   image: `${siteUrl}/brand/og-summit-voice-ai.png`,
@@ -140,12 +142,11 @@ export const getOrganizationSchema = () => ({
     'Estimating software',
   ],
   department: [
-    { '@type': 'Organization', name: 'Summit Voice AI', url: siteUrl, description: 'Voice AI receptionists that answer every call 24/7 and book the job.' },
-    { '@type': 'Organization', name: 'Summit Marketing Group', description: 'SEO, smart websites and marketing for contractors and service companies.' },
-    { '@type': 'Organization', name: 'Summit Estimates', description: 'Estimating software for roofing and home service companies.' },
+    { '@type': 'Organization', name: 'Summit Marketing Group', description: 'Sister division of Summit Systems. SEO, smart websites and marketing for contractors and service companies.' },
+    { '@type': 'Organization', name: 'Summit Estimates', description: 'Sister division of Summit Systems. Roof estimating and estimating software for roofing and home service companies.' },
   ],
   description:
-    'Summit Systems is a nationwide Voice AI and business systems builder. We audit companies for revenue leaks, then build voice AI receptionists, AI automations, SEO, smart websites, CRM and follow-up systems and estimating software for roofers, home service companies and other industries. Based in Germantown and Frederick, Maryland.',
+    'Summit Voice AI, a division of Summit Systems, builds voice AI receptionists that answer every call 24/7 and book the job for roofers and home service companies nationwide. We also run revenue leak audits and build missed call recovery, CRM follow-up, AI automations, SEO and smart websites. Based in Germantown and Frederick, Maryland.',
 });
 
 export const getWebsiteSchema = () => ({
@@ -153,7 +154,7 @@ export const getWebsiteSchema = () => ({
   '@type': 'WebSite',
   '@id': `${siteUrl}/#website`,
   name: COMPANY.brand,
-  alternateName: ['Summit Voice AI', 'Summit Marketing Group', 'Summit Estimates'],
+  alternateName: [COMPANY.divisionLine, 'Summit Systems'],
   url: siteUrl,
   publisher: { '@id': `${siteUrl}/#organization` },
 });

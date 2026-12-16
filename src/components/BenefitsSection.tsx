@@ -85,8 +85,8 @@ const BenefitsSection: React.FC = () => {
             in Missed Opportunities
           </h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            If your business misses 2–5 calls a day, that's 60–150 potential customers lost monthly. At
-            $5,000–$10,000 per customer, you're leaving massive revenue on the table.
+            If your business misses 2-5 calls a day, that's 60-150 potential customers lost monthly. At
+            $5,000-$10,000 per customer, you're leaving massive revenue on the table.
           </p>
         </div>
 
@@ -95,8 +95,7 @@ const BenefitsSection: React.FC = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '1.75rem',
-          }}
+            gap: '1.75rem'}}
           className="benefits-grid"
         >
           {benefits.map((b, i) => (
@@ -113,7 +112,7 @@ const BenefitsSection: React.FC = () => {
                 See how much revenue you're leaving on the table with missed calls and leads.
               </p>
             </div>
-            <div className="glassmorphism rounded-xl p-6 text-center border border-white/20">
+            <div className="glassmorphism rounded-xl p-6 text-center border border-summit-line">
               <div className="text-3xl font-bold text-voiceai-primary mb-2">$120,000+</div>
               <p className="text-sm text-foreground/70">Average annual revenue increase</p>
             </div>
@@ -161,16 +160,13 @@ const BenefitCard: React.FC<BenefitCardProps> = ({ icon, title, description, gra
         position: 'relative',
         borderRadius: 20,
         padding: '1.75rem',
-        background: 'rgba(255,255,255,0.025)',
-        border: `1px solid ${hovered ? glow + '50' : 'rgba(255,255,255,0.08)'}`,
+        background: '#FFFFFF',
+        border: `1px solid ${hovered ? glow + '50' : '#DCE3EE'}`,
         overflow: 'hidden',
         cursor: 'default',
         transition: 'all 0.3s ease',
         transform: hovered ? 'translateY(-5px)' : 'none',
-        boxShadow: hovered
-          ? `0 0 0 1px ${glow}22, 0 20px 50px rgba(0,0,0,0.5), 0 0 40px ${glow}20`
-          : '0 4px 20px rgba(0,0,0,0.25)',
-      }}
+        boxShadow: '0 8px 28px rgba(11,20,38,0.08)'}}
     >
       {/* Decorative corner glow */}
       <div
@@ -185,8 +181,7 @@ const BenefitCard: React.FC<BenefitCardProps> = ({ icon, title, description, gra
           opacity: hovered ? 0.18 : 0.10,
           filter: 'blur(20px)',
           transition: 'opacity 0.3s ease',
-          pointerEvents: 'none',
-        }}
+          pointerEvents: 'none'}}
       />
 
       {/* Icon with always-on glow */}
@@ -199,20 +194,19 @@ const BenefitCard: React.FC<BenefitCardProps> = ({ icon, title, description, gra
           height: 52,
           borderRadius: 14,
           background: grad,
-          color: '#fff',
+          color: '#1A2233',
           marginBottom: '1.1rem',
-          boxShadow: `0 0 22px ${glow}60, 0 4px 12px rgba(0,0,0,0.3)`,
+          boxShadow: '0 8px 28px rgba(11,20,38,0.08)',
           transition: 'box-shadow 0.3s ease',
-          flexShrink: 0,
-        }}
+          flexShrink: 0}}
       >
         {icon}
       </div>
 
-      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#fff', marginBottom: '0.6rem', letterSpacing: '-0.01em' }}>
+      <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1A2233', marginBottom: '0.6rem', letterSpacing: '-0.01em'}}>
         {title}
       </h3>
-      <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.58)', lineHeight: 1.65 }}>
+      <p style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.85)', lineHeight: 1.65}}>
         {description}
       </p>
     </div>

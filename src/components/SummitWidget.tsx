@@ -95,8 +95,7 @@ function SiriOrb({ state, size = 110 }: { state: OrbState; size?: number }) {
         borderRadius: "50%",
         transform: "translateZ(0)",
         backfaceVisibility: "hidden",
-        isolation: "isolate",
-      }}
+        isolation: "isolate"}}
     >
       <style>{`
         @property --summit-orb-angle-${state} {
@@ -166,12 +165,11 @@ function StateIndicator({ state }: { state: OrbState }) {
         justifyContent: "center",
         gap: 7,
         marginTop: 16,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: "0.18em",
         fontFamily: "monospace",
         color,
-        transition: "color 0.6s ease",
-      }}
+        transition: "color 0.6s ease"}}
     >
       <span
         style={{
@@ -180,12 +178,10 @@ function StateIndicator({ state }: { state: OrbState }) {
           borderRadius: "50%",
           background: dot,
           boxShadow: `0 0 8px ${dot}, 0 0 16px ${dot}60`,
-          animation:
-            state !== "idle"
+          animation: state !== "idle"
               ? "summit-dot-blink 0.9s ease-in-out infinite"
               : "summit-dot-pulse 3s ease-in-out infinite",
-          flexShrink: 0,
-        }}
+          flexShrink: 0}}
       />
       <style>{`
         @keyframes summit-dot-blink {
@@ -216,8 +212,7 @@ function OrbitRing({ radius, color }: { radius: number; color: string }) {
         border: `1px solid ${color}40`,
         boxShadow: `0 0 30px ${color}25, inset 0 0 30px ${color}12`,
         pointerEvents: "none",
-        backfaceVisibility: "hidden",
-      }}
+        backfaceVisibility: "hidden"}}
     />
   );
 }
@@ -248,8 +243,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
           filter: hovered
             ? `drop-shadow(0 0 14px ${item.glowColor}) drop-shadow(0 0 5px ${item.glowColor})`
             : `drop-shadow(0 0 6px ${item.glowColor}90)`,
-          transition: "filter 0.25s ease, z-index 0s",
-        }}
+          transition: "filter 0.25s ease, z-index 0s"}}
         onMouseEnter={() => {
           setHovered(true);
           onPause();
@@ -271,8 +265,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
             justifyContent: "center",
             padding: "5px",
             boxSizing: "border-box",
-            overflow: "hidden",
-          }}
+            overflow: "hidden"}}
         >
           <img
             src={item.src}
@@ -284,8 +277,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
               objectFit: "contain",
               display: "block",
               transform: "translateZ(0)",
-              backfaceVisibility: "hidden",
-            }}
+              backfaceVisibility: "hidden"}}
             draggable={false}
           />
         </div>
@@ -297,7 +289,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
               bottom: item.size + 6,
               left: "50%",
               transform: "translateX(-50%)",
-              background: "rgba(6,10,24,0.97)",
+              background: "#0B1426",
               border: "1px solid rgba(100,180,255,0.2)",
               borderRadius: "6px",
               padding: "4px 10px",
@@ -307,8 +299,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
               fontFamily: "monospace",
               letterSpacing: "0.06em",
               pointerEvents: "none",
-              zIndex: 50,
-            }}
+              zIndex: 50}}
           >
             {item.label}
           </div>
@@ -377,7 +368,7 @@ export default function SummitWidget() {
   }, []);
 
   const handleOrbClick = useCallback(() => {
-    // Find the ONE clickable element — confirmed by DOM inspection
+    // Find the ONE clickable element, confirmed by DOM inspection
     // wcw-state-container is the single interactive div Thinkrr uses
     const stateContainer = document.querySelector(
       '.wcw-state-container'
@@ -388,7 +379,7 @@ export default function SummitWidget() {
       return;
     }
 
-    // Single precise click — no duplicates, no extra methods
+    // Single precise click, no duplicates, no extra methods
     stateContainer.click();
 
     // Toggle our visual state based on tracked active state
@@ -414,7 +405,7 @@ export default function SummitWidget() {
         agentEl?.style.display === 'none';
 
       if (isIdle && isWidgetActiveRef.current) {
-        // Widget returned to idle — sync our state
+        // Widget returned to idle, sync our state
         isWidgetActiveRef.current = false;
         setOrbState('idle');
       } else if (!isIdle && !isWidgetActiveRef.current) {
@@ -447,7 +438,7 @@ export default function SummitWidget() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center"}}>
       <div
         style={{
           position: "relative",
@@ -457,8 +448,7 @@ export default function SummitWidget() {
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          transform: "translateZ(0)",
-        }}
+          transform: "translateZ(0)"}}
         onClick={handleOrbClick}
       >
         <OrbitRing radius={115 * scale} color="#06B6D4" />
@@ -470,13 +460,11 @@ export default function SummitWidget() {
             width: 180 * scale,
             height: 180 * scale,
             borderRadius: "50%",
-            background:
-              "radial-gradient(circle, rgba(80,140,255,0.16) 0%, rgba(140,80,255,0.08) 50%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(80,140,255,0.16) 0%, rgba(0,217,245,0.08) 50%, transparent 70%)",
             filter: "blur(24px)",
             pointerEvents: "none",
             animation: "summit-ambient-glow 4s ease-in-out infinite",
-            transform: "translateZ(0)",
-          }}
+            transform: "translateZ(0)"}}
         />
         <style>{`
           @keyframes summit-ambient-glow {
@@ -502,7 +490,7 @@ export default function SummitWidget() {
           />
         ))}
 
-        <div style={{ position: "relative", zIndex: 20, pointerEvents: "none" }}>
+        <div style={{ position: "relative", zIndex: 20, pointerEvents: "none"}}>
           <SiriOrb state={orbState} size={orbSize} />
           <div
             style={{
@@ -512,8 +500,7 @@ export default function SummitWidget() {
               transform: "translate(-50%, -50%)",
               color: "rgba(255,255,255,0.9)",
               pointerEvents: "none",
-              zIndex: 25,
-            }}
+              zIndex: 25}}
           >
             {orbState === "speaking" ? (
               <svg width={28 * scale} height={28 * scale} viewBox="0 0 28 28" fill="white">
@@ -550,25 +537,23 @@ export default function SummitWidget() {
             transform: "translateX(-50%)",
             zIndex: 25,
             pointerEvents: "none",
-            whiteSpace: "nowrap",
-          }}
+            whiteSpace: "nowrap"}}
         >
           <StateIndicator state={orbState} />
         </div>
       </div>
 
-      <div style={{ textAlign: "center", marginTop: -8 * scale, padding: "0 16px", maxWidth: "100%" }}>
+      <div style={{ textAlign: "center", marginTop: -8 * scale, padding: "0 16px", maxWidth: "100%"}}>
         <div
           style={{
             fontSize: Math.max(9, Math.round(11 * scale)),
             color: "#00D9F5",
-            textShadow: "0 0 20px rgba(0,217,245, 0.4)",
+            textShadow: 'none',
             letterSpacing: "0.1em",
             fontWeight: 700,
             textTransform: "uppercase",
             marginBottom: 10,
-            fontFamily: "monospace",
-          }}
+            fontFamily: "monospace"}}
         >
           Integrates With All Your Systems
         </div>
@@ -579,8 +564,7 @@ export default function SummitWidget() {
             justifyContent: "center",
             flexWrap: "wrap",
             maxWidth: Math.round(460 * scale),
-            margin: "0 auto",
-          }}
+            margin: "0 auto"}}
         >
           {["ServiceTitan", "Jobber", "Roof Link", "HubSpot", "Zapier", "Make.com"].map((name) => (
             <span
@@ -593,8 +577,7 @@ export default function SummitWidget() {
                 borderRadius: 20,
                 letterSpacing: "0.07em",
                 fontFamily: "monospace",
-                whiteSpace: "nowrap",
-              }}
+                whiteSpace: "nowrap"}}
             >
               {name}
             </span>
@@ -609,8 +592,7 @@ export default function SummitWidget() {
               letterSpacing: "0.07em",
               fontFamily: "monospace",
               fontWeight: 600,
-              whiteSpace: "nowrap",
-            }}
+              whiteSpace: "nowrap"}}
           >
             + And More
           </span>

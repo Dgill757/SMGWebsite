@@ -7,7 +7,7 @@ const TESTIMONIALS = [
     role: 'Owner, Premier Roofing',
     avatar: 'JP',
     industry: 'Roofing',
-    quote: 'We were missing 3–4 calls per day because our office staff was overwhelmed. Since Ava, we\'ve captured 100% of calls and increased monthly revenue by over $45,000. It pays for itself 50x over.',
+    quote: 'We were missing 3-4 calls per day because our office staff was overwhelmed. Since Ava, we\'ve captured 100% of calls and increased monthly revenue by over $45,000. It pays for itself 50x over.',
     metrics: [
       { label: 'Appointments', value: '+127%' },
       { label: 'Monthly Revenue', value: '$45K+' },
@@ -20,7 +20,7 @@ const TESTIMONIALS = [
     role: 'Owner, Summit Ridge Roofing',
     avatar: 'DC',
     industry: 'Roofing',
-    quote: 'Storm season used to be absolute chaos — phones ringing off the hook, jobs slipping through our fingers. Ava now handles the surge flawlessly. We booked 38 inspections in a single weekend.',
+    quote: 'Storm season used to be absolute chaos, phones ringing off the hook, jobs slipping through our fingers. Ava now handles the surge flawlessly. We booked 38 inspections in a single weekend.',
     metrics: [
       { label: 'Storm Leads Booked', value: '38/wknd' },
       { label: 'Response Time', value: '<30 sec' },
@@ -46,7 +46,7 @@ const TESTIMONIALS = [
     role: 'CEO, Apex Roofing Solutions',
     avatar: 'TH',
     industry: 'Roofing',
-    quote: 'I was spending 3 hours a day returning missed calls — now Ava handles everything and I focus on the business. We\'ve grown 60% this year without adding a single admin employee.',
+    quote: 'I was spending 3 hours a day returning missed calls, now Ava handles everything and I focus on the business. We\'ve grown 60% this year without adding a single admin employee.',
     metrics: [
       { label: 'Admin Hours Saved', value: '3 hrs/day' },
       { label: 'YoY Growth', value: '+60%' },
@@ -72,7 +72,7 @@ const TESTIMONIALS = [
     role: 'Partner, ProTech Roofing',
     avatar: 'BS',
     industry: 'Roofing',
-    quote: 'We tested three AI answering services. Ava wasn\'t even close — it actually sounds human and adapts to the conversation. Our customers think they\'re talking to our front desk.',
+    quote: 'We tested three AI answering services. Ava wasn\'t even close, it actually sounds human and adapts to the conversation. Our customers think they\'re talking to our front desk.',
     metrics: [
       { label: 'Customer Satisfaction', value: '96%' },
       { label: 'Callbacks Needed', value: '-88%' },
@@ -85,7 +85,7 @@ const TESTIMONIALS = [
     role: 'Owner, Cruz Roofing & Gutters',
     avatar: 'NC',
     industry: 'Roofing',
-    quote: 'After-hours calls were going to voicemail and dying. Now Ava qualifies them, schedules the inspection, and sends a confirmation text — while I\'m watching my kids\' soccer games.',
+    quote: 'After-hours calls were going to voicemail and dying. Now Ava qualifies them, schedules the inspection, and sends a confirmation text, while I\'m watching my kids\' soccer games.',
     metrics: [
       { label: 'After-Hours Revenue', value: '+$18K/mo' },
       { label: 'Voicemails Left', value: '~0' },
@@ -98,7 +98,7 @@ const TESTIMONIALS = [
     role: 'CEO, Elevation Roofing Group',
     avatar: 'RW',
     industry: 'Roofing',
-    quote: 'We expanded to three markets this year and Ava scaled with us instantly. No additional phone staff, no training headaches — just consistent, professional call handling across every location.',
+    quote: 'We expanded to three markets this year and Ava scaled with us instantly. No additional phone staff, no training headaches, just consistent, professional call handling across every location.',
     metrics: [
       { label: 'Markets Expanded', value: '3x' },
       { label: 'Staff Added', value: '0' },
@@ -111,7 +111,7 @@ const TESTIMONIALS = [
     role: 'Owner, Pinnacle Roofing LLC',
     avatar: 'AF',
     industry: 'Roofing',
-    quote: 'Insurance restoration is complex — lots of back-and-forth. Ava handles the intake, collects claim details, and books the adjuster walk-through. It\'s like having a licensed PA on staff.',
+    quote: 'Insurance restoration is complex, lots of back-and-forth. Ava handles the intake, collects claim details, and books the adjuster walk-through. It\'s like having a licensed PA on staff.',
     metrics: [
       { label: 'Insurance Jobs/Month', value: '+34' },
       { label: 'Intake Time', value: '-70%' },
@@ -124,7 +124,7 @@ const TESTIMONIALS = [
     role: 'Director of Sales, Anchor Roofing',
     avatar: 'GH',
     industry: 'Roofing',
-    quote: 'Our sales team used to spend mornings chasing down bad leads. Now Ava filters everything — only serious, ready-to-buy homeowners make it into our CRM. Productivity is through the roof.',
+    quote: 'Our sales team used to spend mornings chasing down bad leads. Now Ava filters everything, only serious, ready-to-buy homeowners make it into our CRM. Productivity is through the roof.',
     metrics: [
       { label: 'Lead Quality Score', value: '+55%' },
       { label: 'Sales Team Productivity', value: '+80%' },
@@ -178,7 +178,7 @@ const TESTIMONIALS = [
     role: 'Director, Sunshine Plumbing',
     avatar: 'MR',
     industry: 'Plumbing',
-    quote: 'Emergency calls used to go to voicemail after hours — we lost those customers. Now Ava handles every call, qualifies the emergency, and dispatches our on-call tech. After-hours revenue is up 215%.',
+    quote: 'Emergency calls used to go to voicemail after hours, we lost those customers. Now Ava handles every call, qualifies the emergency, and dispatches our on-call tech. After-hours revenue is up 215%.',
     metrics: [
       { label: 'After-Hours Rev.', value: '+215%' },
       { label: 'Customer Sat.', value: '97%' },
@@ -283,22 +283,22 @@ const TestimonialsSection: React.FC = () => {
 
   return (
     <section ref={sectionRef} id="testimonials"
-      style={{ position: 'relative', background: '#07070A', padding: '7rem 0', overflow: 'hidden' }}
+      style={{ position: 'relative', background: 'transparent', padding: '7rem 0', overflow: 'hidden'}}
     >
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-        <div style={{ position: 'absolute', width: 800, height: 600, top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.06) 0%, transparent 60%)' }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+        <div style={{ position: 'absolute', width: 800, height: 600, top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.06) 0%, transparent 60%)'}} />
       </div>
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.22)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.75rem', fontWeight: 600, color: 'rgba(255,255,255,0.7)', letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>
+        <div style={{ textAlign: 'center', marginBottom: '4rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.29)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
             Social Proof
           </div>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#fff', marginBottom: '1.2rem' }}>
+          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#1A2233', marginBottom: '1.2rem'}}>
             Don't Take Our Word For It
           </h2>
-          <p style={{ fontSize: '1.1rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.65, maxWidth: 480, margin: '0 auto' }}>
+          <p style={{ fontSize: '1.1rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.65, maxWidth: 480, margin: '0 auto'}}>
             42+ roofing and home service businesses are answering every call,
             booking more jobs, and outgrowing their competition.
           </p>
@@ -311,73 +311,69 @@ const TestimonialsSection: React.FC = () => {
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           style={{
-            background: 'rgba(255,255,255,0.025)', border: `1px solid ${t.accent}25`,
+            background: '#FFFFFF', border: `1px solid ${t.accent}25`,
             borderRadius: 28, overflow: 'hidden',
             opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(30px)',
             transition: 'all 0.6s ease 0.2s, border-color 0.4s',
-            display: 'grid', gridTemplateColumns: '1fr 1.8fr',
-          }}
+            display: 'grid', gridTemplateColumns: '1fr 1.8fr'}}
           className="testimonial-main-card"
         >
           {/* Left: Person */}
-          <div className="testimonial-person-panel" style={{ padding: '3rem 2.5rem', background: `linear-gradient(160deg, ${t.accent}18, rgba(0,0,0,0.3))`, borderRight: `1px solid ${t.accent}15`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+          <div className="testimonial-person-panel" style={{ padding: '3rem 2.5rem', background: `linear-gradient(160deg, ${t.accent}18, rgba(11,20,38,0.060))`, borderRight: `1px solid ${t.accent}15`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
             <div style={{
               width: 96, height: 96, borderRadius: '50%', marginBottom: '1.5rem',
               background: `linear-gradient(135deg,${t.accent},#0066FF)`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '2rem', fontWeight: 800, color: '#fff',
+              fontSize: '2rem', fontWeight: 800, color: '#1A2233',
               border: `3px solid ${t.accent}40`,
-              boxShadow: `0 0 40px ${t.accent}30`,
-            }}>
+              boxShadow: `0 0 40px ${t.accent}30`}}>
               {t.avatar}
             </div>
-            <div style={{ fontWeight: 700, color: '#fff', fontSize: '1.1rem', marginBottom: '0.3rem' }}>{t.name}</div>
-            <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)', marginBottom: '0.4rem' }}>{t.role}</div>
+            <div style={{ fontWeight: 700, color: '#1A2233', fontSize: '1.1rem', marginBottom: '0.3rem'}}>{t.name}</div>
+            <div style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.72)', marginBottom: '0.4rem'}}>{t.role}</div>
             {/* Industry badge */}
             <div style={{
               display: 'inline-block', padding: '0.2rem 0.75rem', borderRadius: 999,
               background: `${t.accent}18`, border: `1px solid ${t.accent}30`,
-              fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em',
-              color: t.accent, textTransform: 'uppercase', marginBottom: '1.25rem',
-            }}>
+              fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.06em',
+              color: t.accent, textTransform: 'uppercase', marginBottom: '1.25rem'}}>
               {t.industry}
             </div>
-            <div style={{ display: 'flex', gap: '3px', marginBottom: '2rem' }}>
+            <div style={{ display: 'flex', gap: '3px', marginBottom: '2rem'}}>
               {[...Array(5)].map((_,i) => <svg key={i} width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>)}
             </div>
             {/* Metrics */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%'}}>
               {t.metrics.map((m) => (
-                <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.06)', borderRadius: 10, padding: '0.6rem 1rem' }}>
-                  <span style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.45)' }}>{m.label}</span>
-                  <span style={{ fontSize: '0.95rem', fontWeight: 800, color: t.accent }}>{m.value}</span>
+                <div key={m.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#FFFFFF', borderRadius: 10, padding: '0.6rem 1rem'}}>
+                  <span style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)'}}>{m.label}</span>
+                  <span style={{ fontSize: '0.95rem', fontWeight: 800, color: t.accent}}>{m.value}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right: Quote */}
-          <div className="testimonial-quote-panel" style={{ padding: '3.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <div style={{ fontSize: '5rem', color: t.accent, lineHeight: 0.7, marginBottom: '1.5rem', fontFamily: 'Georgia,serif', opacity: 0.35 }}>"</div>
-            <p style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', color: 'rgba(255,255,255,0.85)', lineHeight: 1.72, fontStyle: 'italic', marginBottom: '2.5rem', flex: 1 }}>
+          <div className="testimonial-quote-panel" style={{ padding: '3.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+            <div style={{ fontSize: '5rem', color: t.accent, lineHeight: 0.7, marginBottom: '1.5rem', fontFamily: 'Georgia,serif', opacity: 0.35}}>"</div>
+            <p style={{ fontSize: 'clamp(1.1rem,2vw,1.35rem)', color: '#1A2233', lineHeight: 1.72, fontStyle: 'italic', marginBottom: '2.5rem', flex: 1}}>
               {t.quote}
             </p>
 
             {/* Nav: progress bar + arrows + dots */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem'}}>
               {/* Progress bar */}
               {!reducedMotion && (
-                <div style={{ height: 2, borderRadius: 1, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+                <div style={{ height: 2, borderRadius: 1, background: '#FFFFFF', overflow: 'hidden'}}>
                   <div style={{
                     height: '100%', borderRadius: 1,
                     background: `linear-gradient(90deg, ${t.accent}, ${t.accent}88)`,
                     width: `${progress}%`,
-                    transition: 'width 0.05s linear',
-                  }} />
+                    transition: 'width 0.05s linear'}} />
                 </div>
               )}
               {/* Arrow + dots row */}
-              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center'}}>
                 {/* Prev arrow */}
                 <button
                   onClick={goPrev}
@@ -387,8 +383,7 @@ const TestimonialsSection: React.FC = () => {
                     width: 36, height: 36, borderRadius: '50%', border: `1px solid ${t.accent}30`,
                     background: `${t.accent}10`, cursor: 'pointer', display: 'flex',
                     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    transition: 'all 0.2s ease', padding: 0,
-                  }}
+                    transition: 'all 0.2s ease', padding: 0}}
                   onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = `${t.accent}28`; (e.currentTarget as HTMLButtonElement).style.borderColor = `${t.accent}60`; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = `${t.accent}10`; (e.currentTarget as HTMLButtonElement).style.borderColor = `${t.accent}30`; }}
                 >
@@ -404,9 +399,8 @@ const TestimonialsSection: React.FC = () => {
                     style={{
                       height: 4, borderRadius: 2, border: 'none', cursor: 'pointer',
                       width: active === i ? 28 : 6,
-                      background: active === i ? t.accent : 'rgba(255,255,255,0.2)',
-                      transition: 'all 0.3s ease', padding: 0, flexShrink: 0,
-                    }}
+                      background: active === i ? t.accent : '#FFFFFF',
+                      transition: 'all 0.3s ease', padding: 0, flexShrink: 0}}
                   />
                 ))}
 
@@ -419,8 +413,7 @@ const TestimonialsSection: React.FC = () => {
                     width: 36, height: 36, borderRadius: '50%', border: `1px solid ${t.accent}30`,
                     background: `${t.accent}10`, cursor: 'pointer', display: 'flex',
                     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    transition: 'all 0.2s ease', padding: 0,
-                  }}
+                    transition: 'all 0.2s ease', padding: 0}}
                   onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = `${t.accent}28`; (e.currentTarget as HTMLButtonElement).style.borderColor = `${t.accent}60`; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = `${t.accent}10`; (e.currentTarget as HTMLButtonElement).style.borderColor = `${t.accent}30`; }}
                 >
@@ -431,7 +424,7 @@ const TestimonialsSection: React.FC = () => {
 
                 {/* Pause indicator */}
                 {paused && (
-                  <span style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.3)', marginLeft: 'auto', fontWeight: 500 }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)', marginLeft: 'auto', fontWeight: 500}}>
                     Paused
                   </span>
                 )}
@@ -441,15 +434,15 @@ const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Bottom row: mini testimonials (static quick hits) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.25rem', marginTop: '1.5rem' }} className="testimonial-mini-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.25rem', marginTop: '1.5rem'}} className="testimonial-mini-grid">
           {[
             { text: '"Ava paid for herself in the first week. Best money we\'ve ever spent."', name: 'Tom R., HVAC Pro' },
             { text: '"Our no-show rate dropped from 28% to 4%. Absolutely unbelievable."', name: 'Dr. Kim C., Dentist' },
-            { text: '"Best investment we\'ve made in 10 years of business — hands down."', name: 'Carla M., Realtor' },
+            { text: '"Best investment we\'ve made in 10 years of business, hands down."', name: 'Carla M., Realtor' },
           ].map((mini) => (
-            <div key={mini.name} style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16, padding: '1.5rem', opacity: inView ? 1 : 0, transition: 'opacity 0.6s ease 0.5s' }}>
-              <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.65, fontStyle: 'italic', marginBottom: '0.75rem' }}>{mini.text}</p>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', fontWeight: 600 }}>{mini.name}</div>
+            <div key={mini.name} style={{ background: '#FFFFFF', border: '1px solid #DCE3EE', borderRadius: 16, padding: '1.5rem', opacity: inView ? 1 : 0, transition: 'opacity 0.6s ease 0.5s'}}>
+              <p style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.85)', lineHeight: 1.65, fontStyle: 'italic', marginBottom: '0.75rem'}}>{mini.text}</p>
+              <div style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)', fontWeight: 600}}>{mini.name}</div>
             </div>
           ))}
         </div>
