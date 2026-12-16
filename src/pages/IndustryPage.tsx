@@ -9,8 +9,11 @@ import SolutionBenefitsSection from '@/components/industry/SolutionBenefitsSecti
 import UseCaseExamplesSection from '@/components/industry/UseCaseExamplesSection';
 import IndustryFAQSection from '@/components/industry/IndustryFAQSection';
 import CtaSection from '@/components/industry/CtaSection';
+import CostComparisonSection from '@/components/industry/CostComparisonSection';
+import IndustryTestimonial from '@/components/industry/IndustryTestimonial';
+import IndustryStatsSection from '@/components/industry/IndustryStatsSection';
 import IndustryIntroCard from '@/components/industry/IndustryIntroCard';
-import { getIndustryName } from '@/data/industryStats';
+import { getIndustryStats, getIndustryName } from '@/data/industryStats';
 
 // Define the interface for use case steps
 interface UseCaseStep {
@@ -1790,6 +1793,7 @@ const IndustryPage = () => {
   const industry = industriesData[industrySlug as keyof typeof industriesData];
   
   // Get industry-specific stats data
+  const statsData = getIndustryStats(industrySlug);
   const industryName = getIndustryName(industrySlug);
   
   const scrollToCalculator = () => {
@@ -1897,7 +1901,14 @@ const IndustryPage = () => {
         </div>
       </section>
       
-      {/* Industry stat cards removed 2026-12-16: cited third-party statistics could not be verified. See src/data/industryStats.ts. */}
+      {statsData && (
+        <IndustryStatsSection
+          stats={statsData.stats}
+          industryName={industryName}
+          keywords={statsData.keywords}
+        />
+      )}
+
       {/* Main Content */}
       <div id="problems-section">
         <ProblemStatementSection 
@@ -1913,7 +1924,11 @@ const IndustryPage = () => {
         />
       </div>
       
+      <CostComparisonSection costs={industry.costs} />
+
       <UseCaseExamplesSection useCases={industry.useCases} />
+
+      <IndustryTestimonial {...industry.testimonial} />
       
       <IndustryFAQSection 
         faqs={industry.faqs}

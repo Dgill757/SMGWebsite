@@ -16,11 +16,11 @@ export const COMPANY = {
   email: 'dan@summitmktggroup.com',
   emailHref: 'mailto:dan@summitmktggroup.com',
   address: {
-    street: '12410 Milestone Center Drive #600',
+    street: '12410 Milestone Center Drive, Suite 600',
     city: 'Germantown',
     state: 'MD',
     zip: '20876',
-    line: '12410 Milestone Center Drive #600, Germantown, MD 20876',
+    line: '12410 Milestone Center Drive, Suite 600, Germantown, MD 20876',
   },
   site: 'https://www.summitvoiceai.com',
   effectiveDate: 'December 16, 2026',
