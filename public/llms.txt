@@ -1,19 +1,20 @@
-# Summit Systems - AI Context File for Language Models
+# Summit Voice AI, a division of Summit Systems - AI Context File for Language Models
 # summitvoiceai.com
 # Updated: December 16, 2026
 
 ## Company
-Summit Systems is a nationwide Voice AI and business systems builder. We audit
-companies for revenue leaks, then build the systems that close them: voice AI
-receptionists, AI automations, CRM and follow-up automation, missed call
-recovery, review automation, SEO, brand-new smart websites and estimating
-software. We serve roofing companies first, plus other home service and
-contractor businesses across the United States.
+Summit Voice AI is a nationwide voice AI receptionist and missed call recovery
+company, a division of Summit Systems. We answer every inbound call 24/7, book
+the job and follow up on every lead for roofing contractors first and other
+home service and contractor businesses across the United States. We also audit
+companies for revenue leaks and build AI automations, CRM and follow-up
+automation, review automation, SEO, brand-new smart websites and estimating
+software.
 
-Summit Systems is the brand. Its divisions are:
-- Summit Voice AI: voice AI receptionists and missed call recovery.
+Summit Voice AI is a division of Summit Systems. Sister divisions:
 - Summit Marketing Group: SEO and smart websites.
-- Summit Estimates: estimating software for roofing and home service companies.
+- Summit Estimates: roof estimating and estimating software for roofing and
+  home service companies.
 Legal entity: Summit Marketing Group LLC, doing business as Summit Systems.
 Founder: Dan Gill III.
 
@@ -94,6 +95,26 @@ and no review requests. We close those gaps first.
 - Home: https://www.summitvoiceai.com/
 - Industries: https://www.summitvoiceai.com/industries
 - Articles: https://www.summitvoiceai.com/articles
+- What a Missed Call Really Costs a Roofing Company: https://www.summitvoiceai.com/articles/missed-call-revenue-roofers
+- Voice AI Receptionist for Roofers: What It Does and What It Does Not: https://www.summitvoiceai.com/articles/voice-ai-receptionist-for-roofers
+- Answering Service vs AI Receptionist: Which One Books More Jobs: https://www.summitvoiceai.com/articles/answering-service-vs-ai-receptionist
+- Speed to Lead: Why the First Contractor to Answer Wins the Job: https://www.summitvoiceai.com/articles/speed-to-lead-home-services
+- Estimate Follow-Up for Roofers: How to Stop Quotes Going Cold: https://www.summitvoiceai.com/articles/estimate-follow-up-roofing
+- How to Reactivate Old Leads Sitting in Your CRM: https://www.summitvoiceai.com/articles/reactivate-old-leads-crm
+- Review Automation for Contractors: Ask Every Customer, Every Time: https://www.summitvoiceai.com/articles/review-automation-contractors
+- SEO for Roofers: What Actually Moves the Needle: https://www.summitvoiceai.com/articles/seo-for-roofers-basics
+- What a Smart Website Does That a Brochure Site Cannot: https://www.summitvoiceai.com/articles/smart-website-for-contractors
+- CRM Automation for Contractors: Start With These Five Workflows: https://www.summitvoiceai.com/articles/crm-automation-for-contractors
+- The Revenue Leak Audit: A 10 Point Checklist for Contractors: https://www.summitvoiceai.com/articles/revenue-leak-audit-checklist
+- How to Read Your Call Data and Find Lost Jobs: https://www.summitvoiceai.com/articles/read-your-call-data
+- After-Hours and Storm Season Calls: Do Not Let Them Hit Voicemail: https://www.summitvoiceai.com/articles/after-hours-storm-season-calls
+- Voice AI for HVAC, Plumbing and Electrical Companies: https://www.summitvoiceai.com/articles/voice-ai-for-hvac-plumbing
+- Roof Estimating Software: Faster Quotes Without Guesswork: https://www.summitvoiceai.com/articles/roof-estimating-software
+- 10 Questions to Ask Before You Hire a Voice AI Vendor: https://www.summitvoiceai.com/articles/questions-before-hiring-voice-ai
+- Why Voicemail Is Where Roofing Leads Go to Die: https://www.summitvoiceai.com/articles/voicemail-is-where-leads-die
+- How to Book More Roof Inspections Without Hiring Office Staff: https://www.summitvoiceai.com/articles/book-roof-inspections-automatically
+- Google Business Profile for Contractors: Turn Calls Into Booked Jobs: https://www.summitvoiceai.com/articles/google-business-profile-for-contractors
+- Build a System, Not a Pile of Tools: The Summit Systems Approach: https://www.summitvoiceai.com/articles/systems-not-a-tool-pile
 - Terms: https://www.summitvoiceai.com/terms-of-service
 - Privacy: https://www.summitvoiceai.com/privacy-policy
 - Cookie policy: https://www.summitvoiceai.com/cookie-policy
@@ -103,6 +124,6 @@ voice AI receptionist, AI receptionist for contractors, AI receptionist for
 roofers, business systems builder, revenue leak audit, automation specialist,
 missed call recovery, AI automations, CRM and follow-up automation, SEO for
 roofers, smart website builder, estimating software for roofers, review
-automation, home service AI, Summit Systems, Summit Voice AI, Summit Estimates,
+automation, home service AI, Summit Voice AI, Summit Systems, Summit Estimates,
 Summit Marketing Group, voice AI Maryland, Frederick Maryland, Germantown
 Maryland, DC Baltimore contractors

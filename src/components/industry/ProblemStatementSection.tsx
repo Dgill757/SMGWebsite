@@ -42,7 +42,7 @@ const ProblemStatementSection = ({ problems, industryName }: ProblemStatementSec
                       <p className="text-muted-foreground">{problem.description}</p>
                     </div>
                     <div className="glass rounded-lg p-4 flex flex-col items-center justify-center" style={{ boxShadow: '0 0 0 1px rgba(0,217,245,0.12)' }}>
-                      <p className="text-3xl font-bold" style={{ color: '#00D9F5' }}>{problem.statistic}</p>
+                      <p className="text-3xl font-bold" style={{ color: '#0066FF' }}>{problem.statistic}</p>
                       <p className="text-xs text-muted-foreground text-center">Industry Impact</p>
                     </div>
                   </div>

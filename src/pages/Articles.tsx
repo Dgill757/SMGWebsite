@@ -12,7 +12,10 @@ const Articles: React.FC = () => {
   const articles = selectedTag ? getArticlesByTag(selectedTag) : getAllArticles();
   
   // Get all unique tags
-  const allTags = Array.from(new Set(getAllArticles().flatMap(article => article.tags)));
+  const tagCounts = new Map<string, number>();
+  getAllArticles().forEach(a => a.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+  // Most used topics first, capped so the filter bar stays readable.
+  const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([t]) => t);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -26,7 +29,8 @@ const Articles: React.FC = () => {
     <>
       <SEO 
         title="Articles | Summit Voice AI, a division of Summit Systems"
-        description="Plain-language articles for roofing and home service owners on missed calls, follow-up and keeping leads from going cold."
+        description="Plain-language articles for roofing and home service owners on missed calls, voice AI receptionists, follow-up, reviews, SEO, websites and estimating."
+        canonical="/articles"
         keywords={["voice ai articles", "industry reports", "service business insights", "AI statistics", "lead generation"]}
       />
       
@@ -82,7 +86,7 @@ const Articles: React.FC = () => {
                   </div>
                 )}
                 <CardHeader className="flex-grow">
-                  <CardTitle className="line-clamp-2 group-hover:text-primary transition-colors">
+                  <CardTitle className="line-clamp-3 font-display leading-snug group-hover:text-primary transition-colors">
                     {article.title}
                   </CardTitle>
                   <CardDescription className="line-clamp-3">
@@ -92,7 +96,7 @@ const Articles: React.FC = () => {
                 <CardContent>
                   <div className="flex items-center text-sm text-muted-foreground mb-3">
                     <Calendar className="w-4 h-4 mr-1" />
-                    {formatDate(article.published_at)}
+                    {formatDate(article.published_at)}{article.read_time ? ` · ${article.read_time} min read` : ''}
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {article.tags.slice(0, 3).map(tag => (

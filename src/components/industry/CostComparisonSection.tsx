@@ -39,30 +39,30 @@ const CostComparisonSection = ({ costs }: CostComparisonProps) => {
           {/* First card - 1-Year Costs */}
           <div className="glass card-hover-lift rounded-xl p-6 pb-8">
             <div className="text-center mb-4">
-              <h3 className="font-bold text-lg text-white">1-Year Costs</h3>
+              <h3 className="font-bold text-lg text-summit-ink">1-Year Costs</h3>
             </div>
             <div className="space-y-4">
-              <div className="grid grid-cols-3 font-semibold mb-2 pb-2 border-b border-white/20">
-                <div className="text-white">Item</div>
-                <div className="text-center text-white">Human Staff</div>
-                <div className="text-center text-white">Voice AI</div>
+              <div className="grid grid-cols-3 font-semibold mb-2 pb-2 border-b border-summit-line">
+                <div className="text-summit-ink">Item</div>
+                <div className="text-center text-summit-ink">Human Staff</div>
+                <div className="text-center text-summit-ink">Voice AI</div>
               </div>
 
               {costs.yearly.map((item, index) => (
                 <div key={index} className="grid grid-cols-3 items-center">
                   <div className="flex items-center gap-2">
-                    <span style={{ color: '#00D9F5' }}>{item.icon}</span>
-                    <span className="text-white/90">{item.title}</span>
+                    <span style={{ color: '#0066FF' }}>{item.icon}</span>
+                    <span className="text-summit-ink">{item.title}</span>
                   </div>
-                  <div className="text-center text-white">{item.human}</div>
-                  <div className="text-center font-semibold" style={{ color: '#00D9F5' }}>{item.ai}</div>
+                  <div className="text-center text-summit-ink">{item.human}</div>
+                  <div className="text-center font-semibold" style={{ color: '#0066FF' }}>{item.ai}</div>
                 </div>
               ))}
 
-              <div className="grid grid-cols-3 font-bold pt-4 border-t border-white/20">
-                <div className="text-white">Total</div>
-                <div className="text-center text-white">${calculateTotal(costs.yearly, 'human')}</div>
-                <div className="text-center" style={{ color: '#00D9F5' }}>${calculateTotal(costs.yearly, 'ai')}</div>
+              <div className="grid grid-cols-3 font-bold pt-4 border-t border-summit-line">
+                <div className="text-summit-ink">Total</div>
+                <div className="text-center text-summit-ink">${calculateTotal(costs.yearly, 'human')}</div>
+                <div className="text-center" style={{ color: '#0066FF' }}>${calculateTotal(costs.yearly, 'ai')}</div>
               </div>
             </div>
           </div>
@@ -70,7 +70,7 @@ const CostComparisonSection = ({ costs }: CostComparisonProps) => {
           {/* Second card - 3-Year Projection */}
           <div className="glass card-hover-lift rounded-xl p-6 pb-8">
             <div className="text-center mb-4">
-              <h3 className="font-bold text-lg text-white">3-Year Projection</h3>
+              <h3 className="font-bold text-lg text-summit-ink">3-Year Projection</h3>
             </div>
             <div className="flex flex-col h-full justify-between">
               <div className="space-y-6">
@@ -78,18 +78,18 @@ const CostComparisonSection = ({ costs }: CostComparisonProps) => {
                   label="Human Staff"
                   value={parseInt(costs.threeYear.human.replace(/[^0-9]/g, ''))}
                   color="bg-gray-400"
-                  textColor="text-white"
+                  textColor="text-summit-ink"
                 />
                 <ComparisonBar
                   label="Summit Voice AI"
                   value={parseInt(costs.threeYear.ai.replace(/[^0-9]/g, ''))}
-                  color="bg-[#00D9F5]"
-                  textColor="text-[#00D9F5]"
+                  color="bg-summit-blue"
+                  textColor="text-summit-blue"
                 />
               </div>
               <div className="mt-6 pb-2 text-center">
-                <p className="font-semibold text-white">Estimated 3-Year Savings:</p>
-                <p className="text-2xl font-bold mt-4" style={{ color: '#00D9F5' }}>
+                <p className="font-semibold text-summit-ink">Estimated 3-Year Savings:</p>
+                <p className="text-2xl font-bold mt-4" style={{ color: '#0066FF' }}>
                   ${calculateSavings(costs.threeYear.human, costs.threeYear.ai)}
                 </p>
               </div>
@@ -99,7 +99,7 @@ const CostComparisonSection = ({ costs }: CostComparisonProps) => {
           {/* Third card - 5-Year Projection */}
           <div className="glass card-hover-lift rounded-xl p-6 pb-8">
             <div className="text-center mb-4">
-              <h3 className="font-bold text-lg text-white">5-Year Projection</h3>
+              <h3 className="font-bold text-lg text-summit-ink">5-Year Projection</h3>
             </div>
             <div className="flex flex-col h-full justify-between">
               <div className="space-y-6">
@@ -107,18 +107,18 @@ const CostComparisonSection = ({ costs }: CostComparisonProps) => {
                   label="Human Staff"
                   value={parseInt(costs.fiveYear.human.replace(/[^0-9]/g, ''))}
                   color="bg-gray-400"
-                  textColor="text-white"
+                  textColor="text-summit-ink"
                 />
                 <ComparisonBar
                   label="Summit Voice AI"
                   value={parseInt(costs.fiveYear.ai.replace(/[^0-9]/g, ''))}
                   color="bg-[#00D9F5]"
-                  textColor="text-[#00D9F5]"
+                  textColor="text-summit-blue"
                 />
               </div>
               <div className="mt-6 pb-2 text-center">
-                <p className="font-semibold text-white">Estimated 5-Year Savings:</p>
-                <p className="text-2xl font-bold mt-4" style={{ color: '#00D9F5' }}>
+                <p className="font-semibold text-summit-ink">Estimated 5-Year Savings:</p>
+                <p className="text-2xl font-bold mt-4" style={{ color: '#0066FF' }}>
                   ${calculateSavings(costs.fiveYear.human, costs.fiveYear.ai)}
                 </p>
               </div>
@@ -137,10 +137,10 @@ const ComparisonBar = ({ label, value, color, textColor }: { label: string, valu
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center">
-        <span className="text-white">{label}</span>
+        <span className="text-summit-ink">{label}</span>
         <span className={`font-semibold ${textColor}`}>${value.toLocaleString()}</span>
       </div>
-      <div className="h-4 bg-gray-800/50 rounded-full overflow-hidden">
+      <div className="h-4 bg-summit-line rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${Math.min(percentage, 100)}%` }}

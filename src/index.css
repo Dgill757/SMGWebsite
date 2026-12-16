@@ -120,6 +120,16 @@ html, body {
    unlike overflow hidden on both html and body, which breaks scrolling in some browsers. */
 body { overflow-x: hidden; overflow-x: clip; }
 
+/* Type system: Montserrat for headings, Inter for body. Ink on light, white only on dark bands. */
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+p, li { font-size: 1rem; }
+@media (min-width: 640px) { p, li { font-size: 1.0625rem; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

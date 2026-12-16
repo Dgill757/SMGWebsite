@@ -1852,8 +1852,8 @@ const IndustryPage = () => {
           <div className="max-w-5xl mx-auto">
             <div className="flex flex-col lg:flex-row items-center gap-10">
               <div className="lg:w-2/3 space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(0,217,245,0.1)', color: '#00D9F5' }}>
-                  <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#00D9F5' }}></span>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(0,102,255,0.08)', color: '#0057D9' }}>
+                  <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#0066FF' }}></span>
                   <span className="text-sm font-medium">Industry Solution</span>
                 </div>
                 

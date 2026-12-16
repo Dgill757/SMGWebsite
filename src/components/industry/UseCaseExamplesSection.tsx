@@ -56,7 +56,7 @@ const UseCaseExamplesSection = ({ useCases }: UseCaseExamplesSectionProps) => {
 const ConversationFlow = ({ useCase }: { useCase: UseCase }) => {
   return (
     <div className="glass card-hover-lift rounded-xl p-6 overflow-hidden">
-      <div className="text-lg font-semibold mb-6 pb-2 border-b border-white/20 text-center text-white">
+      <div className="text-lg font-semibold mb-6 pb-2 border-b border-summit-line text-center text-summit-ink">
         Conversation Flow
       </div>
       <div className="space-y-4">
@@ -70,13 +70,13 @@ const ConversationFlow = ({ useCase }: { useCase: UseCase }) => {
             className={`flex gap-3 ${step.type === 'ai' ? 'justify-start' : 'justify-end'}`}
           >
             <div
-              className={`max-w-[80%] p-3 rounded-lg shadow-lg text-white ${
+              className={`max-w-[80%] p-3 rounded-lg shadow-sm ${step.type === 'ai' ? 'text-white' : 'text-summit-ink'} ${
                 step.type === 'ai' ? 'rounded-bl-none' : 'rounded-br-none'
               }`}
               style={{
                 background: step.type === 'ai'
-                  ? 'linear-gradient(135deg, #00D9F5, #0066FF)'
-                  : 'rgba(255,255,255,0.08)',
+                  ? 'linear-gradient(135deg, #0066FF, #1539E8)'
+                  : '#EEF2F8',
               }}
             >
               <div className="text-xs mb-1 opacity-80">
@@ -99,7 +99,7 @@ const UseCaseInfo = ({ useCase }: { useCase: UseCase }) => {
 
       <div className="glass rounded-lg p-4 mb-6">
         <div className="flex items-center gap-2 mb-2">
-          <Check style={{ color: '#00D9F5' }} />
+          <Check style={{ color: '#0066FF' }} />
           <h4 className="font-semibold">Outcome</h4>
         </div>
         <p>{useCase.outcome}</p>

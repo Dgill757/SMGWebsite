@@ -1,8 +1,9 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Tag, ExternalLink, Home, ChevronRight } from 'lucide-react';
-import { SEO } from '@/lib/seo';
-import { getArticleBySlug } from '@/data/articles';
+import { SEO, getFAQSchema, getBreadcrumbSchema } from '@/lib/seo';
+import { COMPANY } from '@/data/company';
+import { getArticleBySlug, getAllArticles } from '@/data/articles';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import RawHtmlBlock from '@/components/RawHtmlBlock';
@@ -385,12 +386,41 @@ const ArticleDetail: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  const related = getAllArticles()
+    .filter((a) => a.slug !== article.slug)
+    .map((a) => ({ a, score: a.tags.filter((t) => article.tags.includes(t)).length + (a.category && a.category === article.category ? 2 : 0) }))
+    .filter((x) => x.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 3)
+    .map((x) => x.a);
+
   return (
     <>
-      <SEO 
+      <SEO
         title={`${article.title} | Summit Voice AI`}
-        description={article.excerpt}
+        description={article.meta_description || article.excerpt}
         keywords={article.tags}
+        canonical={`/articles/${article.slug}`}
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: article.title,
+            description: article.meta_description || article.excerpt,
+            datePublished: article.published_at,
+            dateModified: article.published_at,
+            mainEntityOfPage: `${COMPANY.site}/articles/${article.slug}`,
+            author: { '@type': 'Person', name: COMPANY.founder, jobTitle: COMPANY.founderTitle },
+            publisher: { '@type': 'Organization', name: COMPANY.brand, url: COMPANY.site, logo: { '@type': 'ImageObject', url: `${COMPANY.site}/brand/icon-512.png` } },
+            about: article.category || article.tags[0],
+          },
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Articles', path: '/articles' },
+            { name: article.title, path: `/articles/${article.slug}` },
+          ]),
+          ...(article.faqs && article.faqs.length ? [getFAQSchema(article.faqs)] : []),
+        ]}
       />
       
       <main className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
@@ -442,8 +472,11 @@ const ArticleDetail: React.FC = () => {
               <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground mb-6">
                 <div className="flex items-center bg-card/50 rounded-full px-4 py-2 border">
                   <Calendar className="w-4 h-4 mr-2" />
-                  <span className="font-medium">{formatDate(article.published_at)}</span>
+                  <span className="font-medium">{formatDate(article.published_at)}{article.read_time ? ` · ${article.read_time} min read` : ''}</span>
                 </div>
+                {article.category && (
+                  <div className="flex items-center rounded-full bg-summit-blue/10 px-4 py-2 font-semibold text-summit-blue">{article.category}</div>
+                )}
                 <div className="flex items-center flex-wrap gap-2">
                   <Tag className="w-4 h-4" />
                   {article.tags.map(tag => (
@@ -475,10 +508,10 @@ const ArticleDetail: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
             <div className="relative z-10">
               <h3 className="text-2xl md:text-3xl font-black mb-4">
-                Ready to Transform Your Business?
+                Find out where you are losing jobs.
               </h3>
               <p className="text-primary-foreground/90 mb-6 text-lg max-w-2xl mx-auto leading-relaxed">
-                See how Voice AI can revolutionize your service business with a personalized demo. Join hundreds of home service companies already using AI to capture more leads.
+                Book a 30 minute call. We will look at how your calls and leads are handled today and tell you what we would fix first. Or hear it live at (240) 474-0668.
               </p>
               <Button
                 asChild
@@ -488,8 +521,6 @@ const ArticleDetail: React.FC = () => {
               >
                 <a
                   href={article.cta_booking_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center"
                 >
                   Book a 30 minute call
@@ -498,6 +529,22 @@ const ArticleDetail: React.FC = () => {
               </Button>
             </div>
           </div>
+
+          {related.length > 0 && (
+            <section aria-labelledby="related-heading" className="mb-16">
+              <h2 id="related-heading" className="mb-6 font-display text-2xl font-extrabold text-summit-ink">Keep reading</h2>
+              <ul className="grid gap-4 md:grid-cols-3">
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link to={`/articles/${r.slug}`} className="block h-full rounded-2xl border border-summit-line bg-white p-5 transition-colors hover:border-summit-blue/50">
+                      <span className="font-display text-base font-bold leading-snug text-summit-ink">{r.title}</span>
+                      <span className="mt-2 block text-sm text-summit-slate">{r.excerpt}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* ROI Calculator */}
           <section id="roi-calculator" className="my-20">
@@ -685,19 +732,19 @@ const ArticleDetail: React.FC = () => {
 
               {/* KPIs */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-10">
-                <div className="rounded-xl p-5 bg-[#003f5c] text-white">
+                <div className="rounded-xl p-5 bg-summit-midnight text-white">
                   <div className="text-xs uppercase tracking-wide opacity-80">Missed-Call Loss / Mo</div>
                   <div id="kpiMissedLoss" className="text-2xl font-black mt-1">$0</div>
                 </div>
-                <div className="rounded-xl p-5 bg-[#2f4b7c] text-white">
+                <div className="rounded-xl p-5 bg-summit-indigo text-white">
                   <div className="text-xs uppercase tracking-wide opacity-80">Website Uplift Revenue</div>
                   <div id="kpiWebUplift" className="text-2xl font-black mt-1">$0</div>
                 </div>
-                <div className="rounded-xl p-5 bg-[#665191] text-white">
+                <div className="rounded-xl p-5 bg-summit-blue text-white">
                   <div className="text-xs uppercase tracking-wide opacity-80">DB Reactivation / Mo</div>
                   <div id="kpiReactivation" className="text-2xl font-black mt-1">$0</div>
                 </div>
-                <div className="rounded-xl p-5 bg-[#ff7c43] text-white">
+                <div className="rounded-xl p-5 bg-summit-cyan text-summit-midnight">
                   <div className="text-xs uppercase tracking-wide opacity-80">Receptionist Savings</div>
                   <div id="kpiSavings" className="text-2xl font-black mt-1">$0</div>
                 </div>
@@ -707,7 +754,7 @@ const ArticleDetail: React.FC = () => {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-8">
                 <button 
                   id="calcBtn"
-                  className="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 rounded-lg text-white font-semibold bg-gradient-to-r from-[#d45087] to-[#ff7c43] shadow hover:shadow-lg transform hover:-translate-y-0.5 transition"
+                  className="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 rounded-lg text-white font-semibold bg-summit-blue hover:bg-[#0058dd] shadow hover:shadow-lg transform hover:-translate-y-0.5 transition"
                 >
                   Calculate ROI
                 </button>
@@ -755,7 +802,7 @@ const ArticleDetail: React.FC = () => {
               </div>
 
               {/* 6–12 Month Outlook */}
-              <div className="mt-10 bg-[#003f5c] text-white rounded-xl p-6">
+              <div className="mt-10 bg-summit-midnight text-white rounded-xl p-6">
                 <h3 className="text-lg font-bold mb-2">6–12 Month Outlook</h3>
                 <p id="outlook" className="text-sm opacity-95">
                   Once calculated, you'll see conservative projections for the next 6 and 12 months based on your inputs.

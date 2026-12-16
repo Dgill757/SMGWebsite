@@ -19,9 +19,9 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
       <div className="container mx-auto px-4">
         <h2 className="heading-md text-center mb-4">
           The <span style={{
-            background: 'linear-gradient(135deg, #00D9F5, #0066FF)',
+            background: '#0066FF',
             WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
+            WebkitTextFillColor: '#0066FF',
             backgroundClip: 'text',
           }}>Summit Voice AI</span> Solution
         </h2>
@@ -35,7 +35,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
             <ul className="space-y-4">
               {benefits.map((benefit, index) => (
                 <li key={index} className="flex items-start">
-                  <div className="mr-4 mt-1" style={{ color: '#00D9F5' }}>
+                  <div className="mr-4 mt-1" style={{ color: '#0066FF' }}>
                     <CheckCircle className="h-5 w-5" />
                   </div>
                   <p>{benefit}</p>
@@ -66,7 +66,7 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
                       </td>
                       <td className="px-4 py-3 text-center">
                         {item.voiceAI ?
-                          <CheckCircle className="h-5 w-5 inline" style={{ color: '#00D9F5' }} /> :
+                          <CheckCircle className="h-5 w-5 inline" style={{ color: '#0066FF' }} /> :
                           <XCircle className="h-5 w-5 inline text-muted-foreground" />}
                       </td>
                     </tr>
@@ -77,10 +77,10 @@ const SolutionBenefitsSection = ({ benefits, comparisons }: SolutionBenefitsSect
           </div>
         </div>
 
-        <div className="mx-auto max-w-3xl rounded-xl border border-white/10 bg-white/[0.03] p-8 text-center">
+        <div className="mx-auto max-w-3xl rounded-2xl bg-summit-midnight p-8 text-center shadow-[0_20px_50px_rgba(11,20,38,0.18)]">
           <h3 className="mb-2 text-xl font-semibold text-white">Do the math on your own phones</h3>
           <p className="mb-5 text-white/70">Move three sliders and see what your missed calls could be worth. It is arithmetic, not a promise.</p>
-          <a href="/#problem" className="inline-flex min-h-[48px] items-center rounded-lg bg-summit-blue px-6 font-semibold text-white hover:bg-[#0058dd]">Open the calculator</a>
+          <a href="/#roi-calculator" className="inline-flex min-h-[48px] items-center rounded-lg bg-summit-blue px-6 font-semibold text-white hover:bg-[#0058dd]">Open the calculator</a>
         </div>
       </div>
     </section>

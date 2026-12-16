@@ -116,7 +116,7 @@ const Industries = () => {
 
       <div className="pt-28 pb-20 bg-background">
         <div className="container mx-auto px-4">
-          <h1 className="heading-lg text-center mb-4 font-display text-white">Who we serve</h1>
+          <h1 className="heading-lg text-center mb-4 font-display text-summit-ink">Who we serve</h1>
           <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
             We started with roofing. The same problem shows up in every business that lives on inbound calls: missed calls, slow follow-up and leads that go cold. Pick your trade to see how we would set it up.</p>
         </div>
@@ -132,20 +132,20 @@ const Industries = () => {
                 >
                   <div
                     className="inline-flex items-center justify-center w-12 h-12 mb-4 rounded-lg text-white shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #00D9F5, #0066FF)', position: 'relative', zIndex: 1 }}
+                    style={{ background: 'linear-gradient(135deg, #0066FF, #1539E8)', position: 'relative', zIndex: 1 }}
                   >
                     {industry.icon}
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-white" style={{ position: 'relative', zIndex: 1 }}>
+                  <h3 className="text-xl font-bold mb-2 text-summit-ink" style={{ position: 'relative', zIndex: 1 }}>
                     {industry.title}
                   </h3>
-                  <p className="text-white/80 mb-4 leading-relaxed" style={{ position: 'relative', zIndex: 1 }}>
+                  <p className="text-summit-slate mb-4 leading-relaxed" style={{ position: 'relative', zIndex: 1 }}>
                     {industry.description}
                   </p>
                   <Link
                     to={industry.link}
                     className="inline-flex items-center font-bold text-white px-4 py-2 rounded-lg hover:scale-105 transition-transform shadow-lg"
-                    style={{ background: 'linear-gradient(135deg, #00D9F5, #0066FF)', position: 'relative', zIndex: 1 }}
+                    style={{ background: 'linear-gradient(135deg, #0066FF, #1539E8)', position: 'relative', zIndex: 1 }}
                     onClick={() => window.scrollTo(0, 0)}
                   >
                     Learn More <ChevronRight className="w-4 h-4 ml-1" />
