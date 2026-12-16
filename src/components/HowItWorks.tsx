@@ -23,7 +23,7 @@ const STEPS = [
 ];
 
 const VOICE = [
-  { icon: PhoneCall, title: 'Answers every call', body: 'Day, night, weekends and storm surges. No voicemail, no hold music.' },
+  { icon: PhoneCall, title: 'Answers every call', body: '100% of calls answered in under a second. Day, night, weekends and storm surges. No voicemail, no hold music.' },
   { icon: MessageSquareText, title: 'Asks the right questions', body: 'Gets the address, the problem and how urgent it is, in your company\'s voice.' },
   { icon: CalendarCheck, title: 'Books the job', body: 'Puts the inspection or estimate on your calendar and texts the homeowner.' },
   { icon: DatabaseZap, title: 'Updates your CRM', body: 'Every call, note and appointment lands where your team already works.' },
@@ -37,7 +37,7 @@ const HowItWorks: React.FC = () => (
         Audit. Build. Optimize.
       </h2>
       <p className="mt-4 max-w-[640px] text-lg leading-relaxed text-white/75">
-        Three steps. You do not need to learn new software.
+        Three steps. Most clients are onboarded and live within 48 to 72 hours, remotely. You do not need to learn new software.
       </p>
 
       <ol className="mt-10 grid gap-5 md:grid-cols-3">

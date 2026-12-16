@@ -7,7 +7,16 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: 'What does Summit Systems do?',
     answer:
-      'We find where a company loses calls, leads and cash, fix it, and build the system that keeps it fixed. Summit Voice AI is the part of that system that answers your phones 24/7 and books the job.',
+      'Summit Systems is a nationwide Voice AI and business systems builder. We audit your company for revenue leaks, then build the system that closes them: a voice AI receptionist, AI automations, CRM and follow-up, SEO, smart websites, review automation and estimating software. We serve roofers, home service companies and other industries across the United States.',
+  },
+  {
+    question: 'What is a voice AI receptionist for contractors?',
+    answer: `It is software that answers your business phone with a natural voice, asks the right questions and books the job on your calendar. It answers 100% of calls, 24/7, in under a second, so a call you cannot take on a roof does not go to the next roofer. Hear it yourself: call ${COMPANY.phone}.`,
+  },
+  {
+    question: 'What is a revenue leak audit?',
+    answer:
+      'It is where we start. We look at how your calls, leads, estimates, CRM and reviews are handled today and show you where jobs drop out and what each leak is likely costing you. Then we tell you what we would fix first.',
   },
   {
     question: 'Will it sound like a robot to my customers?',
@@ -16,11 +25,11 @@ export const FAQS: { question: string; answer: string }[] = [
   {
     question: 'Does it work with my CRM and calendar?',
     answer:
-      'We connect it to the CRM and calendar you already use, such as GoHighLevel, HubSpot, Google Calendar and Outlook. Every integration is confirmed in writing before you sign, so you know what connects.',
+      'We connect it to the CRM and calendar you already use, such as GoHighLevel, HubSpot, ServiceTitan, Jobber, Google Calendar and Outlook. Every integration is confirmed in writing before you sign, so you know what connects.',
   },
   {
     question: 'How long does setup take?',
-    answer: `Setup is remote, so there is no on-site visit. We give you a go-live date before you start. ${IMPLEMENTATION_GUARANTEE}`,
+    answer: `Setup is remote, so there is no on-site visit. Most clients are onboarded and live within 48 to 72 hours. We give you a go-live date before you start. ${IMPLEMENTATION_GUARANTEE}`,
   },
   {
     question: 'What does it cost?',
@@ -33,9 +42,13 @@ export const FAQS: { question: string; answer: string }[] = [
       'Except for any guarantee written in your Order Form, we do not guarantee any number of calls answered, leads, booked appointments, jobs, revenue, rankings or profit. A guarantee in your Order Form is the only guarantee and applies on the terms written there.',
   },
   {
-    question: 'Is this only for roofing companies?',
+    question: 'Do you only work with roofing companies?',
     answer:
-      'Roofing is where we have the most experience. The same system works for other home service companies that live on inbound calls, such as HVAC, plumbing, electrical, pool and landscaping.',
+      'Roofing is where we have the most experience, and it is the core of our client list. The same systems work for HVAC, plumbing, electrical, remodeling, pool, landscaping and other home service companies that live on inbound calls and estimates.',
+  },
+  {
+    question: 'Where are you located and who do you serve?',
+    answer: `We are based in Germantown and Frederick, Maryland (${COMPANY.address.line}) and serve the DC and Baltimore area plus contractors nationwide. Setup is remote, so location does not matter. Call ${COMPANY.phone}.`,
   },
   {
     question: 'What happens to my call data?',

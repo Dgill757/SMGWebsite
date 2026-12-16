@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { COMPANY, PROOF } from '@/data/company';
+import { COMPANY } from '@/data/company';
 
 interface SEOProps {
   title?: string;
@@ -14,18 +14,25 @@ interface SEOProps {
 
 const siteUrl = COMPANY.site;
 
-const defaultTitle = 'Summit Voice AI | AI Receptionist and Revenue Recovery for Roofers';
-const defaultDescription = `We find where roofing and home service companies lose calls, leads and cash, fix it, and keep it fixed. Voice AI answers every call 24/7 and books the job. Built from work with ${PROOF.companies} roofing and service companies.`;
+const defaultTitle = 'Summit Systems | Voice AI Receptionist and Business Systems Builder';
+const defaultDescription =
+  'Nationwide Voice AI and business systems builder. We find your revenue leaks, then build the AI receptionist, automations, SEO and smart websites that close them.';
 const defaultKeywords = [
-  'ai receptionist for roofing companies',
-  'voice ai roofing',
-  'missed call recovery roofing',
-  'ai call answering roofing',
-  'roofing lead follow up automation',
-  'summit voice ai',
-  'summit systems',
-  'roofing crm automation',
-  '24/7 roofing receptionist',
+  'voice AI receptionist',
+  'AI receptionist for contractors',
+  'AI receptionist for roofers',
+  'business systems builder',
+  'revenue leak audit',
+  'automation specialist',
+  'missed call recovery',
+  'smart website builder',
+  'SEO for roofers',
+  'estimating software for roofers',
+  'CRM and follow-up automation',
+  'Summit Systems',
+  'Summit Voice AI',
+  'Germantown Maryland',
+  'Frederick Maryland',
 ];
 const defaultOgImage = '/brand/og-summit-voice-ai.png';
 
@@ -60,9 +67,9 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={metaOgImage} />
-      <meta property="og:image:alt" content="Summit Systems. Summit Voice AI answers every call and books the job." />
+      <meta property="og:image:alt" content="Summit Systems. Voice AI, automation, SEO and business systems for contractors." />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:site_name" content="Summit Voice AI" />
+      <meta property="og:site_name" content="Summit Systems" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
@@ -89,39 +96,64 @@ const address = {
   addressCountry: 'US',
 };
 
+export const AREA_SERVED = [
+  { '@type': 'Country', name: 'United States' },
+  { '@type': 'State', name: 'Maryland' },
+  { '@type': 'City', name: 'Frederick, Maryland' },
+  { '@type': 'City', name: 'Germantown, Maryland' },
+  { '@type': 'AdministrativeArea', name: 'Washington DC and Baltimore metro area' },
+];
+
 // Organization schema. legalName is the existing legal entity. No price, rating or review data.
 export const getOrganizationSchema = () => ({
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${siteUrl}/#organization`,
   name: COMPANY.brand,
   legalName: COMPANY.legalName,
   url: siteUrl,
   logo: `${siteUrl}/brand/summit-systems-lockup-light.png`,
+  image: `${siteUrl}/brand/og-summit-voice-ai.png`,
   email: COMPANY.email,
   telephone: COMPANY.phoneE164,
   address,
+  areaServed: AREA_SERVED,
   sameAs: SAME_AS,
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: COMPANY.phoneE164,
     email: COMPANY.email,
     contactType: 'sales',
+    areaServed: 'US',
     availableLanguage: ['English'],
   },
-  brand: { '@type': 'Brand', name: COMPANY.division },
-  department: [
-    { '@type': 'Organization', name: 'Summit Voice AI', url: siteUrl },
-    { '@type': 'Organization', name: 'Summit Marketing Group' },
-    { '@type': 'Organization', name: 'Summit Estimates' },
+  brand: { '@type': 'Brand', name: COMPANY.brand },
+  knowsAbout: [
+    'Voice AI receptionists',
+    'Revenue leak audits',
+    'Missed call recovery',
+    'CRM and follow-up automation',
+    'AI automations',
+    'SEO for contractors',
+    'Smart website design',
+    'Review automation',
+    'Estimating software',
   ],
-  description: `${COMPANY.divisionLine}. We find where roofing and home service companies lose calls, leads and cash, fix it, and keep it fixed.`,
+  department: [
+    { '@type': 'Organization', name: 'Summit Voice AI', url: siteUrl, description: 'Voice AI receptionists that answer every call 24/7 and book the job.' },
+    { '@type': 'Organization', name: 'Summit Marketing Group', description: 'SEO, smart websites and marketing for contractors and service companies.' },
+    { '@type': 'Organization', name: 'Summit Estimates', description: 'Estimating software for roofing and home service companies.' },
+  ],
+  description:
+    'Summit Systems is a nationwide Voice AI and business systems builder. We audit companies for revenue leaks, then build voice AI receptionists, AI automations, SEO, smart websites, CRM and follow-up systems and estimating software for roofers, home service companies and other industries. Based in Germantown and Frederick, Maryland.',
 });
 
 export const getWebsiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: COMPANY.division,
+  '@id': `${siteUrl}/#website`,
+  name: COMPANY.brand,
+  alternateName: ['Summit Voice AI', 'Summit Marketing Group', 'Summit Estimates'],
   url: siteUrl,
   publisher: { '@id': `${siteUrl}/#organization` },
 });
@@ -133,9 +165,33 @@ export const getServiceSchema = (industryName: string, description: string, area
   serviceType: `AI voice receptionist for ${industryName}`,
   name: `Summit Voice AI for ${industryName}`,
   description,
-  provider: { '@type': 'Organization', name: COMPANY.brand, url: siteUrl },
+  provider: { '@id': `${siteUrl}/#organization` },
   url: `${siteUrl}/industries/${industryName.toLowerCase().replace(/\s+/g, '-')}`,
-  areaServed: { '@type': 'Country', name: areaName },
+  areaServed: [{ '@type': 'Country', name: areaName }, { '@type': 'State', name: 'Maryland' }],
+});
+
+// Service schema for the /services pages
+export const getSystemsServiceSchema = (slug: string, name: string, description: string, serviceType: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  serviceType,
+  description,
+  url: `${siteUrl}/services/${slug}`,
+  provider: { '@id': `${siteUrl}/#organization` },
+  areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'State', name: 'Maryland' }],
+  audience: { '@type': 'Audience', audienceType: 'Roofing, home service and other contractor companies' },
+});
+
+export const getBreadcrumbSchema = (items: { name: string; path: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.name,
+    item: `${siteUrl}${it.path}`,
+  })),
 });
 
 export const getFAQSchema = (faqs: { question: string; answer: string }[]) => ({

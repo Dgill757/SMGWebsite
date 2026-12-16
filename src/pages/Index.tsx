@@ -5,9 +5,10 @@ import ProblemMath from '@/components/home/ProblemMath';
 import HowItWorks from '@/components/HowItWorks';
 import WhatWeBuild from '@/components/home/WhatWeBuild';
 import HearItLive from '@/components/home/HearItLive';
-import NumbersSection from '@/components/home/NumbersSection';
+import ScrollStory from '@/components/home/ScrollStory';
+import ProofSection from '@/components/home/ProofSection';
 import FAQSection, { FAQS } from '@/components/FAQSection';
-import { SEO, getWebsiteSchema, getFAQSchema } from '@/lib/seo';
+import { SEO, getFAQSchema } from '@/lib/seo';
 
 const Index = () => {
   const location = useLocation();
@@ -25,14 +26,15 @@ const Index = () => {
 
   return (
     <>
-      <SEO schema={[getWebsiteSchema(), getFAQSchema(FAQS)]} />
+      <SEO canonical="/" schema={[getFAQSchema(FAQS)]} />
       <main id="main">
         <HeroSection />
         <ProblemMath />
+        <ScrollStory />
+        <ProofSection />
         <HowItWorks />
         <WhatWeBuild />
         <HearItLive />
-        <NumbersSection />
         <FAQSection />
       </main>
     </>

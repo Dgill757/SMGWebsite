@@ -6,7 +6,7 @@ import { COMPANY, BOOKING_LINKS } from '@/data/company';
 const NAV_LINKS = [
   { label: 'How it works', id: 'how-it-works' },
   { label: 'What we build', id: 'what-we-build' },
-  { label: 'Results', id: 'numbers' },
+  { label: 'Results', id: 'results' },
   { label: 'FAQ', id: 'faq' },
 ];
 

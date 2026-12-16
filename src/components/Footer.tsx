@@ -1,3 +1,4 @@
+import { SERVICES } from '@/data/services';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
@@ -6,6 +7,7 @@ import { BOOKING_LINKS, COMPANY } from '@/data/company';
 const WEBHOOK_URL = 'https://hook.us1.make.com/z4gfd71t668ji99fhqbiwazr82986xb7';
 
 const EXPLORE = [
+  { label: 'Results', href: '/#results' },
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'What we build', href: '/#what-we-build' },
   { label: 'Hear it live', href: '/#hear-it-live' },
@@ -63,7 +65,7 @@ const Footer: React.FC = () => {
             <img src="/brand/summit-systems-lockup-dark.png" alt="Summit Systems" width={190} height={42} loading="lazy" className="h-9 w-auto" />
             <p className="mt-3 font-display text-sm font-semibold text-summit-cyan">{COMPANY.divisionLine}</p>
             <p className="mt-3 max-w-[300px] text-[15px] leading-relaxed text-white/70">
-              We find where roofing and home service companies lose calls, leads and cash, fix it, and build the system that keeps it fixed.
+              Nationwide Voice AI and business systems builder. We find where roofing and home service companies lose calls, leads and cash, fix it, and build the system that keeps it fixed.
             </p>
             <ul className="mt-5 space-y-2.5 text-[15px] text-white/85">
               <li>
@@ -163,7 +165,18 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Services" className="mt-12 border-t border-white/10 pt-6">
+          <h2 className={colHead}>Services</h2>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
+            {SERVICES.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className={linkCls}>{s.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} {COMPANY.brand}. {COMPANY.divisionLine}.</p>
           <p>{COMPANY.address.line}</p>
         </div>

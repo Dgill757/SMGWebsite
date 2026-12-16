@@ -13,6 +13,7 @@ import Navbar from "./components/Navbar";
 // per-industry data set) never ships in the bundle a homepage visitor loads.
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryPage = lazy(() => import("./pages/IndustryPage"));
+const ServicePage = lazy(() => import("./pages/ServicePage"));
 const Articles = lazy(() => import("./pages/Articles"));
 const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
@@ -83,6 +84,7 @@ const App = () => {
                 <Route path="/" element={<Index />} />
                 <Route path="/industries" element={<Industries />} />
                 <Route path="/industries/:industrySlug" element={<IndustryPage />} />
+                <Route path="/services/:slug" element={<ServicePage />} />
                 <Route path="/articles" element={<Articles />} />
                 <Route path="/articles/:slug" element={<ArticleDetail />} />
                 <Route path="/terms-of-service" element={<TermsOfService />} />

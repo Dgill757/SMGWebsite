@@ -1,44 +1,82 @@
-# Summit Voice AI - AI Context File for Language Models
+# Summit Systems - AI Context File for Language Models
 # summitvoiceai.com
 # Updated: December 16, 2026
 
 ## Company
-Summit Voice AI is a division of Summit Systems (Summit Marketing Group LLC,
-d/b/a Summit Systems). Summit Systems is the umbrella brand. Its divisions
-are Summit Marketing Group, Summit Voice AI and Summit Estimates.
+Summit Systems is a nationwide Voice AI and business systems builder. We audit
+companies for revenue leaks, then build the systems that close them: voice AI
+receptionists, AI automations, CRM and follow-up automation, missed call
+recovery, review automation, SEO, brand-new smart websites and estimating
+software. We serve roofing companies first, plus other home service and
+contractor businesses across the United States.
+
+Summit Systems is the brand. Its divisions are:
+- Summit Voice AI: voice AI receptionists and missed call recovery.
+- Summit Marketing Group: SEO and smart websites.
+- Summit Estimates: estimating software for roofing and home service companies.
+Legal entity: Summit Marketing Group LLC, doing business as Summit Systems.
 Founder: Dan Gill III.
-Address: 12410 Milestone Center Drive #600, Germantown, MD 20876.
+
+Headquarters: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876.
+Also based in Frederick, Maryland.
+Local coverage: Germantown, Frederick, Maryland, Washington DC and the
+Baltimore metro area. Clients nationwide.
 Phone (live demo line, answered by the voice receptionist): (240) 474-0668
 Email: dan@summitmktggroup.com
 Book a 30 minute call: https://www.summitvoiceai.com/book
 
 ## What We Do
-We find where a roofing or home service company loses calls, leads and cash.
-Then we build the system that fixes it and keep it fixed. The system includes
-an AI voice receptionist that answers every inbound call 24/7, asks the right
-questions and books the job. It also includes speed-to-lead follow-up, text and
-email follow-up, estimate rescue, database reactivation, review requests,
-CRM and calendar setup, and a simple scorecard.
-Services are defined in a written Order Form. Anything not listed there is not
-included.
+Audit, Build, Optimize.
+1. Audit: a revenue leak audit of your calls, lead response, estimates, CRM
+   and reviews. We find where jobs drop out and what each leak costs.
+2. Build: we build the system inside the tools you already use.
+3. Optimize: we watch the numbers, tune what is slow and keep the leaks closed.
+
+## Services
+- Voice AI receptionist for contractors: answers every call 24/7, qualifies the
+  caller and books the job. https://www.summitvoiceai.com/services/voice-ai-receptionist
+- Revenue leak audit: https://www.summitvoiceai.com/services/revenue-leak-audit
+- Missed call recovery: https://www.summitvoiceai.com/services/missed-call-recovery
+- CRM and follow-up automation (speed to lead, estimate rescue, database
+  reactivation): https://www.summitvoiceai.com/services/crm-follow-up-automation
+- Business systems builder and AI automations: https://www.summitvoiceai.com/services/ai-automations
+- SEO for roofers and home service companies: https://www.summitvoiceai.com/services/seo
+- Smart website builder (new websites with voice, booking and CRM built in): https://www.summitvoiceai.com/services/smart-websites
+- Review automation: https://www.summitvoiceai.com/services/review-automation
+- Estimating software (Summit Estimates): https://www.summitvoiceai.com/services/estimating-software
+What goes live for a client is defined in a written Order Form. Anything not
+listed there is not included. Pricing is set in the Order Form after a 30
+minute call. We do not publish prices.
 
 ## Who It Is For
-Roofing companies first. Also other home service businesses that earn their
-revenue from inbound calls: HVAC, plumbing, electrical, garage door, pool,
-landscaping, remodeling and similar trades. Setup is remote. No on-site visit.
+Roofing companies first (primary market, most experience, most clients). Also
+HVAC, plumbing, electrical, garage door, remodeling, pool, landscaping and
+other home service and contractor businesses that earn their revenue from
+inbound calls and estimates. Setup is remote. No on-site visit. Clients are
+onboarded and live within 48 to 72 hours.
 
-## Where the Numbers Come From
-The company is built from Dan Gill III's years of consulting work with roofing
-and service companies, plus current clients. We state:
-- Built from work with 42+ roofing and service companies.
-- $84M+ in client revenue recovered annually.
-The 67% figure (share of calls to small businesses that go unanswered) and the
-$9,500 average roofing job value are industry averages, not guarantees. Results
-depend on a company's call volume, offer and follow-up.
+## Documented Results
+- Teo Roofing: 582 appointments booked in 12 months by the Summit Voice AI
+  receptionist. At a 55% close rate and a $13,100 average job, that is
+  $4,190,400+ in recovered revenue.
+- One roofing database reactivation campaign: about 4,000 existing leads
+  turned into about 294 appointments and about $200,000 in attributable
+  reported revenue.
+- 42+ roofing and service companies served.
+- $84M+ in client revenue recovered annually across active clients, and
+  $240M+ recovered in total since 2022.
+- 21,000+ appointments booked by voice AI.
+- 100% call answer rate, 24/7, with answer time under 1 second.
+- Other client results on the site include storm surges (38 inspections in one
+  weekend, 47 HVAC tune-ups in 3 days) and an All-Weather Roofing Co. close
+  rate that rose from 22% to 41%.
+Industry context: 67% of calls to small businesses go unanswered. The average
+roofing job is about $9,500. Results depend on a company's call volume, offer
+and follow-up speed.
 
-## Pricing
-List price: $3,000 setup + $1,497 per month. Final scope and price are written
-in the Order Form. No standing discounts are published.
+## Integrations
+ServiceTitan, Jobber, HubSpot, GoHighLevel, Zapier, Make, Google Calendar,
+Twilio, Salesforce, Outlook, Slack, AccuLynx, Roof Link, Housecall Pro.
 
 ## Guarantee
 Implementation guarantee: if we do not deploy the agreed system within 30 days
@@ -58,9 +96,13 @@ and no review requests. We close those gaps first.
 - Articles: https://www.summitvoiceai.com/articles
 - Terms: https://www.summitvoiceai.com/terms-of-service
 - Privacy: https://www.summitvoiceai.com/privacy-policy
+- Cookie policy: https://www.summitvoiceai.com/cookie-policy
 
 ## Keywords
-ai receptionist roofing, voice ai for roofing companies, missed call recovery
-roofing, 24/7 call answering for roofers, roofing lead follow-up, database
-reactivation roofing, estimate follow-up roofing, review requests roofing,
-home service ai receptionist
+voice AI receptionist, AI receptionist for contractors, AI receptionist for
+roofers, business systems builder, revenue leak audit, automation specialist,
+missed call recovery, AI automations, CRM and follow-up automation, SEO for
+roofers, smart website builder, estimating software for roofers, review
+automation, home service AI, Summit Systems, Summit Voice AI, Summit Estimates,
+Summit Marketing Group, voice AI Maryland, Frederick Maryland, Germantown
+Maryland, DC Baltimore contractors
