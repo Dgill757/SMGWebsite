@@ -93,6 +93,11 @@ and no review requests. We close those gaps first.
 
 ## Pages
 - Home: https://www.summitvoiceai.com/
+- How it works: https://www.summitvoiceai.com/how-it-works
+- Results and case studies: https://www.summitvoiceai.com/results
+- Hear it live (voice demos): https://www.summitvoiceai.com/voice-demos
+- What we build: https://www.summitvoiceai.com/what-we-build
+- Free missed call calculator: https://www.summitvoiceai.com/calculator
 - Industries: https://www.summitvoiceai.com/industries
 - Articles: https://www.summitvoiceai.com/articles
 - What a Missed Call Really Costs a Roofing Company: https://www.summitvoiceai.com/articles/missed-call-revenue-roofers

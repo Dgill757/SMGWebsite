@@ -23,14 +23,14 @@ const HowItWorksPage: React.FC = () => (
         lede="We start by finding where jobs drop out of your business, then build the voice AI receptionist and follow-up that closes each leak. Setup is remote. Most clients are live in 48 to 72 hours."
       />
       <HomeAlertBar />
-      <div className="bg-white text-summit-ink" id="features">
+      <div className="bg-white text-summit-ink">
         <RevenueSection />
       </div>
       <HowItWorks />
       <div className="bg-white" id="integrations">
         <IntegrationMarquee />
       </div>
-      <div className="bg-summit-midnight text-white" id="how-ava-works">
+      <div className="bg-summit-midnight text-white">
         <HowAvaWorks />
       </div>
       <PageCTA />

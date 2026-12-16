@@ -55,7 +55,7 @@ const ResultsPage: React.FC = () => {
           </div>
         </Section>
 
-        <Section tone="platinum" id="testimonials" labelledBy="owners-heading">
+        <Section tone="platinum" id="owner-testimonials" labelledBy="owners-heading">
           <SectionHeader eyebrow="Testimonials" id="owners-heading" title="What owners say." />
           <div className="mt-2">
             <Testimonials />
