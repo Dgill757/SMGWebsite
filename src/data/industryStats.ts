@@ -37,7 +37,7 @@ export const industryStats: IndustryData = {
       },
       {
         metric: "Avg. Revenue per Missed Call",
-        value: "$350–$900 lost revenue",
+        value: "$350-$900 lost revenue",
         source: "Jobber, 2024",
         benefit: "Missed call = real $$$ lost."
       },

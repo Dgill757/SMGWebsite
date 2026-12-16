@@ -724,7 +724,7 @@ const ArticleDetail: React.FC = () => {
                         defaultValue="8"
                         className="svai-input mt-1 w-full border border-input bg-background text-foreground focus:ring-0" 
                       />
-                      <p className="text-xs text-muted-foreground mt-1">Typical 6–10% response with smart AI campaigns.</p>
+                      <p className="text-xs text-muted-foreground mt-1">Typical 6-10% response with smart AI campaigns.</p>
                     </div>
                   </div>
                 </div>
@@ -801,9 +801,9 @@ const ArticleDetail: React.FC = () => {
                 </div>
               </div>
 
-              {/* 6–12 Month Outlook */}
+              {/* 6-12 Month Outlook */}
               <div className="mt-10 bg-summit-midnight text-white rounded-xl p-6">
-                <h3 className="text-lg font-bold mb-2">6–12 Month Outlook</h3>
+                <h3 className="text-lg font-bold mb-2">6-12 Month Outlook</h3>
                 <p id="outlook" className="text-sm opacity-95">
                   Once calculated, you'll see conservative projections for the next 6 and 12 months based on your inputs.
                 </p>
@@ -950,7 +950,7 @@ const ArticleDetail: React.FC = () => {
                         'Based on ' + m + ' missed calls/month, an average client value of ' + fmt(v) + ', and a ' + pct(cr*100) + ' close rate, you\'re potentially leaving ' + fmt(missedNowRevenue + afterHoursLostNow) + ' on the table every month from missed and after-hours calls that often drive straight to competitors. Implementing Voice AI now recovers an estimated ' + fmt(recoveredMissedRevenue) + ' from calls alone, adds ' + fmt(webUpliftRevenue) + ' from website conversations, revives ' + fmt(dbReactivationRevenue) + ' from dormant leads, and offsets about ' + fmt(receptionistSavings) + ' in receptionist workload, for an estimated monthly net ROI of ' + fmt(net) + ' after a $' + PLAN_PRICE + ' plan.';
                     }
 
-                    // 6–12 month outlook
+                    // 6-12 month outlook
                     const sixMo  = Math.max(0, net) * 6;
                     const twelve = Math.max(0, net) * 12;
                     if (outlook) {

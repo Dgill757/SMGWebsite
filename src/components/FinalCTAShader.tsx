@@ -91,7 +91,7 @@ export function FinalCTAShader() {
       if (visible && !reduced) raf = requestAnimationFrame(tick);
     };
 
-    // The shader sits at the very bottom of a long page — only spend GPU/CPU
+    // The shader sits at the very bottom of a long page, only spend GPU/CPU
     // on it while it's actually scrolled into view, not from initial mount.
     const io = new IntersectionObserver(([entry]) => {
       const wasVisible = visible;

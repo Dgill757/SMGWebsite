@@ -90,7 +90,7 @@ export function TrackRecordParticles() {
       if (visible) raf = requestAnimationFrame(animate);
     };
 
-    // O(n^2) connect() pass is real work every frame — only pay for it while
+    // O(n^2) connect() pass is real work every frame, only pay for it while
     // this section is actually on screen, not from the moment it mounts.
     const io = new IntersectionObserver(([entry]) => {
       const wasVisible = visible;
