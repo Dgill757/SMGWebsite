@@ -31,9 +31,9 @@ const defaultOgImage = '/brand/og-summit-voice-ai.png';
 
 // Business profiles only. No personal pages.
 export const SAME_AS = [
-  'https://www.linkedin.com/company/summitmarketing-business-growth',
-  'https://www.instagram.com/summit_marketing_group_/',
-  'https://x.com/SMG_Biz_Growth',
+  'https://www.linkedin.com/company/summitsystemshq/',
+  'https://www.instagram.com/summitsystemshq/',
+  'https://www.facebook.com/summitsystemshq',
 ];
 
 export const SEO: React.FC<SEOProps> = ({

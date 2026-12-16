@@ -22,9 +22,9 @@ const LEGAL = [
 ];
 
 const SOCIAL = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/summitmarketing-business-growth' },
-  { label: 'Instagram', href: 'https://www.instagram.com/summit_marketing_group_/' },
-  { label: 'X', href: 'https://x.com/SMG_Biz_Growth' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/summitsystemshq/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/summitsystemshq/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/summitsystemshq' },
 ];
 
 const colHead = 'font-display text-xs font-bold uppercase tracking-[0.14em] text-white/60';
