@@ -8,9 +8,18 @@ export interface Article {
   content_html: string;
   cta_booking_url: string;
   show_in_listing: boolean;
+  /** Optional fields used by the SEO article set */
+  category?: string;
+  read_time?: number;
+  meta_description?: string;
+  faqs?: { question: string; answer: string }[];
+  division?: 'Summit Voice AI' | 'Summit Systems' | 'Summit Marketing Group' | 'Summit Estimates';
 }
 
-export const articles: Article[] = [
+import { seoArticlesA } from './articles-seo-a';
+import { seoArticlesB } from './articles-seo-b';
+
+const baseArticles: Article[] = [
   {
     title: "The Voice AI Revolution for Roofing & Home Services",
     slug: "voice-ai-revolution-roofing",
@@ -378,6 +387,8 @@ export const articles: Article[] = [
     `
   }
 ];
+
+export const articles: Article[] = [...seoArticlesA, ...seoArticlesB, ...baseArticles];
 
 export const getArticleBySlug = (slug: string): Article | undefined => {
   return articles.find(article => article.slug === slug && article.show_in_listing);
