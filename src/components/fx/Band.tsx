@@ -23,7 +23,7 @@ interface BandProps {
 
 /** A full-width section band: tone, optional tech backdrop underneath, content above it. */
 const Band: React.FC<BandProps> = ({ id, tone = 'midnight', labelledBy, fx, fxIntensity = 'med', fxMirror = false, className = '', children }) => (
-  <section id={id} aria-labelledby={labelledBy} className={`relative isolate scroll-mt-20 overflow-hidden py-[var(--section-y)] ${TONES[tone]} ${className}`}>
+  <section id={id} aria-labelledby={labelledBy} className={`relative isolate scroll-mt-20 overflow-clip py-[var(--section-y)] ${TONES[tone]} ${className}`}>
     {fx && <TechBackdrop variant={fx} intensity={fxIntensity} mirror={fxMirror} />}
     {tone === 'platinum' && <div className="fx-lightgrid" aria-hidden="true" />}
     <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">{children}</div>

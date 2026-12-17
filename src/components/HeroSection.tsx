@@ -151,7 +151,7 @@ const HeroSection: React.FC = () => {
               <span>Summit Voice AI<span className="hidden sm:inline">, a division of Summit Systems</span></span>
             </p>
 
-            <h1 id="hero-heading" className="t-display mt-4 text-white lg:mt-5">
+            <h1 id="hero-heading" className="t-display scroll-mt-28 mt-4 text-white lg:mt-5">
               Stop losing jobs to missed calls.
             </h1>
 
@@ -186,7 +186,6 @@ const HeroSection: React.FC = () => {
               fill={poster.fill}
               peak={poster.peak}
               labels={false}
-              scrub
               className="pointer-events-none absolute -bottom-2 left-1/2 -z-10 h-auto w-[calc(100%+2.5rem)] max-w-none -translate-x-1/2 opacity-50 md:hidden"
             />
 

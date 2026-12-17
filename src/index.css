@@ -439,7 +439,7 @@ p, li { font-size: 1rem; }
   z-index: 0;
   opacity: 0.4;
 }
-@media (max-width: 767px) { .noise-overlay::before { display: none; } }
+@media (max-width: 767px), (pointer: coarse) { .noise-overlay::before { display: none; } }
 
 /* ─── Scrollbar Hidden ────────────────────────────────────────────────────────  */
 .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -969,11 +969,7 @@ img, iframe, video, embed {
 .btn-1:focus-visible, .btn-2:focus-visible { outline: 2px solid #0066FF; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(255,255,255,0.92); }
 }
 
-/* Phones: skip layout and paint for sections that are far off screen. Big win on a long page, ignored where unsupported. */
-@media (max-width: 767px) {
-  main > section:not(:first-child),
-  main > footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
-  }
+/* Phones and touch: no backdrop blur on glass cards, the fill is enough. */
+@media (max-width: 767px), (pointer: coarse) {
+  .card-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(16,28,51,0.72); }
 }

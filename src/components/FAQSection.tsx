@@ -62,7 +62,7 @@ const FAQSection: React.FC = () => (
   <section
     id="faq"
     aria-labelledby="faq-heading"
-    className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-summit-midnight py-[var(--section-y)] text-white"
+    className="relative isolate scroll-mt-20 overflow-clip border-t border-white/[0.06] bg-summit-midnight py-[var(--section-y)] text-white"
   >
     <TechBackdrop variant="dots" intensity="low" />
     <div className="relative z-10 mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-14 lg:px-8">

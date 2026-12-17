@@ -407,11 +407,11 @@ const GuidedJourney: React.FC<JourneyProps> = ({
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-left">
               <div className="bg-summit-midnight p-4">
                 <dt className="t-small text-[#8A97AD]">Missed a year</dt>
-                <dd className="t-stat mt-1.5 !text-[22px] text-[#FFB347] sm:!text-[26px]">{(missed * 365).toLocaleString('en-US')}</dd>
+                <dd className="t-stat mt-1.5 !text-[18px] text-[#FFB347] min-[400px]:!text-[22px] sm:!text-[26px]">{(missed * 365).toLocaleString('en-US')}</dd>
               </div>
               <div className="bg-summit-midnight p-4">
                 <dt className="t-small text-[#8A97AD]">Walking out the door</dt>
-                <dd className="t-stat mt-1.5 !text-[22px] text-white sm:!text-[26px]">{fmt$(perYear)}</dd>
+                <dd className="t-stat mt-1.5 !text-[18px] text-white min-[400px]:!text-[22px] sm:!text-[26px]">{fmt$(perYear)}</dd>
               </div>
             </dl>
           </div>

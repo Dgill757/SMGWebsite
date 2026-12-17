@@ -168,7 +168,8 @@
 }
 
 /* ---------- small-screen version: lighter, mostly still ---------- */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) {
+  .fx-trace-run { animation: none; }
   .fx-floor-wrap { height: 52%; }
   .fx-floor { background-size: 52px 52px; animation-name: fx-floor-sm; }
   .fx-sm-hide { display: none; }

@@ -30,10 +30,10 @@ export const Section: React.FC<SectionProps> = ({ id, tone = 'platinum', labelle
   <section
     id={id}
     aria-labelledby={labelledBy}
-    className={`relative scroll-mt-20 py-[var(--section-y)] ${backdrop ? 'isolate overflow-hidden' : ''} ${TONES[tone]} ${className}`}
+    className={`relative scroll-mt-20 py-[var(--section-y)] ${backdrop ? 'isolate overflow-clip' : ''} ${TONES[tone]} ${className}`}
   >
     {backdrop}
-    <div className={`relative z-10 mx-auto px-5 sm:px-6 lg:px-8 ${width === 'narrow' ? 'max-w-[900px]' : 'max-w-[1200px]'}`}>{children}</div>
+    <div className={`${backdrop ? 'relative z-10 ' : ''}mx-auto px-5 sm:px-6 lg:px-8 ${width === 'narrow' ? 'max-w-[900px]' : 'max-w-[1200px]'}`}>{children}</div>
   </section>
 );
 
