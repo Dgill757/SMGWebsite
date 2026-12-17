@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/layout/Section';
+import TechBackdrop from '@/components/fx/TechBackdrop';
 import SceneLayer from '@/components/three/SceneLayer';
 import StaticSummit from '@/components/three/StaticSummit';
 import type { SceneParams } from '@/components/three/SummitScene';
@@ -171,7 +172,7 @@ const fmt$ = (v: number) => `$${Math.round(v).toLocaleString('en-US')}`;
 /* ---------------------------------------------------------------- component */
 
 interface JourneyProps {
-  tone?: 'platinum' | 'white';
+  tone?: 'platinum' | 'white' | 'dark';
   id?: string;
   headingId?: string;
   h?: 'h1' | 'h2';
@@ -284,9 +285,19 @@ const GuidedJourney: React.FC<JourneyProps> = ({
   const industry = INDUSTRY_FOR[trade];
 
   return (
-    <Section tone={tone} id={id} labelledBy={headingId} className="[background-image:linear-gradient(180deg,#EAF0FA,#F5F7FA_240px)]">
+    <Section
+      tone={tone}
+      id={id}
+      labelledBy={headingId}
+      backdrop={tone === 'dark' ? <TechBackdrop variant="orbits" intensity="low" /> : undefined}
+      className={
+        tone === 'dark'
+          ? 'overflow-hidden [background-image:radial-gradient(60%_50%_at_85%_0%,rgba(0,217,245,0.10),transparent_70%),radial-gradient(50%_40%_at_0%_100%,rgba(0,102,255,0.14),transparent_70%)]'
+          : '[background-image:linear-gradient(180deg,#EAF0FA,#F5F7FA_240px)]'
+      }
+    >
       {calculatorAlias && <span id="calculator" className="absolute -top-20" aria-hidden="true" />}
-      <SectionHeader eyebrow={eyebrow} id={headingId} as={h} title={title} lede={lede} />
+      <SectionHeader tone={tone === 'dark' ? 'dark' : 'light'} eyebrow={eyebrow} id={headingId} as={h} title={title} lede={lede} />
 
       <div className="mt-[var(--header-gap)] grid items-stretch gap-5 lg:grid-cols-[1.05fr_0.95fr]">
         {/* ------------------------------------------------ question / result */}
@@ -378,7 +389,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
         </div>
 
         {/* ------------------------------------------------ the mountain reacts */}
-        <div className="relative min-h-[280px] overflow-hidden rounded-[28px] bg-summit-midnight text-white shadow-[0_24px_60px_-24px_rgba(11,20,38,0.45)] lg:min-h-0">
+        <div className="relative overflow-hidden rounded-[28px] bg-summit-midnight text-white shadow-[0_24px_60px_-24px_rgba(11,20,38,0.45)] min-h-[210px] sm:min-h-[280px] lg:min-h-0">
           <SceneLayer
             mode="tile"
             paramsRef={paramsRef}
@@ -386,7 +397,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
             fallback={<StaticSummit leak={leak} fill={fill} peak={peak} labels={false} className="absolute inset-x-0 bottom-0 h-[78%] w-full" />}
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,20,38,0.5),rgba(11,20,38,0)_28%,rgba(11,20,38,0)_58%,rgba(11,20,38,0.88))]" />
-          <div className="relative flex h-full min-h-[280px] flex-col justify-between p-5 sm:p-7">
+          <div className="relative flex h-full min-h-[210px] flex-col justify-between gap-6 p-5 sm:min-h-[280px] sm:p-7">
             <div>
               <p className="t-eyebrow text-summit-cyan">Your summit</p>
               <p className="t-small mt-2 max-w-[300px] text-[#C2CCDD]">
@@ -394,13 +405,13 @@ const GuidedJourney: React.FC<JourneyProps> = ({
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-left">
-              <div className="bg-summit-midnight/85 p-4 backdrop-blur">
+              <div className="bg-summit-midnight p-4">
                 <dt className="t-small text-[#8A97AD]">Missed a year</dt>
-                <dd className="t-stat mt-1.5 !text-[26px] text-[#FFB347]">{(missed * 365).toLocaleString('en-US')}</dd>
+                <dd className="t-stat mt-1.5 !text-[22px] text-[#FFB347] sm:!text-[26px]">{(missed * 365).toLocaleString('en-US')}</dd>
               </div>
-              <div className="bg-summit-midnight/85 p-4 backdrop-blur">
+              <div className="bg-summit-midnight p-4">
                 <dt className="t-small text-[#8A97AD]">Walking out the door</dt>
-                <dd className="t-stat mt-1.5 !text-[26px] text-white">{fmt$(perYear)}</dd>
+                <dd className="t-stat mt-1.5 !text-[22px] text-white sm:!text-[26px]">{fmt$(perYear)}</dd>
               </div>
             </dl>
           </div>

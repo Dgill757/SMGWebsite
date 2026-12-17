@@ -22,7 +22,7 @@ const HomeResults: React.FC = () => {
       <div className="relative z-[1] mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <SectionHeader
           tone="dark"
-          eyebrow="Real company, real numbers"
+          eyebrow="Step 4. Check the proof"
           id="results-heading"
           title="582 appointments booked in 12 months."
           lede="Teo Roofing let the system answer every call. Here is what that looked like."

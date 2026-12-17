@@ -169,7 +169,7 @@ const StaticSummit: React.FC<Props> = ({ leak = 0.7, fill = 0.6, peak = 1, label
                 fontWeight="700"
                 letterSpacing="0.06em"
                 fill={on ? '#33F0FF' : '#9fb4d6'}
-                style={{ textTransform: 'uppercase', fontFamily: 'Montserrat, Inter, sans-serif' }}
+                style={{ textTransform: 'uppercase', fontFamily: "'Cabinet Grotesk', Switzer, system-ui, sans-serif" }}
               >
                 {CP[i]}
               </text>
@@ -180,7 +180,7 @@ const StaticSummit: React.FC<Props> = ({ leak = 0.7, fill = 0.6, peak = 1, label
       <circle cx={400} cy={sy} r={beacon ? 9 : 6} fill={beacon ? '#E6FEFF' : '#9fb4d6'} filter={`url(#${gGlow})`} />
       {beacon && <path d={`M400 ${sy} L400 ${sy - 70}`} stroke="#33F0FF" strokeWidth="3" strokeLinecap="round" opacity="0.85" filter={`url(#${gGlow})`} />}
       {labels && (
-        <text x={414} y={sy - 8} fontSize="13" fontWeight="800" letterSpacing="0.08em" fill={beacon ? '#33F0FF' : '#9fb4d6'} style={{ textTransform: 'uppercase', fontFamily: 'Montserrat, Inter, sans-serif' }}>
+        <text x={414} y={sy - 8} fontSize="13" fontWeight="800" letterSpacing="0.08em" fill={beacon ? '#33F0FF' : '#9fb4d6'} style={{ textTransform: 'uppercase', fontFamily: "'Cabinet Grotesk', Switzer, system-ui, sans-serif" }}>
           Summit
         </text>
       )}

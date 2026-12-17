@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { BOOKING_LINKS, COMPANY, IMPLEMENTATION_GUARANTEE } from '@/data/company';
+import TechBackdrop from '@/components/fx/TechBackdrop';
 
 export const FinalCTA: React.FC = () => (
   <section
@@ -8,6 +9,7 @@ export const FinalCTA: React.FC = () => (
     className="noise-overlay relative overflow-hidden py-[var(--section-y)] text-white"
     style={{ background: 'radial-gradient(60% 80% at 50% 110%, rgba(0,102,255,0.45), transparent 70%), #070D1A' }}
   >
+    <TechBackdrop variant="radar" intensity="low" />
     <div className="relative z-[1] mx-auto max-w-[820px] px-5 text-center">
       <h2 id="final-cta-heading" className="t-h2 mx-auto text-white">
         Find out where you are losing jobs.

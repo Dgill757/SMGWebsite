@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef, useCallback, forwardRef } from "react";
+﻿import { useState, useEffect, useRef, useCallback, forwardRef, type CSSProperties } from "react";
 
 export type OrbState = "idle" | "connecting" | "unavailable" | "listening" | "speaking";
 
@@ -89,68 +89,79 @@ function SiriOrb({ state, size = 110 }: { state: "idle" | "listening" | "speakin
     speaking: { c1: "oklch(78% 0.22 320)", c2: "oklch(72% 0.25 350)", c3: "oklch(68% 0.28 280)" },
   };
   const c = colors[state];
-  const blur = Math.round(size * 0.09);
-  const dur = state === "idle" ? "18s" : state === "listening" ? "7s" : "4s";
+  const spin = state === "idle" ? 18 : state === "listening" ? 8 : 5;
+
+  // Compositor-only orb: soft radial blobs on rotating wrappers. No @property angle animation,
+  // no blur/contrast filter, so phones never repaint it per frame.
+  const vars = {
+    width: size,
+    height: size,
+    "--o1": c.c1,
+    "--o2": c.c2,
+    "--o3": c.c3,
+    "--os": `${spin}s`,
+  } as CSSProperties;
 
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        position: "relative",
-        borderRadius: "50%",
-        transform: "translateZ(0)",
-        backfaceVisibility: "hidden",
-        isolation: "isolate"}}
-    >
+    <div className="summit-orb" style={vars}>
       <style>{`
-        @property --summit-orb-angle-${state} {
-          syntax: "<angle>";
-          inherits: false;
-          initial-value: 0deg;
-        }
-        @keyframes summit-orb-spin-${state} {
-          from { --summit-orb-angle-${state}: 0deg; }
-          to   { --summit-orb-angle-${state}: 360deg; }
-        }
+        @keyframes summit-orb-turn { to { transform: rotate(360deg); } }
         @keyframes summit-orb-breathe {
-          0%,100% { transform: translateZ(0) scale(1); }
-          50%      { transform: translateZ(0) scale(1.05); }
+          0%,100% { transform: scale(1); }
+          50%      { transform: scale(1.05); }
         }
-        .summit-orb-wrap {
-          width: 100%;
-          height: 100%;
+        .summit-orb {
+          position: relative;
           border-radius: 50%;
           overflow: hidden;
+          isolation: isolate;
+          background:
+            radial-gradient(circle at 38% 32%, var(--o3) 0%, transparent 58%),
+            radial-gradient(circle at 66% 70%, var(--o2) 0%, transparent 62%),
+            radial-gradient(circle at 50% 50%, var(--o1) 0%, oklch(42% 0.16 250) 100%);
           animation: summit-orb-breathe 4s ease-in-out infinite;
+          will-change: transform;
           transform: translateZ(0);
-          backface-visibility: hidden;
+        }
+        .summit-orb-arm {
+          position: absolute;
+          inset: 0;
+          animation: summit-orb-turn var(--os) linear infinite;
           will-change: transform;
         }
-        .summit-orb-core-${state} {
-          width: 100%;
-          height: 100%;
+        .summit-orb-arm.b { animation-duration: calc(var(--os) * 0.62); animation-direction: reverse; }
+        .summit-orb-arm.c { animation-duration: calc(var(--os) * 1.5); }
+        .summit-orb-blob {
+          position: absolute;
           border-radius: 50%;
-          background:
-            conic-gradient(from calc(var(--summit-orb-angle-${state}) * 1.3) at 30% 65%,
-              ${c.c3} 0deg, transparent 50deg 310deg, ${c.c3} 360deg),
-            conic-gradient(from calc(var(--summit-orb-angle-${state}) * 0.7) at 70% 35%,
-              ${c.c2} 0deg, transparent 60deg 300deg, ${c.c2} 360deg),
-            conic-gradient(from calc(var(--summit-orb-angle-${state}) * -1.4) at 60% 70%,
-              ${c.c1} 0deg, transparent 90deg 270deg, ${c.c1} 360deg),
-            conic-gradient(from calc(var(--summit-orb-angle-${state}) * 2.2) at 25% 25%,
-              ${c.c2} 0deg, transparent 30deg 330deg, ${c.c2} 360deg),
-            radial-gradient(ellipse 120% 80% at 40% 60%, ${c.c3} 0%, transparent 55%);
-          filter: blur(${blur}px) contrast(2.0) saturate(1.4);
-          animation: summit-orb-spin-${state} ${dur} linear infinite;
-          will-change: transform;
-          transform: translateZ(0);
-          backface-visibility: hidden;
+        }
+        .summit-orb-arm.a .summit-orb-blob {
+          left: 8%; top: -14%; width: 66%; height: 66%;
+          background: radial-gradient(circle closest-side, var(--o3) 0%, transparent 100%);
+        }
+        .summit-orb-arm.b .summit-orb-blob {
+          right: -10%; bottom: 4%; width: 70%; height: 70%;
+          background: radial-gradient(circle closest-side, var(--o2) 0%, transparent 100%);
+        }
+        .summit-orb-arm.c .summit-orb-blob {
+          left: -8%; bottom: -12%; width: 62%; height: 62%;
+          background: radial-gradient(circle closest-side, var(--o1) 0%, transparent 100%);
+        }
+        .summit-orb::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: radial-gradient(circle at 34% 26%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 38%);
+          pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .summit-orb, .summit-orb-arm { animation: none !important; }
         }
       `}</style>
-      <div className="summit-orb-wrap">
-        <div className={`summit-orb-core-${state}`} />
-      </div>
+      <div className="summit-orb-arm a"><i className="summit-orb-blob" /></div>
+      <div className="summit-orb-arm b"><i className="summit-orb-blob" /></div>
+      <div className="summit-orb-arm c"><i className="summit-orb-blob" /></div>
     </div>
   );
 }
@@ -173,6 +184,13 @@ function StateIndicator({ state }: { state: OrbState }) {
         justifyContent: "center",
         gap: 7,
         marginTop: 16,
+        marginInline: "auto",
+        width: "fit-content",
+        maxWidth: "100%",
+        padding: "6px 14px",
+        borderRadius: 999,
+        background: "rgba(7,13,26,0.72)",
+        border: "1px solid rgba(255,255,255,0.08)",
         flexWrap: "wrap",
         textAlign: "center",
         fontSize: 13,
@@ -371,7 +389,9 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = true;
     const loop = (now: number) => {
+      rafRef.current = null;
       if (!isPausedRef.current) {
         if (lastTimeRef.current !== null) {
           timeRef.current += (now - lastTimeRef.current) / 1000;
@@ -389,12 +409,25 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
       } else {
         lastTimeRef.current = null;
       }
-      // Reduced motion: place the logos once and stop.
-      if (!reduced) rafRef.current = requestAnimationFrame(loop);
+      // Reduced motion: place the logos once and stop. Off screen: stop until it scrolls back into view.
+      if (!reduced && visible) rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
+    const stage = iconRefs.current.find(Boolean)?.parentElement ?? null;
+    const io = stage && 'IntersectionObserver' in window
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible && !reduced && rafRef.current === null) {
+            lastTimeRef.current = null;
+            rafRef.current = requestAnimationFrame(loop);
+          }
+        }, { rootMargin: '120px' })
+      : null;
+    if (stage && io) io.observe(stage);
     return () => {
+      io?.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
     };
   }, []);
 
@@ -564,7 +597,6 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
             height: 180 * scale,
             borderRadius: "50%",
             background: "radial-gradient(circle, rgba(80,140,255,0.16) 0%, rgba(0,217,245,0.08) 50%, transparent 70%)",
-            filter: "blur(24px)",
             pointerEvents: "none",
             animation: "summit-ambient-glow 4s ease-in-out infinite",
             transform: "translateZ(0)"}}

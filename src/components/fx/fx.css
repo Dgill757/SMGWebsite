@@ -1,0 +1,199 @@
+/*
+ * TechBackdrop styles. Pure CSS and inline SVG.
+ * Rules: animate only transform and opacity (plus stroke-dashoffset on a few SVG paths),
+ * no filters, no backdrop-filter, pointer-events none, paused when off screen,
+ * static or lighter under 768px, nothing moves for reduced motion.
+ */
+.fx-root {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint style;
+  --fx-o: 1;
+}
+.fx-root[data-intensity='low'] { --fx-o: 0.55; }
+.fx-layer { position: absolute; inset: 0; }
+.fx-root:not([data-active='true']) *,
+.fx-root:not([data-active='true']) *::before,
+.fx-root:not([data-active='true']) *::after { animation-play-state: paused !important; }
+
+/* soft glows: static radial gradients only */
+.fx-glow { position: absolute; border-radius: 50%; opacity: calc(var(--fx-o) * 0.85); }
+.fx-glow-blue { background: radial-gradient(closest-side, rgba(0, 102, 255, 0.30), rgba(0, 102, 255, 0)); }
+.fx-glow-cyan { background: radial-gradient(closest-side, rgba(0, 217, 245, 0.20), rgba(0, 217, 245, 0)); }
+
+/* ---------- grid: perspective floor running to a horizon ---------- */
+.fx-grid .fx-glow-a { width: 90vmin; height: 90vmin; left: -20vmin; top: -35vmin; }
+.fx-grid .fx-glow-b { width: 120vmin; height: 50vmin; right: -25vmin; bottom: -10vmin; }
+.fx-floor-wrap {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64%;
+  perspective: 620px; perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 60%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 60%, #000 100%);
+  opacity: calc(var(--fx-o) * 0.9);
+}
+.fx-floor {
+  position: absolute; left: -60%; width: 220%; top: 0; height: 220%;
+  transform-origin: 50% 0;
+  transform: rotateX(64deg);
+  background-image:
+    linear-gradient(rgba(0, 217, 245, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 245, 0.34) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: fx-floor 4s linear infinite;
+}
+.fx-horizon {
+  position: absolute; left: 0; right: 0; bottom: 36%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 245, 0.5), transparent);
+  opacity: calc(var(--fx-o) * 0.6);
+}
+@keyframes fx-floor {
+  from { transform: rotateX(64deg) translateY(0); }
+  to { transform: rotateX(64deg) translateY(72px); }
+}
+
+/* ---------- tracers: circuit lines with a bright dot travelling along them ---------- */
+.fx-tracers svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-tracers[data-mirror='true'] svg { transform: scaleX(-1); }
+.fx-trace-base { fill: none; stroke: rgba(120, 165, 255, 0.16); stroke-width: 1; opacity: var(--fx-o); }
+.fx-trace-run {
+  fill: none; stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 38 962; stroke-dashoffset: 38;
+  opacity: calc(var(--fx-o) * 1);
+  animation: fx-run 7s linear infinite;
+}
+.fx-trace-cyan { stroke: #00d9f5; }
+.fx-trace-blue { stroke: #3d8bff; }
+.fx-run-2 { animation-duration: 9s; animation-delay: -3s; }
+.fx-run-3 { animation-duration: 8s; animation-delay: -5s; }
+.fx-run-4 { animation-duration: 11s; animation-delay: -1s; }
+.fx-run-5 { animation-duration: 10s; animation-delay: -6.5s; }
+@keyframes fx-run {
+  from { stroke-dashoffset: 38; }
+  to { stroke-dashoffset: -962; }
+}
+.fx-node { fill: #00d9f5; opacity: calc(var(--fx-o) * 0.55); }
+.fx-node-ring { fill: none; stroke: rgba(0, 217, 245, 0.35); stroke-width: 1; opacity: var(--fx-o); }
+.fx-node-pulse { animation: fx-pulse 3.6s ease-in-out infinite; }
+.fx-node-pulse.d2 { animation-delay: -1.2s; }
+.fx-node-pulse.d3 { animation-delay: -2.4s; }
+@keyframes fx-pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+.fx-tracers .fx-glow-a { width: 80vmin; height: 80vmin; right: -20vmin; top: -30vmin; }
+.fx-tracers .fx-glow-b { width: 90vmin; height: 60vmin; left: -25vmin; bottom: -25vmin; }
+
+/* ---------- orbits: tilted concentric rings with travelling dots ---------- */
+.fx-orbits .fx-glow-a { width: 100vmin; height: 100vmin; right: -25vmin; top: 50%; margin-top: -50vmin; }
+.fx-orbit-stage {
+  position: absolute; top: 50%; right: -18%; width: min(1100px, 130vw); aspect-ratio: 1;
+  margin-top: calc(min(1100px, 130vw) / -2);
+  transform: perspective(900px) rotateX(58deg) rotateZ(-14deg);
+  opacity: calc(var(--fx-o) * 0.95);
+}
+.fx-orbit-stage[data-anchor='left'] { right: auto; left: -18%; transform: perspective(900px) rotateX(58deg) rotateZ(14deg); }
+.fx-orbit-stage svg { width: 100%; height: 100%; overflow: visible; }
+.fx-ring { fill: none; stroke: rgba(120, 165, 255, 0.28); stroke-width: 1.2; }
+.fx-ring-dash { stroke-dasharray: 3 12; stroke: rgba(0, 217, 245, 0.30); }
+.fx-spin { transform-box: view-box; transform-origin: 50% 50%; animation: fx-rot 60s linear infinite; }
+.fx-spin.rev { animation-direction: reverse; animation-duration: 90s; }
+.fx-spin.slow { animation-duration: 120s; }
+.fx-body { fill: #00d9f5; }
+.fx-body-blue { fill: #3d8bff; }
+@keyframes fx-rot { to { transform: rotate(360deg); } }
+
+/* ---------- radar: rings, sweep, ping ---------- */
+.fx-radar .fx-glow-a { width: 90vmin; height: 90vmin; left: 50%; margin-left: -45vmin; top: 50%; margin-top: -45vmin; }
+.fx-radar-stage {
+  position: absolute; top: 50%; right: -8%; width: min(900px, 120vw); aspect-ratio: 1;
+  margin-top: calc(min(900px, 120vw) / -2);
+  opacity: calc(var(--fx-o) * 0.95);
+}
+.fx-radar-stage[data-anchor='left'] { right: auto; left: -8%; }
+.fx-radar-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-sweep {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(0, 217, 245, 0) 0deg, rgba(0, 217, 245, 0.30) 70deg, rgba(0, 217, 245, 0) 72deg, rgba(0, 217, 245, 0) 360deg);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 6%, #000 7%);
+  mask-image: radial-gradient(closest-side, transparent 6%, #000 7%);
+  animation: fx-rot 9s linear infinite;
+}
+.fx-ping {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(0, 217, 245, 0.5);
+  transform: scale(0.1); opacity: 0;
+  animation: fx-ping 6s ease-out infinite;
+}
+.fx-ping.p2 { animation-delay: -3s; }
+@keyframes fx-ping {
+  0% { transform: scale(0.1); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.fx-blip { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #00d9f5; opacity: 0.2; animation: fx-pulse 4.5s ease-in-out infinite; }
+.fx-blip.b2 { animation-delay: -1.5s; }
+.fx-blip.b3 { animation-delay: -3s; }
+
+/* ---------- dots: drifting dot field ---------- */
+.fx-dots .fx-glow-a { width: 80vmin; height: 80vmin; left: -15vmin; bottom: -30vmin; }
+.fx-dots .fx-glow-b { width: 80vmin; height: 60vmin; right: -15vmin; top: -20vmin; }
+.fx-dotmask {
+  position: absolute; inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 100%);
+}
+.fx-dotfield {
+  position: absolute; inset: -60px;
+  background-image: radial-gradient(circle, rgba(140, 170, 255, 0.55) 1px, transparent 1.6px);
+  background-size: 30px 30px;
+  opacity: calc(var(--fx-o) * 0.55);
+  animation: fx-drift 26s linear infinite;
+}
+.fx-dotfield.big {
+  background-image: radial-gradient(circle, rgba(0, 217, 245, 0.85) 1.4px, transparent 2px);
+  background-size: 90px 90px; opacity: calc(var(--fx-o) * 0.5);
+  animation: fx-drift-b 40s linear infinite;
+}
+@keyframes fx-drift { to { transform: translate3d(30px, 30px, 0); } }
+@keyframes fx-drift-b { to { transform: translate3d(-90px, 90px, 0); } }
+
+/* ---------- light band: static blueprint grid, no motion ---------- */
+.fx-lightgrid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(21, 57, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 57, 232, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 100%);
+}
+
+/* ---------- small-screen version: lighter, mostly still ---------- */
+@media (max-width: 767px) {
+  .fx-floor-wrap { height: 52%; }
+  .fx-floor { background-size: 52px 52px; animation-name: fx-floor-sm; }
+  .fx-sm-hide { display: none; }
+  .fx-spin, .fx-sweep, .fx-dotfield, .fx-dotfield.big, .fx-node-pulse, .fx-blip { animation: none; }
+  .fx-ping.p2 { display: none; }
+  .fx-orbit-stage, .fx-radar-stage { opacity: calc(var(--fx-o) * 0.7); }
+  .fx-trace-run { stroke-width: 2; }
+}
+@keyframes fx-floor-sm {
+  from { transform: rotateX(64deg) translateY(0); }
+  to { transform: rotateX(64deg) translateY(52px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-root *, .fx-root *::before, .fx-root *::after { animation: none !important; }
+  .fx-trace-run { display: none; }
+  .fx-ping { opacity: 0.15; transform: scale(0.6); }
+}
+
+/* cost bars: grow with transform only */
+.fx-bar { transform: scaleX(var(--w, 1)); animation: fx-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+@keyframes fx-grow { from { transform: scaleX(0); } to { transform: scaleX(var(--w, 1)); } }
+@media (prefers-reduced-motion: reduce) { .fx-bar { animation: none; } }
+
+/* hero emblem ring: slow transform spin */
+.fx-emblem-ring { animation: fx-rot 40s linear infinite; }
+.fx-emblem-ring.rev { animation-direction: reverse; animation-duration: 60s; }
+@media (max-width: 767px), (prefers-reduced-motion: reduce) { .fx-emblem-ring { animation: none; } }

@@ -29,10 +29,10 @@ const HomeIndustries: React.FC = () => (
         title="Built first for roofers."
         lede="Proven wherever the phone is the business."
       />
-      <div className="mt-[var(--header-gap)] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-[var(--header-gap)] grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Link
           to="/industries/roofing"
-          className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.14] p-7 text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan sm:col-span-2 lg:row-span-2"
+          className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-white/[0.14] p-7 text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan col-span-2 lg:row-span-2"
           style={{
             background: 'linear-gradient(160deg, #0B2F8A 0%, #0A4BD6 100%)',
             boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 48px -28px rgba(0,0,0,0.7)',
@@ -57,19 +57,19 @@ const HomeIndustries: React.FC = () => (
           <Link
             key={to}
             to={to}
-            className="card-dark group flex flex-col !bg-summit-midnight !p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan"
+            className="card-dark group flex flex-col !bg-summit-midnight !p-4 sm:!p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan"
           >
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-summit-cyan">
               <Icon size={20} aria-hidden="true" />
             </span>
             <h3 className="t-body mt-4 font-display font-bold text-white">{title}</h3>
-            <p className="t-small mt-1 text-[#C2CCDD]">{text}</p>
+            <p className="t-small mt-1 hidden text-[#C2CCDD] sm:block">{text}</p>
           </Link>
         ))}
 
         <Link
           to="/industries"
-          className="group flex flex-col justify-center rounded-[20px] bg-summit-blue p-5 text-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#0058DD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan lg:col-span-3"
+          className="group flex flex-col justify-center rounded-[20px] bg-summit-blue p-5 text-white transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#0058DD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan col-span-2 lg:col-span-3"
         >
           <span className="t-body font-display font-extrabold text-white">See all industries</span>
           <span className="t-small mt-2 inline-flex items-center gap-2 font-semibold text-white">

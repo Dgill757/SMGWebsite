@@ -465,7 +465,7 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
         @media (min-width: 768px) { .svai-article .article-content { font-size: 1.125rem; } }
 
         .svai-article .article-content h2:not([class]) {
-          font-family: 'Montserrat', Inter, sans-serif;
+          font-family: 'Cabinet Grotesk', Switzer, system-ui, sans-serif;
           font-size: 1.625rem;
           line-height: 1.2;
           font-weight: 800;
@@ -475,7 +475,7 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
           scroll-margin-top: 140px;
         }
         .svai-article .article-content h3:not([class]) {
-          font-family: 'Montserrat', Inter, sans-serif;
+          font-family: 'Cabinet Grotesk', Switzer, system-ui, sans-serif;
           font-size: 1.25rem;
           line-height: 1.3;
           font-weight: 700;

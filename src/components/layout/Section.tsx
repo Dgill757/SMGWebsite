@@ -17,6 +17,8 @@ interface SectionProps {
   className?: string;
   /** Inner width. wide = 1200, narrow = 860 */
   width?: 'wide' | 'narrow';
+  /** Decorative layer (e.g. TechBackdrop) rendered behind the content. Turns on isolate and overflow-hidden. */
+  backdrop?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -24,13 +26,14 @@ interface SectionProps {
  * One rhythm for the whole site: same container, same gutters, same vertical padding.
  * Light and dark bands alternate on purpose, so nothing looks pieced together.
  */
-export const Section: React.FC<SectionProps> = ({ id, tone = 'platinum', labelledBy, className = '', width = 'wide', children }) => (
+export const Section: React.FC<SectionProps> = ({ id, tone = 'platinum', labelledBy, className = '', width = 'wide', backdrop, children }) => (
   <section
     id={id}
     aria-labelledby={labelledBy}
-    className={`relative scroll-mt-20 py-[var(--section-y)] ${TONES[tone]} ${className}`}
+    className={`relative scroll-mt-20 py-[var(--section-y)] ${backdrop ? 'isolate overflow-hidden' : ''} ${TONES[tone]} ${className}`}
   >
-    <div className={`mx-auto px-5 sm:px-6 lg:px-8 ${width === 'narrow' ? 'max-w-[900px]' : 'max-w-[1200px]'}`}>{children}</div>
+    {backdrop}
+    <div className={`relative z-10 mx-auto px-5 sm:px-6 lg:px-8 ${width === 'narrow' ? 'max-w-[900px]' : 'max-w-[1200px]'}`}>{children}</div>
   </section>
 );
 

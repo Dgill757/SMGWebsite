@@ -1,6 +1,7 @@
 import React from 'react';
 import { ClipboardCheck, Wrench, LineChart } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/layout/Section';
+import TechBackdrop from '@/components/fx/TechBackdrop';
 
 /**
  * Home "how it works" band. Not pinned, no scene: three solid cards in a row.
@@ -28,10 +29,10 @@ const STEPS = [
 ] as const;
 
 const HowWeHelp: React.FC = () => (
-  <Section tone="dark" id="how-we-help" labelledBy="how-we-help-heading" className="border-t border-white/[0.06]">
+  <Section tone="dark" id="how-we-help" labelledBy="how-we-help-heading" className="border-t border-white/[0.06]" backdrop={<TechBackdrop variant="tracers" intensity="low" />}>
     <SectionHeader
       tone="dark"
-      eyebrow="How we help"
+      eyebrow="Step 3. See the fix"
       id="how-we-help-heading"
       title="Audit. Build. Optimize."
       lede="You run the crew. We find where the jobs slip away, fix it, and keep it fixed. Most clients go live in 48 to 72 hours, remotely, with no site visit."
@@ -40,7 +41,7 @@ const HowWeHelp: React.FC = () => (
       {STEPS.map(({ n, title, body, icon: Icon }) => (
         <li key={n} className="card-dark flex flex-col p-6 sm:p-7">
           <div className="flex items-center justify-between">
-            <span className="t-eyebrow text-summit-cyan">Step {n}</span>
+            <span className="t-eyebrow text-summit-cyan">{n}</span>
             <Icon size={22} className="text-white/60" aria-hidden="true" />
           </div>
           <h3 className="t-h3 mt-6 text-white">{title}</h3>

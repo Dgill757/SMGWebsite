@@ -5,7 +5,7 @@ import { BOOKING_LINKS, COMPANY } from '@/data/company';
 /** Phone-only bar so an owner on a roof can call or book with one thumb. */
 const StickyMobileBar: React.FC = () => (
   <div
-    className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-white/15 bg-summit-midnight/95 px-3 pt-2.5 backdrop-blur sm:hidden"
+    className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-white/15 bg-summit-midnight px-3 pt-2.5 sm:hidden"
     style={{ paddingBottom: 'calc(10px + env(safe-area-inset-bottom))' }}
   >
     <a

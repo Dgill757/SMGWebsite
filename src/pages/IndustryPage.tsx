@@ -4,14 +4,20 @@ import { SEO, getBreadcrumbSchema, getFAQSchema } from '@/lib/seo';
 import { CASE_STUDIES } from '@/data/proof';
 import { Building2, HardHat, Home, Scale, Car, Calculator, Scissors, Headphones, Wrench, ChevronDown, ArrowRight, DollarSign, Users, Clock, BarChart } from 'lucide-react';
 
-import ProblemStatementSection from '@/components/industry/ProblemStatementSection';
-import SolutionBenefitsSection from '@/components/industry/SolutionBenefitsSection';
-import UseCaseExamplesSection from '@/components/industry/UseCaseExamplesSection';
-import IndustryFAQSection from '@/components/industry/IndustryFAQSection';
-import CtaSection from '@/components/industry/CtaSection';
-import CostComparisonSection from '@/components/industry/CostComparisonSection';
-import IndustryTestimonial from '@/components/industry/IndustryTestimonial';
-import IndustryStatsSection from '@/components/industry/IndustryStatsSection';
+// The section bodies live in src/components/fx/IndustrySections.tsx (dark, tech-styled, same props and wording
+// as the original components in src/components/industry, which stay in the repo untouched).
+import {
+  DarkProblems,
+  LightSolution,
+  DarkUseCases,
+  DarkFAQ,
+  DarkCta,
+  DarkCost,
+  DarkTestimonial,
+  DarkCaseStudy,
+  DarkStats,
+} from '@/components/fx/IndustrySections';
+import TechBackdrop from '@/components/fx/TechBackdrop';
 import IndustryIntroCard from '@/components/industry/IndustryIntroCard';
 import { getIndustryStats, getIndustryName } from '@/data/industryStats';
 
@@ -1865,10 +1871,26 @@ const roofingIndustry = {
   ]
 };
 
-// Helper component for the hero section
+// Helper component for the hero section: the industry icon inside slowly turning rings
 const IconWithCircle = ({ icon }: { icon: React.ReactNode }) => (
-  <div className="h-24 w-24 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,217,245,0.1)' }}>
-    <div style={{ color: '#00D9F5' }}>{icon}</div>
+  <div className="relative flex h-44 w-44 items-center justify-center sm:h-56 sm:w-56" aria-hidden="true">
+    <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" focusable="false">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(120,165,255,0.25)" strokeWidth="1" />
+      <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(0,217,245,0.22)" strokeWidth="1" />
+      <g className="fx-emblem-ring" style={{ transformBox: 'view-box', transformOrigin: '50% 50%' }}>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(0,217,245,0.45)" strokeWidth="1.2" strokeDasharray="3 9" />
+        <circle cx="184" cy="100" r="4" fill="#00D9F5" />
+      </g>
+      <g className="fx-emblem-ring rev" style={{ transformBox: 'view-box', transformOrigin: '50% 50%' }}>
+        <circle cx="100" cy="30" r="3" fill="#3D8BFF" />
+      </g>
+    </svg>
+    <div
+      className="relative flex h-24 w-24 items-center justify-center rounded-full border border-summit-cyan/30 sm:h-28 sm:w-28"
+      style={{ background: 'radial-gradient(circle at 50% 35%, rgba(0,217,245,0.22), rgba(0,102,255,0.10) 70%)', boxShadow: '0 0 40px rgba(0,217,245,0.18)' }}
+    >
+      <div style={{ color: '#00D9F5' }}>{icon}</div>
+    </div>
   </div>
 );
 
@@ -1943,41 +1965,42 @@ const IndustryPage = () => {
 
       <main id="main">
       {/* Hero Section */}
-      <section className="pt-28 pb-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex flex-col lg:flex-row items-center gap-10">
-              <div className="lg:w-2/3 space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ background: 'rgba(0,102,255,0.08)', color: '#0057D9' }}>
-                  <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#0066FF' }}></span>
-                  <span className="text-sm font-medium">Industry Solution</span>
+      <section aria-labelledby="industry-hero-heading" className="relative isolate overflow-hidden bg-[#070D1A] pb-[var(--section-y)] pt-28 text-white lg:pt-32">
+        <TechBackdrop variant="grid" />
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-col items-center gap-10 lg:flex-row">
+              <div className="space-y-6 lg:w-2/3">
+                <div className="inline-flex items-center gap-2 rounded-full border border-summit-cyan/30 bg-summit-cyan/[0.08] px-4 py-2 text-summit-cyan">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-summit-cyan"></span>
+                  <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.1em]">Industry Solution</span>
                 </div>
 
-                <h1 className="heading-xl">
+                <h1 id="industry-hero-heading" className="t-h1 !max-w-[24ch] text-white">
                   {titleTail ? (
                     <>
-                      {titleLead}: <span className="text-gradient">{titleTail}</span>
+                      {titleLead}: <span className="bg-gradient-to-r from-summit-cyan to-[#5BA0FF] bg-clip-text text-transparent">{titleTail}</span>
                     </>
                   ) : (
                     titleText
                   )}
                 </h1>
 
-                <p className="text-xl text-muted-foreground">
+                <p className="t-lede text-[#C2CCDD]">
                   {industry.subheading}
                 </p>
 
-                <div className="pt-4 flex flex-wrap gap-4">
-                  <a href="/book" className="btn-primary" style={{ textDecoration: "none" }}>
+                <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:flex-wrap sm:gap-4">
+                  <a href="/book" className="btn-1">
                     Book a 30 minute call
                   </a>
-                  <button onClick={scrollToCalculator} className="btn-secondary">
+                  <button onClick={scrollToCalculator} className="btn-2">
                     Do the math
                   </button>
                 </div>
               </div>
 
-              <div className="lg:w-1/3 flex justify-center">
+              <div className="flex justify-center lg:w-1/3">
                 <IconWithCircle icon={industry.icon} />
               </div>
             </div>
@@ -1987,7 +2010,7 @@ const IndustryPage = () => {
               icon={industry.icon}
             />
 
-            <div className="mt-12 flex justify-center">
+            <div className="mt-10 flex justify-center">
               <button
                 onClick={() => {
                   const problemsSection = document.getElementById('problems-section');
@@ -1995,7 +2018,7 @@ const IndustryPage = () => {
                     problemsSection.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center gap-2 text-white/70 transition-colors hover:text-white"
               >
                 Learn More <ChevronDown className="h-4 w-4" />
               </button>
@@ -2005,7 +2028,7 @@ const IndustryPage = () => {
       </section>
 
       {statsData && (
-        <IndustryStatsSection
+        <DarkStats
           stats={statsData.stats}
           industryName={industryName}
           keywords={statsData.keywords}
@@ -2014,54 +2037,33 @@ const IndustryPage = () => {
 
       {/* Main Content */}
       <div id="problems-section">
-        <ProblemStatementSection
+        <DarkProblems
           problems={industry.problems}
           industryName={industryName}
         />
       </div>
 
       <div id="roi-calculator">
-        <SolutionBenefitsSection
+        <LightSolution
           benefits={industry.benefits}
           comparisons={industry.comparisons}
         />
       </div>
 
-      {industry.costs && <CostComparisonSection costs={industry.costs} />}
+      {industry.costs && <DarkCost costs={industry.costs} />}
 
-      <UseCaseExamplesSection useCases={industry.useCases} />
+      <DarkUseCases useCases={industry.useCases} />
 
-      {industry.testimonial && <IndustryTestimonial {...industry.testimonial} />}
+      {industry.testimonial && <DarkTestimonial {...industry.testimonial} />}
 
-      {caseStudy && (
-        <section className="py-16" style={{ background: 'linear-gradient(135deg, rgba(0,217,245,0.08), rgba(0,102,255,0.08))' }}>
-          <div className="container mx-auto px-4">
-            <h2 className="heading-md text-center mb-3">Success Story: {caseStudy.company}</h2>
-            <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10">{caseStudy.summary}</p>
-            <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
-              {caseStudy.metrics.map((m) => (
-                <div key={m.label} className="glass rounded-xl p-5 text-center">
-                  <dd className="font-display text-3xl font-extrabold text-summit-blue">{m.value}</dd>
-                  <dt className="mt-1 text-sm text-summit-slate">{m.label}</dt>
-                </div>
-              ))}
-            </dl>
-            {caseStudy.quote && (
-              <figure className="mx-auto mt-10 max-w-3xl text-center">
-                <blockquote className="text-lg italic text-summit-ink">"{caseStudy.quote}"</blockquote>
-                {caseStudy.quoteBy && <figcaption className="mt-3 text-sm font-semibold text-summit-slate">{caseStudy.quoteBy}</figcaption>}
-              </figure>
-            )}
-          </div>
-        </section>
-      )}
+      {caseStudy && <DarkCaseStudy caseStudy={caseStudy} />}
 
-      <IndustryFAQSection
+      <DarkFAQ
         faqs={industry.faqs}
         industryName={industryName}
       />
 
-      <CtaSection
+      <DarkCta
         heading="Find out where you are losing calls."
         subheading={`We look at how your ${industryName} calls and leads are handled today and tell you what we would fix first.`}
         buttonText="Book a 30 minute call"

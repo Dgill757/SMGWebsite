@@ -37,7 +37,7 @@ const baseArticles: Article[] = [
       
       <style>
         .article-content {
-            font-family: 'Inter', sans-serif;
+            font-family: Switzer, system-ui, sans-serif;
             background-color: #f0f4f8;
             padding: 0;
             margin: 0;

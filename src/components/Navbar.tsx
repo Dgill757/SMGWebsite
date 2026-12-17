@@ -97,7 +97,7 @@ const Navbar: React.FC = () => {
     <header
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? 'border-b border-white/10 bg-summit-midnight/95 backdrop-blur' : 'bg-transparent'
+        solid ? 'border-b border-white/10 bg-summit-midnight/95 md:backdrop-blur' : 'bg-transparent'
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">

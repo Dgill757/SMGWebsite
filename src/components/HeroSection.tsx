@@ -200,7 +200,7 @@ const HeroSection: React.FC = () => {
             >
               <VoiceOrb compact well onStateChange={onOrbState} />
             </div>
-            <p className="t-small relative mt-7 text-center text-[color:var(--on-dark-muted)]">Uses your microphone. Nothing to download.</p>
+            <p className="t-small relative mx-auto mt-5 w-fit rounded-full bg-[rgba(7,13,26,0.72)] px-4 py-1.5 text-center text-white/80">Uses your microphone. Nothing to download.</p>
           </div>
         </div>
 

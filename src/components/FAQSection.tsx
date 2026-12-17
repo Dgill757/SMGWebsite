@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BOOKING_LINKS, COMPANY, IMPLEMENTATION_GUARANTEE } from '@/data/company';
+import TechBackdrop from '@/components/fx/TechBackdrop';
 
 export const FAQS: { question: string; answer: string }[] = [
   {
@@ -61,9 +62,10 @@ const FAQSection: React.FC = () => (
   <section
     id="faq"
     aria-labelledby="faq-heading"
-    className="scroll-mt-20 border-t border-white/[0.06] bg-summit-midnight py-[var(--section-y)] text-white"
+    className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-summit-midnight py-[var(--section-y)] text-white"
   >
-    <div className="mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-14 lg:px-8">
+    <TechBackdrop variant="dots" intensity="low" />
+    <div className="relative z-10 mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-14 lg:px-8">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <p className="t-eyebrow text-summit-cyan">FAQ</p>
         <h2 id="faq-heading" className="t-h2 mt-3 text-white">
