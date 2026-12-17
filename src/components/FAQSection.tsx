@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { COMPANY, IMPLEMENTATION_GUARANTEE } from '@/data/company';
+import { BOOKING_LINKS, COMPANY, IMPLEMENTATION_GUARANTEE } from '@/data/company';
 
 export const FAQS: { question: string; answer: string }[] = [
   {
@@ -59,13 +59,19 @@ export const FAQS: { question: string; answer: string }[] = [
 
 const FAQSection: React.FC = () => (
   <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-white py-14 text-summit-ink sm:py-16 lg:py-[84px]">
-    <div className="mx-auto max-w-[860px] px-5 sm:px-6">
-      <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-blue">FAQ</p>
-      <h2 id="faq-heading" className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[44px]">
-        Straight answers.
-      </h2>
-
-      <Accordion type="single" collapsible className="mt-8 rounded-2xl border border-summit-line bg-summit-platinum px-5 sm:px-7">
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-14 lg:px-8">
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">FAQ</p>
+        <h2 id="faq-heading" className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[44px]">
+          Straight answers.
+        </h2>
+        <p className="mt-4 text-[16px] leading-relaxed text-summit-slate">Still have a question? Hear it live or talk to a person.</p>
+        <div className="mt-5 flex flex-col gap-3">
+          <a href={BOOKING_LINKS.book} className="inline-flex items-center justify-center rounded-xl bg-summit-blue px-6 py-3.5 font-display text-[15px] font-bold text-white transition-colors hover:bg-[#0058dd]">Book a 30 minute call</a>
+          <a href={COMPANY.phoneHref} className="inline-flex items-center justify-center rounded-xl border-2 border-summit-blue px-6 py-[12px] font-display text-[15px] font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white">Call {COMPANY.phone}</a>
+        </div>
+      </div>
+      <Accordion type="single" collapsible className="rounded-2xl border border-summit-line bg-summit-platinum px-5 sm:px-7">
         {FAQS.map((f, i) => (
           <AccordionItem key={f.question} value={`faq-${i}`} className="border-summit-line">
             <AccordionTrigger className="min-h-[56px] text-left font-display text-base font-bold text-summit-ink hover:no-underline sm:text-[17px]">

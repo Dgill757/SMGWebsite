@@ -761,7 +761,8 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
           const py = (1 - (pt.y * 0.5 + 0.5)) * ch;
           el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
           el.dataset.lit = pt.on ? 'true' : 'false';
-          el.style.visibility = 'visible';
+          // keep labels clear of the copy column on the left, and off-screen points hidden
+          el.style.visibility = (mode === 'story' && px < cw * 0.46) || px < 0 || px > cw || py < 0 || py > ch ? 'hidden' : 'visible';
         });
       }
 

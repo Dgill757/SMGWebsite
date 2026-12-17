@@ -111,7 +111,7 @@ const ScrollStory: React.FC = () => {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,20,38,0.94)_0%,rgba(11,20,38,0.72)_36%,rgba(11,20,38,0)_62%),radial-gradient(ellipse_70%_60%_at_75%_55%,rgba(0,102,255,0.14),transparent_70%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,20,38,0.97)_0%,rgba(11,20,38,0.9)_34%,rgba(11,20,38,0.55)_50%,rgba(11,20,38,0)_68%),radial-gradient(ellipse_70%_60%_at_75%_55%,rgba(0,102,255,0.14),transparent_70%)]"
             />
           </>
         )}

@@ -43,11 +43,11 @@ export const CountUp: React.FC<{ end: number; prefix?: string; suffix?: string; 
   return <span className={`tabular-nums ${className}`}>{prefix}{shown}{suffix}</span>;
 };
 
-const Ring: React.FC<{ pct: number; seen: boolean; dark?: boolean }> = ({ pct, seen, dark = true }) => {
+const Ring: React.FC<{ pct: number; seen: boolean; dark?: boolean; size?: number }> = ({ pct, seen, dark = true, size = 120 }) => {
   const r = 46;
   const c = 2 * Math.PI * r;
   return (
-    <svg viewBox="0 0 120 120" className="h-[120px] w-[120px] shrink-0 -rotate-90" aria-hidden="true">
+    <svg viewBox="0 0 120 120" className="shrink-0 -rotate-90" style={{ width: size, height: size }} aria-hidden="true">
       <circle cx="60" cy="60" r={r} fill="none" stroke={dark ? 'rgba(255,255,255,0.1)' : '#E6ECF5'} strokeWidth="10" />
       <circle
         cx="60" cy="60" r={r} fill="none" stroke="url(#ring-g)" strokeWidth="10" strokeLinecap="round"
@@ -118,17 +118,17 @@ export const TeoBento: React.FC = () => {
       </div>
 
       {/* 55% */}
-      <div className={`${tileDark} lg:col-span-2`}>
+      <div className={`${tileDark} flex flex-col lg:col-span-2`}>
         <Glow />
         <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-summit-cyan">Close rate</p>
-        <div className="mt-4 flex items-center gap-5">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-4">
           <div className="relative">
-            <Ring pct={55} seen={seen} />
-            <span className="absolute inset-0 flex items-center justify-center font-display text-3xl font-extrabold text-white">
+            <Ring pct={55} seen={seen} size={190} />
+            <span className="absolute inset-0 flex items-center justify-center font-display text-5xl font-extrabold text-white">
               <CountUp end={55} suffix="%" seen={seen} />
             </span>
           </div>
-          <p className="text-sm leading-snug text-white/65">close rate at Teo Roofing.</p>
+          <p className="max-w-[220px] text-center text-sm leading-snug text-white/65">close rate at Teo Roofing. More than half of the appointments became jobs.</p>
         </div>
       </div>
 
