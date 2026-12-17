@@ -132,7 +132,7 @@ const App = () => {
             <ScrollToTop />
             <Navbar />
             <RouteErrorBoundary>
-            <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+            <Suspense fallback={<div style={{ minHeight: '220vh' }} />}>
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />

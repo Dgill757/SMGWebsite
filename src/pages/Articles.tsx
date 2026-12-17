@@ -95,7 +95,7 @@ const Articles: React.FC = () => {
                         : 'border-summit-line bg-white text-summit-ink hover:border-summit-blue hover:text-summit-blue'
                     }`}
                   >
-                    {c.name} <span className={active ? 'text-white/75' : 'text-summit-slate'}>{c.count}</span>
+                    {c.name} <span className={active ? 'text-white' : 'text-summit-slate'}>{c.count}</span>
                   </button>
                 );
               })}

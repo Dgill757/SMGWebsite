@@ -775,6 +775,7 @@ img, iframe, video, embed {
   }
   body {
     overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
