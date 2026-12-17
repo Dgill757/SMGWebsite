@@ -3,12 +3,59 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "redirects": [
-    { "source": "/demo", "destination": "https://link.dlgsolution.com/widget/bookings/sv-live-demo", "permanent": false },
-    { "source": "/intake", "destination": "https://link.dlgsolution.com/widget/form/Fr8KKHQkM9kBjN5cLeqT", "permanent": false },
-    { "source": "/access", "destination": "https://link.dlgsolution.com/widget/form/CYWJgG7hZ42AO8UcAbiy", "permanent": false },
-    { "source": "/review", "destination": "https://search.google.com/local/writereview?placeid=ChIJ8RZOwXJJkmUREqvOSU9q4W0", "permanent": false }
+    {
+      "source": "/demo",
+      "destination": "https://link.dlgsolution.com/widget/bookings/sv-live-demo",
+      "permanent": false
+    },
+    {
+      "source": "/intake",
+      "destination": "https://link.dlgsolution.com/widget/form/Fr8KKHQkM9kBjN5cLeqT",
+      "permanent": false
+    },
+    {
+      "source": "/access",
+      "destination": "https://link.dlgsolution.com/widget/form/CYWJgG7hZ42AO8UcAbiy",
+      "permanent": false
+    },
+    {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJ8RZOwXJJkmUREqvOSU9q4W0",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|.*\\.[A-Za-z0-9]+$).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
   ]
 }
