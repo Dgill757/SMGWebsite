@@ -127,6 +127,8 @@ h1, h2, h3, h4 {
   line-height: 1.15;
   text-wrap: balance;
 }
+/* numbers line up in stat tiles, tables and calculators */
+.tabular-nums, dd, [data-stat] { font-variant-numeric: tabular-nums; }
 p, li { font-size: 1rem; }
 @media (min-width: 640px) { p, li { font-size: 1.0625rem; } }
 
@@ -143,14 +145,14 @@ p, li { font-size: 1rem; }
 }
 
 .heading-xl {
-  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.1;
 }
 
 .heading-lg {
-  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(1.65rem, 1rem + 2.4vw, 2.6rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;

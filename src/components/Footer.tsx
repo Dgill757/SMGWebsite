@@ -41,14 +41,19 @@ const Footer: React.FC = () => {
 
   // If the visitor already told us about their business in this tab, pre-fill the form (nothing is sent until they press the button).
   useEffect(() => {
-    const j = getJourney();
-    if (!j.trade && !j.name && !j.phone && !j.email) return;
-    setForm((f) => ({
-      name: f.name || j.name || '',
-      email: f.email || j.email || '',
-      phone: f.phone || j.phone || '',
-      message: f.message || (j.trade ? `${journeySummary(j)}.` : ''),
-    }));
+    const fill = () => {
+      const j = getJourney();
+      if (!j.trade && !j.name && !j.phone && !j.email) return;
+      setForm((f) => ({
+        name: f.name || j.name || '',
+        email: f.email || j.email || '',
+        phone: f.phone || j.phone || '',
+        message: f.message || (j.trade ? `${journeySummary(j)}.` : ''),
+      }));
+    };
+    fill();
+    window.addEventListener('svai:journey-done', fill);
+    return () => window.removeEventListener('svai:journey-done', fill);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
