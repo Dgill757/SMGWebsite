@@ -42,10 +42,19 @@ const facts = (c) =>
   ul([
     `${esc(c.PROOF.companies)} roofing and service companies served`,
     `${esc(c.PROOF.revenueRecovered)} in client revenue recovered annually`,
+    '$240M+ total revenue recovered across all clients since 2022',
     '21,000+ appointments booked',
+    '100% of calls answered, under 1 second, 24/7/365',
+    'Typical go-live in 48 to 72 hours after onboarding',
     `${esc(c.PROOF.unanswered)} of calls to small businesses go unanswered`,
     `${esc(c.PROOF.averageJob)} average roofing job`,
   ]) + `<p>${esc(c.PROOF.basis)} Results depend on a company's call volume, offer and follow-up speed.</p>`;
+
+const caseStudiesBlock = (c) =>
+  (c.CASE_STUDIES || [])
+    .filter((x) => x.id !== 'teo-roofing')
+    .map((x) => section(`${x.company}: ${x.headline}`, p(x.summary) + ul(x.metrics.map((m) => `${esc(m.value)} ${esc(m.label)}`))))
+    .join('');
 
 const teoBlock = () =>
   section(
@@ -106,7 +115,7 @@ export function buildBody(route, c) {
         h1: 'Real companies. Real numbers.',
         lead: 'Case studies, client results and the track record behind the system.',
         crumbs: [...crumbsHome, ['Results', '/results']],
-        html: [section('By the numbers', facts(c)), teoBlock(), section('Where to go next', ul([link('/voice-demos', 'Hear the voice AI receptionist live'), link('/how-it-works', 'How it works'), link('/calculator', 'Free missed call calculator')])), cta(c)].join(''),
+        html: [section('By the numbers', facts(c)), teoBlock(), caseStudiesBlock(c), section('Where to go next', ul([link('/voice-demos', 'Hear the voice AI receptionist live'), link('/how-it-works', 'How it works'), link('/calculator', 'Free missed call calculator')])), cta(c)].join(''),
       };
     case 'voice-demos':
       return {

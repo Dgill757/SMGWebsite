@@ -2,7 +2,7 @@
 
 > Summit Voice AI, a division of Summit Systems, is a nationwide voice AI receptionist and business systems company for roofers, contractors and home service companies. It answers every call 24/7, books the job, recovers missed calls and builds the follow-up, automation, SEO and websites behind them. Based in Germantown and Frederick, Maryland.
 
-Quick facts: 42+ roofing and service companies served. $84M+ in client revenue recovered annually. 21,000+ appointments booked. 67% of calls to small businesses go unanswered. Average roofing job about $9,500. Pricing is not published; it is set in a written Order Form after a 30 minute call.
+Quick facts: 42+ roofing and service companies served. $84M+ in client revenue recovered annually and $240M+ in total since 2022. 21,000+ appointments booked. 100% of calls answered, under 1 second, 24/7/365. Typical go-live 48 to 72 hours after onboarding. 67% of calls to small businesses go unanswered. Average roofing job about $9,500. Pricing is not published; it is set in a written Order Form after a 30 minute call.
 
 Contact: phone (240) 474-0668 (live demo line, answered by the voice AI receptionist). Address: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876. Book: https://www.summitvoiceai.com/book
 
@@ -57,6 +57,7 @@ Contact: phone (240) 474-0668 (live demo line, answered by the voice AI receptio
 - [How to Book More Roof Inspections Without Hiring Office Staff](https://www.summitvoiceai.com/articles/book-roof-inspections-automatically): You do not need a full-time scheduler to fill your inspection calendar. See how voice AI answers, qualifies, books and confirms around the clock.
 - [Google Business Profile for Contractors: Turn Calls Into Booked Jobs](https://www.summitvoiceai.com/articles/google-business-profile-for-contractors): Your Google Business Profile is often the first thing a homeowner sees. Set it up to earn the call, then make sure someone answers it.
 - [Build a System, Not a Pile of Tools: The Summit Systems Approach](https://www.summitvoiceai.com/articles/systems-not-a-tool-pile): Five apps that do not talk to each other leak leads at every handoff. Here is the Audit, Build, Optimize approach Summit Systems uses to fix that.
+- [The Voice AI Revolution for Roofing & Home Services](https://www.summitvoiceai.com/articles/voice-ai-revolution-roofing): How voice AI eliminates missed calls, kills voicemails, and books jobs 24/7 with inbound, outbound, reminders, and database reactivation.
 - [All articles](https://www.summitvoiceai.com/articles)
 
 ## Optional

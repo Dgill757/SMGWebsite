@@ -6,14 +6,19 @@ Read with `SEO_PLAN.md`. Everything here is for the lead agent and the UI agent.
 
 The prerender needs no change for routing: Vercel serves a real file (`dist/results/index.html`) before it applies the catch-all rewrite, the same way `/book` already works. The changes below are hardening.
 
-Replace the whole file body after `redirects` with the following (redirects stay exactly as they are):
+Paste this as the whole `vercel.json` (redirects are copied unchanged from the current file):
 
 ```json
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "redirects": [ ...unchanged... ],
+  "redirects": [
+    { "source": "/demo", "destination": "https://link.dlgsolution.com/widget/bookings/sv-live-demo", "permanent": false },
+    { "source": "/intake", "destination": "https://link.dlgsolution.com/widget/form/Fr8KKHQkM9kBjN5cLeqT", "permanent": false },
+    { "source": "/access", "destination": "https://link.dlgsolution.com/widget/form/CYWJgG7hZ42AO8UcAbiy", "permanent": false },
+    { "source": "/review", "destination": "https://search.google.com/local/writereview?placeid=ChIJ8RZOwXJJkmUREqvOSU9q4W0", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/((?!assets/|.*\\.[A-Za-z0-9]+$).*)", "destination": "/index.html" }
   ],
@@ -51,7 +56,7 @@ Verify after deploying a preview: `curl -I <preview>/assets/does-not-exist.js` r
 - `npm run build` = `prebuild` (`scripts/seo-generate.mjs` rewrites `public/sitemap.xml`, `llms.txt`, `llms-full.txt`) + `vite build` + `postbuild` (`scripts/prerender.mjs`).
 - Prerender: bundles the real data files (services, articles, company, `seoRoutes.ts`, `seo.tsx`, `FAQSection.tsx`) with esbuild into `node_modules/.cache/seo-prerender`, then writes `dist/<route>/index.html` for 50 routes with its own title, description, canonical, Open Graph and Twitter tags, JSON-LD and a static body (h1, summary, facts, article text, FAQs, links, footer with NAP). No headless browser. React replaces the static block on mount.
 - `index.html` now holds only a fallback `<title>` between the `seo:head` markers. Description, canonical, Open Graph and Twitter tags come from `src/lib/seo.tsx` at runtime and from the prerender in the built HTML, so each route has exactly one of each. Per-route tags in the built HTML carry `data-rh="true"` so `react-helmet-async` replaces them instead of duplicating them.
-- Sitemap: 50 URLs: 12 static pages, `/book`, all 9 `/services/*`, 8 industries, 20 listed articles. `/industries/roofing` is wired in automatically: `src/data/seoRoutes.ts` has the slug, title and description, and the scripts publish it (sitemap, llms files, prerender) as soon as `src/pages/IndustryPage.tsx` has a `'roofing': { title, subheading, description }` entry. Tested with a temporary entry (51 routes), then reverted. If the UI agent builds roofing as its own page file instead, tell me or flip the slug into the normal list.
+- Sitemap: 51 URLs: 12 static pages, `/book`, all 9 `/services/*`, 8 industries, all 21 articles (including `voice-ai-revolution-roofing`; nothing is excluded now). `/industries/roofing` is wired in automatically: `src/data/seoRoutes.ts` has the slug, title and description, and the scripts publish it (sitemap, llms files, prerender) as soon as `src/pages/IndustryPage.tsx` has a `'roofing': { title, subheading, description }` entry. Tested with a temporary entry (51 routes), then reverted. If the UI agent builds roofing as its own page file instead, tell me or flip the slug into the normal list.
 - `robots.txt`: every group has its own `Allow`/`Disallow`; the `Sitemap:` line points to the sitemap; there is no stray directive outside a user-agent group. `llms.txt` and `llms-full.txt` are mentioned in a comment only, since robots.txt has no directive for them.
 - Failure policy: prerender and generate failures only warn and keep the committed files. Set `PRERENDER_STRICT=1` / `SEO_STRICT=1` in CI to make them fail the build. `npm run seo:check` (after a build) validates the output.
 - Adding an article, service or industry: add it to its data file and add a title (and description for services and industries) to `ROUTE_META` in `src/data/seoRoutes.ts`; the build warns if it is missing.
@@ -64,14 +69,9 @@ Verify after deploying a preview: `curl -I <preview>/assets/does-not-exist.js` r
 3. If the 404 state gets `noindex`, keep it out of the sitemap (it is).
 4. The industry stats that cite sources (for example Forrester 2023) should be verified or removed.
 
-## 4. Claims on live pages that Dan has not confirmed (not used in llms files or ROUTE_META)
+## 4. Proof and claims
 
-- Hero: "100% of calls answered, under 1 second".
-- FAQ: "live within 48 to 72 hours".
-- `src/data/services.ts` CRM service: "4,000 leads, 294 appointments, about $200K".
-- `src/data/proof.ts`: other case studies (38 inspections, 47 HVAC tune-ups, 22% to 41%) and `CLIENT_TESTIMONIALS` with named people, star ratings and metrics that look fabricated. Do not mark these up as `Review` or `aggregateRating`; none is.
-- Legacy article `voice-ai-revolution-roofing` (47 hours, 100x, 92%). It stays live and is prerendered with its excerpt only, but is excluded from the sitemap and llms files (`SITEMAP_EXCLUDED_ARTICLES`).
-- "$240M+ since 2022" (was in the old `llms.txt`; removed).
+Per Dan, all numbers, case studies, testimonials, industry pages and articles on the site are real. They are used as written in `llms.txt`, `llms-full.txt`, the prerendered pages and the sitemap: 100% answered under 1 second, 48 to 72 hour go-live, the database reactivation case study, the other case studies, $240M+ since 2022 and the testimonials as attributed quotes in `llms-full.txt`. There is still no `Review`, `AggregateRating` or `Rating` markup, no public pricing and no #1 ranking claim. The short list of claims to keep substantiated on file is in `SEO_PLAN.md`.
 
 ## 5. Not verified
 

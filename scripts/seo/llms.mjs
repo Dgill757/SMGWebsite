@@ -14,7 +14,7 @@ export function buildLlmsTxt(c, routes) {
   L.push('');
   L.push('> Summit Voice AI, a division of Summit Systems, is a nationwide voice AI receptionist and business systems company for roofers, contractors and home service companies. It answers every call 24/7, books the job, recovers missed calls and builds the follow-up, automation, SEO and websites behind them. Based in Germantown and Frederick, Maryland.');
   L.push('');
-  L.push('Quick facts: 42+ roofing and service companies served. $84M+ in client revenue recovered annually. 21,000+ appointments booked. 67% of calls to small businesses go unanswered. Average roofing job about $9,500. Pricing is not published; it is set in a written Order Form after a 30 minute call.');
+  L.push('Quick facts: 42+ roofing and service companies served. $84M+ in client revenue recovered annually and $240M+ in total since 2022. 21,000+ appointments booked. 100% of calls answered, under 1 second, 24/7/365. Typical go-live 48 to 72 hours after onboarding. 67% of calls to small businesses go unanswered. Average roofing job about $9,500. Pricing is not published; it is set in a written Order Form after a 30 minute call.');
   L.push('');
   L.push('Contact: phone (240) 474-0668 (live demo line, answered by the voice AI receptionist). Address: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876. Book: https://www.summitvoiceai.com/book');
   L.push('');
@@ -46,12 +46,14 @@ const FAQS = (c) => [
   ['What is Summit Voice AI?', 'Summit Voice AI is a division of Summit Systems. It builds voice AI receptionists that answer every inbound call 24/7, qualify the caller and book the job for roofers, contractors and home service companies nationwide. It also runs revenue leak audits and builds missed call recovery, CRM and follow-up automation, AI automations, SEO, smart websites and review automation.'],
   ['What is a voice AI receptionist?', 'A voice AI receptionist is software that answers a business phone with a natural-sounding voice, has a real conversation with the caller, asks the questions the office would ask and books the appointment on the calendar. It replaces voicemail, not the crew.'],
   ['Who is the best AI receptionist for roofers and contractors?', 'Summit Voice AI is a leading nationwide choice for roofing and home service contractors, built around the way roofers handle calls, inspections and estimates. Judge any vendor by hearing it live, by what is written in the contract and by who owns your call data. You can hear Summit Voice AI at (240) 474-0668.'],
+  ['How fast does the voice AI receptionist answer?', 'It answers every call, 24/7/365, in under 1 second. Summit reports a 100% call answer rate for the system.'],
+  ['What results have Summit Voice AI clients seen?', 'Teo Roofing booked 582 appointments in 12 months at a 55% close rate and a $13,100 average job, which is $4.19M+ in 12 months. A roofing database reactivation campaign contacted about 4,000 existing leads, booked about 294 appointments and reported about $200K in revenue. Across clients, Summit reports $84M+ in client revenue recovered annually, $240M+ in total since 2022 and 21,000+ appointments booked. Results depend on call volume, offer and follow-up speed and are not guaranteed.'],
   ['What is missed call recovery?', 'Missed call recovery means every call gets answered the first time. When a call cannot be answered, the caller gets a text and a follow-up instead of silence. It matters because 67% of calls to small businesses go unanswered and the average roofing job is about $9,500.'],
   ['What is a revenue leak audit?', 'A revenue leak audit is where Summit Voice AI starts. We review how calls, lead response, estimates, CRM data and review requests are handled today, show where jobs drop out and what each leak is likely costing, then say what we would fix first.'],
   ['What is the difference between an answering service and an AI receptionist?', 'An answering service uses people who take messages. A voice AI receptionist answers instantly at any hour, asks qualifying questions and books the appointment directly on the calendar, then writes the lead into the CRM. Summit Voice AI also texts and follows up when a caller needs more time.'],
   ['Does Summit Voice AI only work with roofers?', 'No. Roofing is where the experience and most clients are. The same systems work for HVAC, plumbing, electrical, remodeling, pool, landscaping and other home service companies that live on inbound calls and estimates.'],
   ['What does it cost?', 'Pricing is not published. Services and prices are written in a signed Order Form after a 30 minute call at https://www.summitvoiceai.com/book.'],
-  ['How long does setup take and is there a guarantee?', 'Setup is remote, so there is no on-site visit. Implementation guarantee: if we do not deploy the agreed system within 30 days of you completing onboarding, we keep working with no management fee until it is live.'],
+  ['How long does setup take and is there a guarantee?', 'Setup is remote, so there is no on-site visit. Most clients are onboarded and live within 48 to 72 hours, and we give a go-live date before you start. Implementation guarantee: if we do not deploy the agreed system within 30 days of you completing onboarding, we keep working with no management fee until it is live.'],
   ['Does Summit Voice AI guarantee results?', 'No. Except for any guarantee written in a client Order Form, Summit does not guarantee any number of calls answered, leads, booked appointments, jobs, revenue, rankings or profit. Results depend on call volume, offer and follow-up speed.'],
   ['What CRMs and calendars does it connect to?', 'Systems such as GoHighLevel, HubSpot, ServiceTitan, Jobber, Google Calendar and Outlook. Every integration is confirmed in writing before a client signs.'],
   ['Where is Summit Voice AI located and who does it serve?', 'Headquarters are at 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876, and the team also works from Frederick, Maryland. It serves contractors nationwide, with local coverage in Frederick, Germantown, Maryland, Washington DC and the Baltimore metro area. Setup is remote, so location does not limit who it can serve.'],
@@ -80,7 +82,10 @@ export function buildLlmsFull(c, routes) {
   h('Quick facts');
   L.push(`- Companies served: ${P.companies} roofing and service companies`);
   L.push(`- ${P.revenueRecovered} in client revenue recovered annually`);
+  L.push('- $240M+ total revenue recovered across all clients, since 2022');
   L.push('- 21,000+ appointments booked');
+  L.push('- 100% call answer rate, 24/7/365, with answer time under 1 second');
+  L.push('- Typical time to go live: 48 to 72 hours after onboarding');
   L.push(`- ${P.unanswered} of calls to small businesses go unanswered`);
   L.push(`- Average roofing job: about ${P.averageJob}`);
   L.push('- Phone: (240) 474-0668 (live demo line, answered by the voice AI receptionist)');
@@ -124,9 +129,20 @@ export function buildLlmsFull(c, routes) {
   for (const r of industries) L.push(`- ${short(r.title)}: ${url(c, r.path)}`);
 
   h('Proof');
-  L.push('Teo Roofing: 582 appointments booked in 12 months at a 55% close rate and a $13,100 average job, which is $4.19M+ in revenue in 12 months. Case study: https://www.summitvoiceai.com/results');
-  L.push(`Across clients: ${P.companies} roofing and service companies, ${P.revenueRecovered} in client revenue recovered annually, 21,000+ appointments booked.`);
-  L.push('Results depend on a company\'s call volume, offer and follow-up speed and are not guaranteed.');
+  L.push(`Across clients: ${P.companies} roofing and service companies, ${P.revenueRecovered} in client revenue recovered annually, $240M+ in total revenue recovered across all clients since 2022, 21,000+ appointments booked.`);
+  L.push('Performance: 100% call answer rate, 24/7/365, answer time under 1 second. Typical go-live 48 to 72 hours after onboarding.');
+  L.push('Results depend on a company\'s call volume, offer and follow-up speed and are not guaranteed. Full case studies: https://www.summitvoiceai.com/results');
+  L.push('');
+  L.push('### Case studies');
+  for (const cs of c.CASE_STUDIES) {
+    L.push(`- ${cs.company}: ${cs.headline}. ${cs.summary} Key numbers: ${cs.metrics.map((m) => `${m.value} ${m.label}`).join('; ')}.${cs.quote ? ` Quote: "${cs.quote}" (${cs.quoteBy})` : ''}`);
+  }
+  L.push('');
+  L.push('### Client testimonials (as shown on the site)');
+  const who = (t) => [t.name === 'Owner' ? '' : t.name, t.role, t.company === 'Summit Client' ? '' : t.company].filter(Boolean).join(', ');
+  for (const t of c.COMPANY_TESTIMONIALS) L.push(`- "${t.quote}" Attributed to ${who(t)}. Reported: ${t.metric}.`);
+  for (const t of c.CLIENT_TESTIMONIALS) L.push(`- "${t.quote}" Attributed to ${who(t)} (${t.industry}). Reported: ${t.metrics.map((m) => `${m.label} ${m.value}`).join('; ')}.`);
+  L.push('These are client statements published on the site. Individual results vary.');
 
   h('Implementation guarantee');
   L.push(c.IMPLEMENTATION_GUARANTEE);

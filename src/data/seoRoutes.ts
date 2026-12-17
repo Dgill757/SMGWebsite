@@ -67,9 +67,8 @@ export const INDUSTRY_SLUGS = [
 // src/pages/IndustryPage.tsx. This lets /industries/roofing be added by the UI work without a second SEO change.
 export const OPTIONAL_INDUSTRY_SLUGS = ['roofing'] as const;
 
-// Articles that stay live but are kept out of the sitemap and llms files until their claims are
-// verified (see SEO_HANDOFF.md).
-export const SITEMAP_EXCLUDED_ARTICLES: string[] = ['voice-ai-revolution-roofing'];
+// Articles that stay live but are kept out of the sitemap and llms files. Empty: all articles are listed.
+export const SITEMAP_EXCLUDED_ARTICLES: string[] = [];
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   // Static pages

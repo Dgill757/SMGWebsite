@@ -2,7 +2,7 @@
 
 Status date: 2026-12-17. Branch `summit-seo-2026-12`. Companion file: `SEO_HANDOFF.md` (what the lead must do or decide).
 
-Goal: rank and be cited for voice AI receptionist, AI receptionist for contractors, roofers and home services, missed call recovery, AI automations, business systems, revenue leak and business audits, SEO, smart websites, CRM and follow-up automation and review automation. Nationwide, with local relevance for Frederick, Germantown, Maryland and the DC and Baltimore area. No public pricing. Only Dan-confirmed facts.
+Goal: rank and be cited for voice AI receptionist, AI receptionist for contractors, roofers and home services, missed call recovery, AI automations, business systems, revenue leak and business audits, SEO, smart websites, CRM and follow-up automation and review automation. Nationwide, with local relevance for Frederick, Germantown, Maryland and the DC and Baltimore area. No public pricing. No Review or AggregateRating markup. No #1 ranking claim.
 
 ## How the technical side works now
 
@@ -135,7 +135,7 @@ Source of truth: `ROUTE_META` in `src/data/seoRoutes.ts`. The `SEO` component ap
 16. How roofing companies handle insurance claim leads by phone
 17. Seasonal call planning: spring hail, fall gutter, winter leak calls
 18. Local SEO for roofers in the DC and Baltimore area
-19. What a revenue leak audit finds in the first week (anonymized, only confirmed findings)
+19. What a revenue leak audit finds in the first week (anonymized)
 20. Business systems for a 1 to 10 person contractor: the minimum stack
 
 ## GEO (AI search) checklist
@@ -166,3 +166,16 @@ Source of truth: `ROUTE_META` in `src/data/seoRoutes.ts`. The `SEO` component ap
 8. Check that `GPTBot`, `ClaudeBot` and `PerplexityBot` are not blocked at Vercel (Firewall, Bot Protection) or a CDN. Robots.txt allows them; a firewall rule would still block them.
 9. Decide the training-data policy: robots.txt currently allows GPTBot, CCBot and Google-Extended. Change those three groups to `Disallow: /` if Dan does not want training use (search and answer bots would stay allowed).
 10. Fresh third-party mentions: guest posts, podcasts, roofing associations, partner pages. These are what AI assistants cite.
+
+## Claims to keep substantiated on file (for Dan)
+
+These are published on the site and in `llms-full.txt`. Keep the supporting records (CRM exports, call logs, signed approvals) where you can produce them if a client, platform or regulator asks.
+
+- $84M+ client revenue recovered annually and $240M+ total since 2022
+- 21,000+ appointments booked and 42+ companies served
+- 100% of calls answered, under 1 second, 24/7/365; 48 to 72 hour typical go-live
+- Teo Roofing: 582 appointments, 55% close rate, $13,100 average job, $4.19M+ in 12 months
+- Database reactivation case study: about 4,000 leads, about 294 appointments, about $200K
+- Storm surge, close rate (22% to 41%) and ROI case studies, and every testimonial with its named person, role and company, plus written permission to publish each
+- The legacy article `voice-ai-revolution-roofing` statistics
+- Industry page statistics that cite outside sources (for example Forrester 2023): keep the source on file
