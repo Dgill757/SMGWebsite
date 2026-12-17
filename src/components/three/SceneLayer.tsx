@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { getSceneMode } from '@/lib/capability';
 import type { SceneLabel, SceneMode, SceneParams } from './SummitScene';
 
@@ -28,9 +28,21 @@ const SceneLayer: React.FC<Props> = ({ mode, paramsRef, offsetX, labels, classNa
   const [failed, setFailed] = useState(false);
 
   const useStatic = sceneMode === 'static' || (sceneMode === 'still' && !allowStill);
+  // The small calculator and journey tiles sit far down the page: do not start a WebGL context until they are near.
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(mode !== 'tile');
 
   useEffect(() => {
-    if (useStatic) return;
+    if (useStatic || near) return;
+    const el = sentinel.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setNear(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [useStatic, near]);
+
+  useEffect(() => {
+    if (useStatic || !near) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
       const id = w.requestIdleCallback(() => setGo(true), { timeout: 1200 });
@@ -38,13 +50,14 @@ const SceneLayer: React.FC<Props> = ({ mode, paramsRef, offsetX, labels, classNa
     }
     const t = window.setTimeout(() => setGo(true), 300);
     return () => window.clearTimeout(t);
-  }, [useStatic]);
+  }, [useStatic, near]);
 
   if (useStatic || failed) return <>{fallback}</>;
 
   return (
     <>
       {/* The poster stays underneath until the live scene is ready, so there is never an empty frame. */}
+      <div ref={sentinel} aria-hidden="true" className="pointer-events-none absolute inset-0" />
       {!ready && fallback}
       {go && (
         <div

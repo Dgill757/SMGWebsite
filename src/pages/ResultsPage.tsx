@@ -5,10 +5,9 @@ import { Section, SectionHeader, PageCTA } from '@/components/layout/Section';
 import { CounterTiles, TeoBento, OtherCaseTiles } from '@/components/results/StatTiles';
 import Testimonials from '@/components/results/Testimonials';
 import { RoofingTestimonials } from '@/components/RoofingTestimonials';
-import { SocialProofBar } from '@/components/SocialProofBar';
 import ResultsNav, { type ResultsNavItem } from '@/components/results/ResultsNav';
 import MoreProof from '@/components/results/MoreProof';
-import { CASE_STUDIES } from '@/data/proof';
+import { CASE_STUDIES, SECONDARY_FACTS } from '@/data/proof';
 
 /** In-page sub-nav. Each id is a section on this page. */
 const NAV: ResultsNavItem[] = [
@@ -16,7 +15,7 @@ const NAV: ResultsNavItem[] = [
   { id: 'case-studies', label: 'Case study' },
   { id: 'more-case-studies', label: 'More case studies' },
   { id: 'owner-testimonials', label: 'Owners' },
-  { id: 'more-results', label: 'More proof' },
+  { id: 'more-results', label: 'Before and after' },
 ];
 
 const ResultsPage: React.FC = () => {
@@ -40,10 +39,29 @@ const ResultsPage: React.FC = () => {
         <ResultsNav items={NAV} />
 
         <Section tone="white" id="track-record" labelledBy="by-numbers-heading">
-          <SectionHeader eyebrow="Track record" id="by-numbers-heading" title="By the numbers." />
+          {/* Old anchors from before the numbers were merged into one set. */}
+          <span id="results-at-a-glance" className="absolute -top-28" aria-hidden="true" />
+          <span id="cumulative-track-record" className="absolute -top-28" aria-hidden="true" />
+          <SectionHeader
+            eyebrow="4 years of documented results"
+            id="by-numbers-heading"
+            title="By the numbers."
+            lede="Every client, every call, every year since 2022. Not projections, documented results."
+          />
           <div className="mt-8">
             <CounterTiles />
           </div>
+          <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {SECONDARY_FACTS.map((f) => (
+              <div key={f.label} className="flex flex-col rounded-2xl border border-summit-line bg-summit-platinum px-4 py-4 text-center">
+                <dt className="order-2 mt-2 text-[13px] leading-snug text-summit-slate">{f.label}</dt>
+                <dd className="font-display text-[24px] font-extrabold leading-none tabular-nums text-summit-blue sm:text-[28px]">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 max-w-[760px] text-[13px] leading-relaxed text-summit-slate">
+            Revenue figures based on client-reported close rates and average job values across live deployments since 2022.
+          </p>
         </Section>
 
         <Section tone="platinum" id="case-studies" labelledBy="teo-heading">
@@ -57,6 +75,10 @@ const ResultsPage: React.FC = () => {
               <figcaption className="mt-3 text-sm text-summit-slate">{teo.quoteBy}</figcaption>
             </figure>
           )}
+          <p className="mt-6 max-w-[760px] text-[15px] leading-relaxed text-summit-ink sm:text-base">
+            <strong>Teo Roofing</strong>, 582 appointments booked in 12 months via Ava. At a 55% close rate averaging $13,100 a job, that is{' '}
+            <strong className="text-summit-blue">$4,190,400+ in recovered revenue</strong> from one AI receptionist, now replicated across 42+ companies.
+          </p>
         </Section>
 
         <Section tone="white" id="more-case-studies" labelledBy="more-cases-heading">
@@ -77,7 +99,6 @@ const ResultsPage: React.FC = () => {
         </Section>
 
         <MoreProof />
-        <SocialProofBar />
         <PageCTA />
       </main>
     </>

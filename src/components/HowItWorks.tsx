@@ -1,5 +1,5 @@
 import React from 'react';
-import { PhoneCall, MessageSquareText, CalendarCheck, DatabaseZap, ClipboardCheck, Wrench, LineChart } from 'lucide-react';
+import { ClipboardCheck, Wrench, LineChart } from 'lucide-react';
 
 const STEPS = [
   {
@@ -20,13 +20,6 @@ const STEPS = [
     icon: LineChart,
     body: 'We watch what happens, tune what is not working, and keep the leaks closed as your volume grows.',
   },
-];
-
-const VOICE = [
-  { icon: PhoneCall, title: 'Answers every call', body: '100% of calls answered in under a second. Day, night, weekends and storm surges. No voicemail, no hold music.' },
-  { icon: MessageSquareText, title: 'Asks the right questions', body: 'Gets the address, the problem and how urgent it is, in your company\'s voice.' },
-  { icon: CalendarCheck, title: 'Books the job', body: 'Puts the inspection or estimate on your calendar and texts the homeowner.' },
-  { icon: DatabaseZap, title: 'Updates your CRM', body: 'Every call, note and appointment lands where your team already works.' },
 ];
 
 const HowItWorks: React.FC = () => (
@@ -53,23 +46,6 @@ const HowItWorks: React.FC = () => (
         ))}
       </ol>
 
-      <div className="mt-14 rounded-2xl border border-white/12 bg-gradient-to-br from-summit-midnight-2 to-[#0E2142] p-6 sm:p-9">
-        <h3 className="font-display text-2xl font-bold">What Voice AI does on your phones</h3>
-        <p className="mt-2 max-w-[640px] text-white/75">
-          Voice AI is the part of the system your callers hear. It is built to sound like a good office manager, not a menu.
-        </p>
-        <ul className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {VOICE.map(({ icon: Icon, title, body }) => (
-            <li key={title}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-summit-cyan/15 text-summit-cyan">
-                <Icon size={20} aria-hidden="true" />
-              </span>
-              <h4 className="mt-3 font-display text-base font-bold">{title}</h4>
-              <p className="mt-1 text-[14.5px] leading-relaxed text-white/70">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   </section>
 );

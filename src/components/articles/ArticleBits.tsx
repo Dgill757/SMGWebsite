@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import { BOOKING_LINKS, COMPANY } from '@/data/company';
-import type { Article } from '@/data/articles';
-import { categoryFor, formatArticleDate, readingTime } from '@/data/articleCategories';
+import { categoryFor, type ArticleLite, formatArticleDate, readingTime } from '@/data/articleCategories';
 
 /** Inline call to action, used mid-article and at the end. No price, no promise, just the two actions. */
 export const InlineCTA: React.FC<{ variant?: 'mid' | 'end'; bookHref?: string }> = ({ variant = 'mid', bookHref = BOOKING_LINKS.book }) => {
@@ -47,24 +46,49 @@ export const InlineCTA: React.FC<{ variant?: 'mid' | 'end'; bookHref?: string }>
   );
 };
 
+const COVERS = [
+  'from-[#0B1426] via-[#12306b] to-[#0066FF]',
+  'from-[#0B1426] via-[#0e3a5c] to-[#00B8D4]',
+  'from-[#101C33] via-[#1539E8] to-[#00D9F5]',
+  'from-[#0B1426] via-[#1b2a52] to-[#4F6BED]',
+];
+
+/** Deterministic brand gradient per article, so every card has a cover without needing an image file. */
+export const coverFor = (slug: string): string => {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return COVERS[h % COVERS.length];
+};
+
+/** A small ridge line on a gradient. Decorative only. */
+export const ArticleCover: React.FC<{ slug: string; category: string; className?: string }> = ({ slug, category, className = 'h-32' }) => (
+  <div aria-hidden="true" className={`relative overflow-hidden bg-gradient-to-br ${coverFor(slug)} ${className}`}>
+    <svg viewBox="0 0 400 120" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-3/5 w-full">
+      <path d="M0 120 L0 84 L60 52 L110 76 L170 28 L230 70 L280 44 L340 80 L400 56 L400 120 Z" fill="rgba(255,255,255,0.10)" />
+      <path d="M0 120 L0 100 L80 78 L140 96 L210 62 L290 92 L360 74 L400 90 L400 120 Z" fill="rgba(255,255,255,0.08)" />
+    </svg>
+    <span className="absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">{category}</span>
+  </div>
+);
+
 /** One consistent article card, used on the listing and in "Keep reading". */
-export const ArticleCard: React.FC<{ article: Article }> = ({ article }) => (
+export const ArticleCard: React.FC<{ article: ArticleLite }> = ({ article }) => (
   <Link
     to={`/articles/${article.slug}`}
-    className="group flex h-full flex-col rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
+    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-summit-line bg-white shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
   >
-    <span className="inline-flex w-fit rounded-full bg-summit-blue/10 px-3 py-1 font-display text-[11.5px] font-bold uppercase tracking-[0.1em] text-summit-blue">
-      {categoryFor(article)}
-    </span>
-    <h3 className="mt-4 font-display text-[19px] font-extrabold leading-snug tracking-tight text-summit-ink transition-colors group-hover:text-summit-blue">
-      {article.title}
-    </h3>
-    <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-summit-slate">{article.excerpt}</p>
-    <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] text-summit-slate">
-      <span className="tabular-nums">
-        {formatArticleDate(article.published_at)} &middot; {readingTime(article)} min read
-      </span>
-      <ArrowRight size={16} className="shrink-0 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
+    <ArticleCover slug={article.slug} category={categoryFor(article)} />
+    <div className="flex flex-1 flex-col p-6">
+      <h3 className="font-display text-[19px] font-extrabold leading-snug tracking-tight text-summit-ink transition-colors group-hover:text-summit-blue">
+        {article.title}
+      </h3>
+      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-summit-slate">{article.excerpt}</p>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] text-summit-slate">
+        <span className="tabular-nums">
+          {formatArticleDate(article.published_at)} &middot; {readingTime(article)} min read
+        </span>
+        <ArrowRight size={16} className="shrink-0 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </div>
     </div>
   </Link>
 );

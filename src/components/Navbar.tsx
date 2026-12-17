@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { COMPANY, BOOKING_LINKS } from '@/data/company';
@@ -16,11 +16,12 @@ const NAV_LINKS = [
 const MORE_LINKS = [
   { label: 'What we build', to: '/what-we-build' },
   { label: 'Hear it live', to: '/voice-demos' },
+  { label: 'For roofers', to: '/industries/roofing' },
 ];
 
 const REVENUE_RECOVERY_URL = 'https://revenuerecovery.summitvoiceai.com';
 
-const linkBase = 'whitespace-nowrap rounded-md px-2.5 py-2 text-[14px] font-medium transition-colors xl:px-3 xl:text-[15px]';
+const linkBase = 'whitespace-nowrap rounded-md px-2.5 py-2.5 text-[14px] font-medium transition-colors xl:px-3 xl:text-[15px]';
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -39,8 +40,62 @@ const Navbar: React.FC = () => {
     setMenuOpen(false);
   }, [location.pathname]);
 
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Mobile menu behaves like a dialog: scroll lock, Escape closes, Tab stays inside, focus returns to the button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const close = (restoreFocus: boolean) => {
+      setMenuOpen(false);
+      if (restoreFocus) toggleRef.current?.focus();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const nodes = headerRef.current?.querySelectorAll<HTMLElement>(
+        '#mobile-menu a[href], #mobile-menu button:not([disabled]), button[aria-controls="mobile-menu"]',
+      );
+      if (!nodes || !nodes.length) return;
+      // Visual order: the toggle button sits above the menu in the page, so put it first.
+      const list = Array.from(nodes).sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !headerRef.current?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !headerRef.current?.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) close(false);
+    };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    // move focus to the first menu item so keyboard and screen reader users land inside
+    const firstItem = menuRef.current?.querySelector<HTMLElement>('a[href]');
+    firstItem?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [menuOpen]);
+
   return (
     <header
+      ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid ? 'border-b border-white/10 bg-summit-midnight/95 backdrop-blur' : 'bg-transparent'
       }`}
@@ -73,7 +128,7 @@ const Navbar: React.FC = () => {
           <SoundToggle className="hidden xl:inline-flex" />
           <a
             href={COMPANY.phoneHref}
-            className="hidden items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 md:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 md:inline-flex"
             aria-label={`Call ${COMPANY.phone}`}
           >
             <Phone size={16} className="text-summit-cyan" aria-hidden="true" />
@@ -81,7 +136,7 @@ const Navbar: React.FC = () => {
           </a>
           <a
             href={BOOKING_LINKS.book}
-            className="hidden items-center whitespace-nowrap rounded-lg bg-summit-blue px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0058dd] md:inline-flex"
+            className="hidden min-h-[44px] items-center whitespace-nowrap rounded-lg bg-summit-blue px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0058dd] md:inline-flex"
           >
             Book a<span className="hidden xl:inline">&nbsp;30 minute</span>&nbsp;call
           </a>
@@ -93,6 +148,7 @@ const Navbar: React.FC = () => {
             <Phone size={16} aria-hidden="true" /> Call
           </a>
           <button
+            ref={toggleRef}
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/10 lg:hidden"
             onClick={() => setMenuOpen((v) => !v)}
@@ -106,10 +162,10 @@ const Navbar: React.FC = () => {
       </nav>
 
       {menuOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-summit-midnight lg:hidden">
+        <div id="mobile-menu" ref={menuRef} className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-summit-midnight lg:hidden">
           <div className="mx-auto flex max-w-[1280px] flex-col px-5 py-3 sm:px-6">
             {[...NAV_LINKS, ...MORE_LINKS].map(({ label, to }) => (
-              <Link key={to} to={to} className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
                 {label}
               </Link>
             ))}

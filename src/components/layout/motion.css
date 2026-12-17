@@ -46,3 +46,8 @@
 @media (prefers-reduced-motion: reduce) {
   .sv-journey-in-r, .sv-journey-in-l { animation: none; }
 }
+
+/* Phone ring pulse on the first step of the call sequence. */
+@keyframes sv-ring { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+.sv-ring { animation: sv-ring 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sv-ring { animation: none; opacity: 0; } }

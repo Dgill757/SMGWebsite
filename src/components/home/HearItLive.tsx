@@ -8,15 +8,20 @@ import { Transcript, VoiceBars, useSampleCall } from '@/components/home/CallDemo
 // Voice widget key for the in-browser demo call. The loader script lives in index.html.
 const WIDGET_KEY = '8ba094ef-bcf2-4aec-bcef-ee65c95b0492';
 
-type BrowserCallState = 'idle' | 'active' | 'unavailable';
+type BrowserCallState = 'idle' | 'connecting' | 'active' | 'unavailable';
 
 /** Starts and stops the in-browser demo call through the hidden voice widget. */
 function useBrowserCall() {
   const [state, setState] = useState<BrowserCallState>('idle');
   const activeRef = useRef(false);
+  const pollRef = useRef<number | undefined>(undefined);
+  const mountedRef = useRef(true);
+
+  const findButton = () => document.querySelector('.wcw-state-container') as HTMLElement | null;
 
   // The widget library loads async. Scan for the hidden widget until it is ready.
   useEffect(() => {
+    mountedRef.current = true;
     let tries = 0;
     const id = window.setInterval(() => {
       tries += 1;
@@ -27,19 +32,46 @@ function useBrowserCall() {
         window.clearInterval(id);
       }
     }, 500);
-    return () => window.clearInterval(id);
+    return () => {
+      mountedRef.current = false;
+      window.clearInterval(id);
+      window.clearInterval(pollRef.current);
+      // Hang up if the visitor navigates away mid call.
+      if (activeRef.current) {
+        activeRef.current = false;
+        findButton()?.click();
+      }
+    };
   }, []);
 
   const toggle = useCallback(() => {
-    const el = document.querySelector('.wcw-state-container') as HTMLElement | null;
-    if (!el) {
-      setState('unavailable');
+    if (state === 'connecting') return;
+    const hangUp = activeRef.current;
+    const press = (el: HTMLElement) => {
+      el.click();
+      activeRef.current = !hangUp;
+      if (mountedRef.current) setState(hangUp ? 'idle' : 'active');
+    };
+    const el = findButton();
+    if (el) {
+      press(el);
       return;
     }
-    el.click();
-    activeRef.current = !activeRef.current;
-    setState(activeRef.current ? 'active' : 'idle');
-  }, []);
+    // Not ready yet: wait up to 10 seconds, then say so instead of pretending.
+    setState('connecting');
+    const started = Date.now();
+    window.clearInterval(pollRef.current);
+    pollRef.current = window.setInterval(() => {
+      const found = findButton();
+      if (found) {
+        window.clearInterval(pollRef.current);
+        press(found);
+      } else if (Date.now() - started > 10000) {
+        window.clearInterval(pollRef.current);
+        if (mountedRef.current) setState('unavailable');
+      }
+    }, 250);
+  }, [state]);
 
   return { state, toggle };
 }
@@ -75,14 +107,15 @@ const HearItLive: React.FC<{ tone?: 'platinum' | 'white'; showCta?: boolean }> =
               type="button"
               onClick={toggle}
               aria-pressed={state === 'active'}
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-summit-blue px-4 py-2.5 text-sm font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white"
+              disabled={state === 'connecting'}
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-summit-blue px-4 py-2.5 text-sm font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white disabled:opacity-60"
             >
               {state === 'active' ? <MicOff size={16} aria-hidden="true" /> : <Mic size={16} aria-hidden="true" />}
-              {state === 'active' ? 'End browser call' : 'Or talk to it from your browser'}
+              {state === 'active' ? 'End browser call' : state === 'connecting' ? 'Connecting...' : 'Or talk to it from your browser'}
             </button>
             <span className="text-sm text-summit-slate" aria-live="polite">
               {state === 'unavailable'
-                ? `Browser calling is not available right now. Please call ${COMPANY.phone}.`
+                ? `Demo unavailable, call ${COMPANY.phone}`
                 : 'Uses your microphone. Nothing to download.'}
             </span>
           </div>

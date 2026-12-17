@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useRef, useCallback, forwardRef } from "react";
 
-type OrbState = "idle" | "listening" | "speaking";
+type OrbState = "idle" | "connecting" | "unavailable" | "listening" | "speaking";
 
 interface OrbitItem {
   id: string;
@@ -76,8 +76,8 @@ const getOrbits = (scale: number): OrbitItem[] => [
   },
 ];
 
-function SiriOrb({ state, size = 110 }: { state: OrbState; size?: number }) {
-  const colors: Record<OrbState, { c1: string; c2: string; c3: string }> = {
+function SiriOrb({ state, size = 110 }: { state: "idle" | "listening" | "speaking"; size?: number }) {
+  const colors: Record<"idle" | "listening" | "speaking", { c1: string; c2: string; c3: string }> = {
     idle: { c1: "oklch(72% 0.18 200)", c2: "oklch(68% 0.22 260)", c3: "oklch(74% 0.20 230)" },
     listening: { c1: "oklch(78% 0.24 180)", c2: "oklch(72% 0.28 200)", c3: "oklch(70% 0.20 160)" },
     speaking: { c1: "oklch(78% 0.22 320)", c2: "oklch(72% 0.25 350)", c3: "oklch(68% 0.28 280)" },
@@ -151,7 +151,9 @@ function SiriOrb({ state, size = 110 }: { state: OrbState; size?: number }) {
 
 function StateIndicator({ state }: { state: OrbState }) {
   const config = {
-    idle: { label: "CLICK TO TALK · AVA IS READY", color: "#22D3EE", dot: "#22D3EE" },
+    idle: { label: "CLICK TO TALK", color: "#22D3EE", dot: "#22D3EE" },
+    connecting: { label: "CONNECTING...", color: "#FBBF24", dot: "#FBBF24" },
+    unavailable: { label: "DEMO UNAVAILABLE, CALL (240) 474-0668", color: "#FCA5A5", dot: "#FCA5A5" },
     listening: { label: "LISTENING...", color: "#34D399", dot: "#34D399" },
     speaking: { label: "AVA IS SPEAKING...", color: "#C084FC", dot: "#C084FC" },
   };
@@ -165,6 +167,8 @@ function StateIndicator({ state }: { state: OrbState }) {
         justifyContent: "center",
         gap: 7,
         marginTop: 16,
+        flexWrap: "wrap",
+        textAlign: "center",
         fontSize: 13,
         letterSpacing: "0.18em",
         fontFamily: "monospace",
@@ -178,7 +182,7 @@ function StateIndicator({ state }: { state: OrbState }) {
           borderRadius: "50%",
           background: dot,
           boxShadow: `0 0 8px ${dot}, 0 0 16px ${dot}60`,
-          animation: state !== "idle"
+          animation: state !== "idle" && state !== "unavailable"
               ? "summit-dot-blink 0.9s ease-in-out infinite"
               : "summit-dot-pulse 3s ease-in-out infinite",
           flexShrink: 0}}
@@ -367,62 +371,94 @@ export default function SummitWidget() {
     };
   }, []);
 
-  const handleOrbClick = useCallback(() => {
-    // Find the ONE clickable element, confirmed by DOM inspection
-    // wcw-state-container is the single interactive div Thinkrr uses
-    const stateContainer = document.querySelector(
-      '.wcw-state-container'
-    ) as HTMLElement | null;
+  const pollRef = useRef<number | undefined>(undefined);
+  const mountedRef = useRef(true);
 
-    if (!stateContainer) {
-      console.warn("Thinkrr state container not found");
+  const findContainer = () => document.querySelector('.wcw-state-container') as HTMLElement | null;
+
+  const press = useCallback((el: HTMLElement) => {
+    // Single precise click, no duplicates, no extra methods
+    el.click();
+    isWidgetActiveRef.current = !isWidgetActiveRef.current;
+    if (mountedRef.current) setOrbState(isWidgetActiveRef.current ? 'listening' : 'idle');
+  }, []);
+
+  const handleOrbClick = useCallback(() => {
+    if (orbState === 'connecting') return;
+    const el = findContainer();
+    if (el) {
+      press(el);
       return;
     }
+    // The voice widget script loads async. Wait up to 10 seconds, then say it is unavailable.
+    setOrbState('connecting');
+    const started = Date.now();
+    window.clearInterval(pollRef.current);
+    pollRef.current = window.setInterval(() => {
+      const found = findContainer();
+      if (found) {
+        window.clearInterval(pollRef.current);
+        press(found);
+      } else if (Date.now() - started > 10000) {
+        window.clearInterval(pollRef.current);
+        if (mountedRef.current) setOrbState('unavailable');
+      }
+    }, 250);
+  }, [orbState, press]);
 
-    // Single precise click, no duplicates, no extra methods
-    stateContainer.click();
-
-    // Toggle our visual state based on tracked active state
-    isWidgetActiveRef.current = !isWidgetActiveRef.current;
-    setOrbState(isWidgetActiveRef.current ? 'listening' : 'idle');
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      window.clearInterval(pollRef.current);
+      // Hang up if the visitor leaves the page mid call.
+      if (isWidgetActiveRef.current) {
+        isWidgetActiveRef.current = false;
+        findContainer()?.click();
+      }
+    };
   }, []);
 
   useEffect(() => {
-    // Listen for Thinkrr ending the call naturally
-    // Their widget fires a click on wcw-state-container to toggle off
-    // We observe class changes on the container to detect state
-    const stateContainer = document.querySelector('.wcw-state-container');
-    if (!stateContainer) return;
-
-    const observer = new MutationObserver(() => {
-      // When wcw-loading disappears and wcw-quiet reappears,
-      // the call has ended
-      const loadingEl = stateContainer.querySelector('.wcw-loading') as HTMLElement | null;
-      const agentEl = stateContainer.querySelector('.wcw-agent-talking') as HTMLElement | null;
-
-      const isIdle =
-        loadingEl?.style.display === 'none' &&
-        agentEl?.style.display === 'none';
-
-      if (isIdle && isWidgetActiveRef.current) {
-        // Widget returned to idle, sync our state
-        isWidgetActiveRef.current = false;
-        setOrbState('idle');
-      } else if (!isIdle && !isWidgetActiveRef.current) {
-        // Widget became active
-        isWidgetActiveRef.current = true;
-        setOrbState('listening');
-      }
-    });
-
-    observer.observe(stateContainer, {
-      attributes: true,
-      childList: true,
-      subtree: true,
-      attributeFilter: ['style', 'class']
-    });
-
-    return () => observer.disconnect();
+    // Listen for Thinkrr ending the call naturally.
+    // Their widget toggles state on wcw-state-container, so observe it. It may not exist yet, so look for up to 10 s.
+    let observer: MutationObserver | null = null;
+    const attach = (stateContainer: Element) => {
+      observer = new MutationObserver(() => {
+        const loadingEl = stateContainer.querySelector('.wcw-loading') as HTMLElement | null;
+        const agentEl = stateContainer.querySelector('.wcw-agent-talking') as HTMLElement | null;
+        const isIdle = loadingEl?.style.display === 'none' && agentEl?.style.display === 'none';
+        if (isIdle && isWidgetActiveRef.current) {
+          isWidgetActiveRef.current = false;
+          setOrbState('idle');
+        } else if (!isIdle && !isWidgetActiveRef.current) {
+          isWidgetActiveRef.current = true;
+          setOrbState('listening');
+        }
+      });
+      observer.observe(stateContainer, { attributes: true, childList: true, subtree: true, attributeFilter: ['style', 'class'] });
+    };
+    const first = document.querySelector('.wcw-state-container');
+    let timer: number | undefined;
+    if (first) {
+      attach(first);
+    } else {
+      let tries = 0;
+      timer = window.setInterval(() => {
+        tries += 1;
+        const el = document.querySelector('.wcw-state-container');
+        if (el) {
+          window.clearInterval(timer);
+          attach(el);
+        } else if (tries > 20) {
+          window.clearInterval(timer);
+        }
+      }, 500);
+    }
+    return () => {
+      window.clearInterval(timer);
+      observer?.disconnect();
+    };
   }, []);
 
   const orbits = getOrbits(scale);
@@ -439,7 +475,15 @@ export default function SummitWidget() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center"}}>
-      <div
+      <button
+        type="button"
+        aria-pressed={orbState === "listening" || orbState === "speaking"}
+        aria-label={
+          orbState === "listening" || orbState === "speaking"
+            ? "End the Summit Voice AI demo call"
+            : "Talk to the Summit Voice AI receptionist demo with your microphone"
+        }
+        onClick={handleOrbClick}
         style={{
           position: "relative",
           width: containerSize,
@@ -448,8 +492,12 @@ export default function SummitWidget() {
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
+          background: "transparent",
+          border: 0,
+          padding: 0,
+          color: "inherit",
+          borderRadius: "50%",
           transform: "translateZ(0)"}}
-        onClick={handleOrbClick}
       >
         <OrbitRing radius={115 * scale} color="#06B6D4" />
         <OrbitRing radius={190 * scale} color="#0066FF" />
@@ -491,7 +539,7 @@ export default function SummitWidget() {
         ))}
 
         <div style={{ position: "relative", zIndex: 20, pointerEvents: "none"}}>
-          <SiriOrb state={orbState} size={orbSize} />
+          <SiriOrb state={orbState === "connecting" || orbState === "unavailable" ? "idle" : orbState} size={orbSize} />
           <div
             style={{
               position: "absolute",
@@ -529,21 +577,13 @@ export default function SummitWidget() {
           </div>
         </div>
 
-        <div
-          style={{
-            position: "absolute",
-            bottom: Math.round(containerSize * 0.11),
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 25,
-            pointerEvents: "none",
-            whiteSpace: "nowrap"}}
-        >
-          <StateIndicator state={orbState} />
-        </div>
+      </button>
+
+      <div role="status" aria-live="polite" style={{ marginTop: -6 * scale, marginBottom: 14 * scale, padding: "0 12px", maxWidth: "100%" }}>
+        <StateIndicator state={orbState} />
       </div>
 
-      <div style={{ textAlign: "center", marginTop: -8 * scale, padding: "0 16px", maxWidth: "100%"}}>
+      <div style={{ textAlign: "center", marginTop: 0, padding: "0 16px", maxWidth: "100%"}}>
         <div
           style={{
             fontSize: Math.max(9, Math.round(11 * scale)),

@@ -4,7 +4,8 @@ import SceneLayer from '@/components/three/SceneLayer';
 import StaticSummit from '@/components/three/StaticSummit';
 import type { SceneParams } from '@/components/three/SummitScene';
 import { Section } from '@/components/layout/Section';
-import { getJourney } from '@/lib/journey';
+import { MAKE_WEBHOOK_URL, getJourney, journeySummary } from '@/lib/journey';
+import { prefersReducedMotion } from '@/lib/capability';
 
 /**
  * Missed call revenue calculator, as a short customer journey.
@@ -13,22 +14,38 @@ import { getJourney } from '@/lib/journey';
  * Pricing is not part of the math. Results depend on call volume, offer and follow-up speed.
  */
 
-function useInView(ref: React.RefObject<Element>, threshold = 0.1) {
-  const [inView, setInView] = useState(false);
+/** Eases a number toward its target. Reduced motion jumps straight there. */
+function useTween(target: number, ms = 750) {
+  const [v, setV] = useState(target);
+  const cur = useRef(target);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setInView(true);
-        obs.disconnect();
-      }
-    }, { threshold });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [ref, threshold]);
-  return inView;
+    if (prefersReducedMotion() || Math.abs(target - cur.current) < 1e-6) {
+      cur.current = target;
+      setV(target);
+      return;
+    }
+    const from = cur.current;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const u = Math.min(1, (now - t0) / ms);
+      cur.current = from + (target - from) * (1 - Math.pow(1 - u, 3));
+      setV(cur.current);
+      if (u < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return v;
 }
+
+/** Only this small component re-renders while a number counts up. */
+const CountUp: React.FC<{ value: number; format: (v: number) => string }> = ({ value, format }) => <>{format(useTween(value))}</>;
+
+/** The poster fallback for the mountain: the leaks, the trail and the summit marker ease to their new place. */
+const TweenedPoster: React.FC<{ leak: number; fill: number; peak: number }> = ({ leak, fill, peak }) => (
+  <StaticSummit leak={useTween(leak, 650)} fill={useTween(fill, 650)} peak={useTween(peak, 900)} labels={false} className="absolute inset-0 h-full w-full" />
+);
 
 interface SliderProps {
   label: string;
@@ -45,8 +62,8 @@ const Slider: React.FC<SliderProps> = ({ label, value, min, max, step, format, o
   const id = useId();
   const pct = ((value - min) / (max - min)) * 100;
   return (
-    <div className="mb-7">
-      <div className="mb-2 flex items-baseline justify-between gap-4">
+    <div className="mb-5 lg:mb-4">
+      <div className="mb-1.5 flex items-baseline justify-between gap-4">
         <label htmlFor={id} className="text-[15px] font-semibold text-summit-ink">
           {label}
         </label>
@@ -90,7 +107,6 @@ const peakFor = (yearly: number) => {
 
 const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; compact?: boolean }> = ({ id = 'calculator', headingLevel = 'h2', compact = false }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionRef as React.RefObject<Element>);
   const [step, setStep] = useState(0);
 
   // Step 1: your phones (per day, because nobody knows their monthly call volume)
@@ -102,6 +118,8 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
   const [avgJobValue, setAvgJobValue] = useState(9500);
   const [closeRate, setCloseRate] = useState(40);
   const [staffCost, setStaffCost] = useState(0);
+  // Step 3 (optional refine). 100% is Dan's math: every missed call is a real job lead. Owners can make it more conservative.
+  const [realPct, setRealPct] = useState(100);
   // Step 4
   const [recoverPct, setRecoverPct] = useState(10);
 
@@ -110,7 +128,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
   const missedPerYear = missed * 365;
   const missedPerMonth = Math.round(missedPerYear / 12);
   const missedPerWeek = missed * 7;
-  const perYear = missedPerYear * (closeRate / 100) * avgJobValue;
+  const perYear = missedPerYear * (realPct / 100) * (closeRate / 100) * avgJobValue;
   const perMonth = perYear / 12;
   const perWeek = perYear / 52;
   const recoveredMonthly = perMonth * (recoverPct / 100);
@@ -130,24 +148,83 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
   const last = STEPS.length - 1;
   const H = headingLevel;
 
+  // After Back, Next or a step tab, focus moves to the new step's heading so keyboard and screen reader users land on it.
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const navigated = useRef(false);
+  const go = (n: number | ((s: number) => number)) => {
+    navigated.current = true;
+    setStep(n);
+  };
+  useEffect(() => {
+    if (navigated.current) headRef.current?.focus({ preventScroll: true });
+  }, [step]);
+
+  // One polite announcement of the final numbers, after they settle. Nothing else on the page is a live region.
+  const [announce, setAnnounce] = useState('');
+  useEffect(() => {
+    if (step < 2) { setAnnounce(''); return; }
+    const t = window.setTimeout(
+      () => setAnnounce(`About ${fmt$(perYear)} a year in missed call revenue. Winning back ${recoverPct} percent is about ${fmt$(recoveredYearly)} a year.`),
+      1000,
+    );
+    return () => window.clearTimeout(t);
+  }, [step, perYear, recoverPct, recoveredYearly]);
+
+  // Soft capture: nothing is sent unless the visitor presses the button.
+  const [em, setEm] = useState({ name: '', email: '' });
+  const [emStatus, setEmStatus] = useState<'idle' | 'loading' | 'sent' | 'error'>('idle');
+  const sendNumbers = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!em.email.trim()) return;
+    setEmStatus('loading');
+    const ctrl = new AbortController();
+    const t = window.setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const j = getJourney();
+      const res = await fetch(MAKE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          name: em.name,
+          email: em.email,
+          phone: j.phone ?? '',
+          message: `Calculator numbers. ${fmtNum(missed)} missed calls a day of ${fmtNum(callsPerDay)}, ${fmt$(avgJobValue)} average job, ${closeRate}% close rate${
+            realPct < 100 ? `, ${realPct}% of missed calls counted as real jobs` : ''
+          }. About ${fmt$(perMonth)} a month, ${fmt$(perYear)} a year missed. At ${recoverPct}% recovered: ${fmt$(recoveredMonthly)} a month, ${fmt$(recoveredYearly)} a year.${
+            j.trade ? ` ${journeySummary(j)}.` : ''
+          }`,
+          source: 'calculator-email',
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setEmStatus('sent');
+    } catch {
+      setEmStatus('error');
+    } finally {
+      window.clearTimeout(t);
+    }
+  };
+
   return (
     <div id={id} ref={sectionRef} className="scroll-mt-20">
-      <div className={`max-w-[760px] transition-all duration-700 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+      <div className="max-w-[760px]">
         <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">Free missed call calculator</p>
         <H id={`${id}-heading`} className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-tight text-summit-ink sm:text-[38px] lg:text-[44px]">
           What are your missed calls costing you?
         </H>
-        <p className="mt-4 text-[17px] leading-relaxed text-summit-slate sm:text-lg">
+        <p className="mt-3 text-[17px] leading-relaxed text-summit-slate">
           Four quick steps, your own numbers. Watch the leaks open in the mountain, then see how high the summit climbs when you win some of it back.
         </p>
       </div>
 
-      <ol className="mt-8 grid max-w-[760px] grid-cols-4 gap-2" aria-label="Calculator steps">
+      <ol className="mt-5 grid max-w-[760px] grid-cols-4 gap-2" aria-label="Calculator steps">
         {STEPS.map((s, i) => (
           <li key={s}>
             <button
               type="button"
-              onClick={() => setStep(i)}
+              onClick={() => go(i)}
               aria-current={i === step ? 'step' : undefined}
               className={`w-full rounded-xl border px-1.5 py-2.5 text-center font-display text-[12.5px] font-bold transition-colors sm:text-sm ${
                 i === step ? 'border-summit-blue bg-summit-blue text-white' : i < step ? 'border-summit-blue/30 bg-white text-summit-blue' : 'border-summit-line bg-white text-summit-slate'
@@ -160,13 +237,13 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
         ))}
       </ol>
 
-      <div className="mt-6 grid items-stretch gap-5 lg:grid-cols-[1fr_1fr]">
-        {/* Left: the current step */}
-        <div className="flex flex-col rounded-3xl border border-summit-line bg-white p-6 shadow-[0_16px_50px_rgba(11,20,38,0.07)] sm:p-8">
+      <div className="mt-4 grid items-start gap-5 lg:grid-cols-[1fr_1fr]">
+        {/* Left: the current step (compact on desktop so the result tile stays above the fold) */}
+        <div className="flex flex-col rounded-3xl border border-summit-line bg-white p-5 shadow-[0_16px_50px_rgba(11,20,38,0.07)] sm:p-7 lg:p-6">
           {step === 0 && (
             <>
-              <h3 className="font-display text-xl font-bold">Step 1. Tell us about your phones.</h3>
-              <p className="mb-6 mt-1 text-[15px] text-summit-slate">On an average day, how many calls does your company get, and how many do you or your team miss?</p>
+              <h3 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">Step 1. Tell us about your phones.</h3>
+              <p className="mb-5 mt-1 text-[15px] text-summit-slate">On an average day, how many calls does your company get, and how many do you or your team miss?</p>
               <Slider label="Calls your company gets in a day" value={callsPerDay} min={1} max={60} step={1} format={fmtNum} onChange={(v) => { setCallsPerDay(v); if (missedPerDay > v) setMissedPerDay(v); }} />
               <Slider label="Calls you or your team miss in a day" value={missed} min={0} max={Math.max(1, callsPerDay)} step={1} format={fmtNum} onChange={setMissedPerDay} hint="Most roofers say 3 to 5" />
               <div className="mt-auto rounded-2xl border border-summit-blue/20 bg-summit-blue/5 p-5">
@@ -181,8 +258,8 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
 
           {step === 1 && (
             <>
-              <h3 className="font-display text-xl font-bold">Step 2. Tell us about your jobs.</h3>
-              <p className="mb-6 mt-1 text-[15px] text-summit-slate">The roofing average is about $9,500 a job. Set your own.</p>
+              <h3 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">Step 2. Tell us about your jobs.</h3>
+              <p className="mb-5 mt-1 text-[15px] text-summit-slate">The roofing average is about $9,500 a job. Set your own.</p>
               <Slider label="Average job value" value={avgJobValue} min={500} max={30000} step={250} format={fmt$} onChange={setAvgJobValue} hint="Roofing average: $9,500" />
               <Slider label="Lead-to-client close rate" value={closeRate} min={5} max={80} step={5} format={fmtPct} onChange={setCloseRate} />
               <Slider label="Monthly receptionist or office staff cost" value={staffCost} min={0} max={15000} step={250} format={fmt$} onChange={setStaffCost} hint="Optional" />
@@ -191,7 +268,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
 
           {step === 2 && (
             <>
-              <h3 className="font-display text-xl font-bold">Step 3. Here are your numbers.</h3>
+              <h3 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">Step 3. Here are your numbers.</h3>
               <p className="mt-4 text-[17px] leading-[1.7] text-summit-ink">
                 Based on your numbers, you are missing{' '}
                 <strong className="text-summit-blue">{fmtNum(missedPerWeek)} calls a week</strong>,{' '}
@@ -204,6 +281,19 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
                 <strong className="text-[#B45309]">{fmt$(perMonth)} a month</strong> and{' '}
                 <strong className="text-[#B45309]">{fmt$(perYear)} a year</strong> walking out the door.
               </p>
+              <div className="mt-5 rounded-2xl border border-summit-line bg-summit-platinum p-4">
+                <Slider
+                  label="Refine: about what share of your missed calls are real jobs?"
+                  value={realPct}
+                  min={20}
+                  max={100}
+                  step={5}
+                  format={fmtPct}
+                  onChange={setRealPct}
+                  hint={realPct === 100 ? 'Default: count every missed call' : 'Conservative: fewer calls counted'}
+                />
+                <p className="-mt-2 text-[13px] leading-snug text-summit-slate">Spam, wrong numbers and existing customers are not new jobs. Lower this for a more conservative number. Optional.</p>
+              </div>
               <p className="mt-4 text-[15px] leading-relaxed text-summit-slate">
                 And that is likely on the low end. It does not count the follow-up you did not get to, the estimates that went cold or the reviews you never asked for.
               </p>
@@ -212,7 +302,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
 
           {step === 3 && (
             <>
-              <h3 className="font-display text-xl font-bold">Step 4. What would getting some of it back mean?</h3>
+              <h3 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">Step 4. What would getting some of it back mean?</h3>
               <div className="mt-5">
                 <Slider label="Share of that revenue we help you win back" value={recoverPct} min={5} max={50} step={5} format={fmtPct} onChange={setRecoverPct} hint="Start small. 10% is the default" />
               </div>
@@ -232,10 +322,10 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
             </>
           )}
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-summit-line pt-5">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-summit-line pt-4">
             <button
               type="button"
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              onClick={() => go((s) => Math.max(0, s - 1))}
               disabled={step === 0}
               className="rounded-xl border-2 border-summit-line px-5 py-3 font-display text-[15px] font-bold text-summit-ink transition-colors hover:border-summit-blue hover:text-summit-blue disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -244,7 +334,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
             {step < last ? (
               <button
                 type="button"
-                onClick={() => setStep((s) => Math.min(last, s + 1))}
+                onClick={() => go((s) => Math.min(last, s + 1))}
                 className="rounded-xl bg-summit-blue px-6 py-3 font-display text-[15px] font-bold text-white transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
               >
                 {step === 1 ? 'Show my numbers' : 'Next'}
@@ -260,56 +350,110 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
           </div>
         </div>
 
-        {/* Right: your mountain. It moves with your numbers. */}
-        <div className="flex flex-col gap-4">
-          <div className="relative overflow-hidden rounded-3xl bg-summit-midnight text-white shadow-[0_24px_60px_rgba(11,20,38,0.25)]" aria-live="polite">
-            <div className="relative h-[290px] sm:h-[340px]">
+        {/* Right: your numbers first, then your mountain. It moves with your numbers. */}
+        <div className="flex flex-col gap-3">
+          <div className="relative overflow-hidden rounded-3xl bg-summit-midnight text-white shadow-[0_24px_60px_rgba(11,20,38,0.25)]">
+            <div className="grid gap-px bg-white/10 sm:grid-cols-2">
+              <div className="bg-summit-midnight p-4 sm:p-5">
+                <p className="text-[12px] text-white/60">Walking out the door</p>
+                <p className="mt-1 font-display text-[28px] font-extrabold leading-none tracking-tight text-[#FFB347] tabular-nums sm:text-[30px]">
+                  <CountUp value={perMonth} format={fmt$} />
+                </p>
+                <p className="mt-1 text-[13px] text-white/60 tabular-nums">
+                  a month, <CountUp value={perYear} format={fmt$} /> a year
+                </p>
+              </div>
+              <div className="bg-summit-midnight p-4 sm:p-5">
+                <p className="text-[12px] text-white/60">Recovered at {recoverPct}%</p>
+                <p className="mt-1 font-display text-[28px] font-extrabold leading-none tracking-tight text-summit-cyan tabular-nums sm:text-[30px]">
+                  <CountUp value={recoveredYearly} format={fmt$} />
+                </p>
+                <p className="mt-1 text-[13px] text-white/60 tabular-nums">
+                  a year, <CountUp value={recoveredMonthly} format={fmt$} /> a month
+                </p>
+              </div>
+            </div>
+            <div className="relative h-[230px] sm:h-[280px] lg:h-[260px]">
               <SceneLayer
                 mode="tile"
                 paramsRef={paramsRef}
                 offsetX={-0.08}
                 className="absolute inset-0"
-                fallback={<StaticSummit leak={leak} fill={fill} peak={peak} labels={false} className="absolute inset-0 h-full w-full" />}
+                fallback={<TweenedPoster leak={leak} fill={fill} peak={peak} />}
               />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,20,38,0.35),rgba(11,20,38,0)_30%,rgba(11,20,38,0)_62%,rgba(11,20,38,0.85))]" />
-              <div className="absolute left-5 top-4">
+              <div className="absolute left-5 top-3">
                 <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-summit-cyan">Your summit</p>
-                <p className="mt-1 text-[13px] leading-snug text-white/70">
-                  Amber pits are missed calls. The peak climbs with what you win back.
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-px border-t border-white/10 bg-white/10 sm:grid-cols-2">
-              <div className="bg-summit-midnight p-5">
-                <p className="text-[12px] text-white/60">Walking out the door</p>
-                <p className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-tight text-[#FFB347]">{fmt$(perMonth)}</p>
-                <p className="mt-1 text-[13px] text-white/60">a month, {fmt$(perYear)} a year</p>
-              </div>
-              <div className="bg-summit-midnight p-5">
-                <p className="text-[12px] text-white/60">Recovered at {recoverPct}%</p>
-                <p className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-tight text-summit-cyan">{fmt$(recoveredYearly)}</p>
-                <p className="mt-1 text-[13px] text-white/60">a year, {fmt$(recoveredMonthly)} a month</p>
+                <p className="mt-1 text-[13px] leading-snug text-white/70">Amber pits are missed calls. The peak climbs with what you win back.</p>
               </div>
             </div>
             <p className="border-t border-white/10 px-5 py-3 text-[12px] leading-relaxed text-white/50">
-              {fmtNum(missedPerYear)} missed calls × {closeRate}% close × {fmt$(avgJobValue)} per job{staffCost > 0 ? `. Staff cost you could redirect: ${fmt$(staffCost)} a month.` : '.'}
+              {fmtNum(missedPerYear)} missed calls × {realPct < 100 ? `${realPct}% real jobs × ` : ''}{closeRate}% close × {fmt$(avgJobValue)} per job{staffCost > 0 ? `. Staff cost you could redirect: ${fmt$(staffCost)} a month.` : '.'}
             </p>
           </div>
+          <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announce}</p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href={BOOKING_LINKS.book}
-              className="flex-1 rounded-xl bg-summit-blue px-6 py-4 text-center font-display text-base font-bold text-white transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
+              className="flex-1 rounded-xl bg-summit-blue px-6 py-3.5 text-center font-display text-base font-bold text-white transition-colors hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
             >
               Book a 30 minute call
             </a>
             <a
               href={COMPANY.phoneHref}
-              className="flex-1 rounded-xl border-2 border-summit-blue px-6 py-[14px] text-center font-display text-base font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
+              className="flex-1 rounded-xl border-2 border-summit-blue px-6 py-[12px] text-center font-display text-base font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
             >
               Call {COMPANY.phone}
             </a>
           </div>
+
+          <details className="rounded-2xl border border-summit-line bg-white p-4">
+            <summary className="cursor-pointer font-display text-[15px] font-bold text-summit-ink">Email me my numbers</summary>
+            {emStatus === 'sent' ? (
+              <p role="status" className="mt-3 text-[15px] text-summit-ink">Thanks. We got your numbers and will email you. You can also book a time above.</p>
+            ) : (
+              <form onSubmit={sendNumbers} className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label>
+                  <span className="mb-1 block text-[13px] font-semibold text-summit-ink">Name (optional)</span>
+                  <input
+                    autoComplete="name"
+                    value={em.name}
+                    onChange={(e) => setEm({ ...em, name: e.target.value })}
+                    className="w-full rounded-xl border border-summit-line bg-white px-4 py-3 text-[16px] text-summit-ink focus:border-summit-blue focus:outline-none focus:ring-2 focus:ring-summit-blue/30"
+                  />
+                </label>
+                <label>
+                  <span className="mb-1 block text-[13px] font-semibold text-summit-ink">Email</span>
+                  <input
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={em.email}
+                    onChange={(e) => setEm({ ...em, email: e.target.value })}
+                    className="w-full rounded-xl border border-summit-line bg-white px-4 py-3 text-[16px] text-summit-ink focus:border-summit-blue focus:outline-none focus:ring-2 focus:ring-summit-blue/30"
+                  />
+                </label>
+                <p className="text-[12.5px] leading-snug text-summit-slate sm:col-span-2">
+                  Pressing the button sends your email and the numbers above to Summit Systems so we can email them back. Nothing is sent until you press it.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+                  <button
+                    type="submit"
+                    disabled={emStatus === 'loading'}
+                    className="min-h-[44px] rounded-xl bg-summit-midnight px-5 py-2.5 font-display text-[15px] font-bold text-white transition-colors hover:bg-summit-midnight-2 disabled:opacity-60"
+                  >
+                    {emStatus === 'loading' ? 'Sending' : 'Email me my numbers'}
+                  </button>
+                  {emStatus === 'error' && (
+                    <span role="alert" className="text-[13px] font-semibold text-[#B91C1C]">
+                      That did not go through. Please call {COMPANY.phone} or book a call.
+                    </span>
+                  )}
+                </div>
+              </form>
+            )}
+          </details>
         </div>
       </div>
 

@@ -19,6 +19,7 @@ const HeroSection: React.FC = () => {
             leak={0.6}
             fill={0.7}
             labels={false}
+            scrub
             className="pointer-events-none absolute bottom-0 right-0 -z-10 hidden h-[88%] w-[64%] md:block"
           />
         }
@@ -78,7 +79,7 @@ const HeroSection: React.FC = () => {
         </div>
 
         {/* Phones get the poster under the copy, not behind it */}
-        <StaticSummit leak={0.6} fill={0.7} labels={false} className="mt-8 h-auto w-full md:hidden" />
+        <StaticSummit scrub leak={0.6} fill={0.7} labels={false} className="mt-8 h-auto w-full md:hidden" />
       </div>
     </section>
   );

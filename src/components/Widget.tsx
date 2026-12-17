@@ -121,7 +121,7 @@ const Widget: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-8 text-center text-[13px] text-white/75">Powered by SummitVoiceAI · No data stored · End-to-end encrypted</p>
+        <p className="mt-8 text-center text-[13px] text-white/75">Powered by Summit Voice AI. Uses your microphone. Nothing to download.</p>
       </div>
 
       <style>{`

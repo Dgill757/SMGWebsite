@@ -48,13 +48,27 @@ const StatCell: React.FC<{ stat: (typeof STATS)[number] }> = ({ stat }) => {
 /** Props shared by the legacy sections. Pages that already end in a closing CTA can turn the inline one off. */
 interface CtaProps {
   cta?: boolean;
+  /** Six lead cards, the rest folded into a "more" list. Nothing is removed. */
+  compact?: boolean;
 }
 
-const RevenueSection: React.FC<CtaProps> = ({ cta = true }) => (
+const PRIMARY = new Set(['24/7 Availability', 'Perfect Call Handling', 'Lead Qualification', 'Seamless Scheduling', 'Database Reactivation', 'CRM + ROI Reporting']);
+
+const FeatureCard: React.FC<(typeof FEATURES)[number]> = ({ Icon, title, desc }) => (
+  <li className="group rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_12px_32px_rgba(0,102,255,0.12)]">
+    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-summit-blue/10 text-summit-blue">
+      <Icon size={22} strokeWidth={1.8} aria-hidden={true} />
+    </span>
+    <h3 className="mt-4 font-display text-[17px] font-bold leading-snug tracking-tight text-summit-ink">{title}</h3>
+    <p className="mt-2 text-[15px] leading-relaxed text-summit-slate">{desc}</p>
+  </li>
+);
+
+const RevenueSection: React.FC<CtaProps> = ({ cta = true, compact = false }) => (
   <Section id="features" tone="white" labelledBy="features-heading">
     <SectionHeader
       align="center"
-      eyebrow="Why SummitVoiceAI"
+      eyebrow="Why Summit Voice AI"
       id="features-heading"
       title={
         <>
@@ -72,20 +86,22 @@ const RevenueSection: React.FC<CtaProps> = ({ cta = true }) => (
       </div>
     </div>
 
-    <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4 lg:gap-5">
-      {FEATURES.map(({ Icon, title, desc }) => (
-        <li
-          key={title}
-          className="group rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_12px_32px_rgba(0,102,255,0.12)]"
-        >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-summit-blue/10 text-summit-blue">
-            <Icon size={22} strokeWidth={1.8} aria-hidden={true} />
-          </span>
-          <h3 className="mt-4 font-display text-[17px] font-bold leading-snug tracking-tight text-summit-ink">{title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-summit-slate">{desc}</p>
-        </li>
+    <ul className={`mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 lg:gap-5 ${compact ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+      {FEATURES.filter((f) => !compact || PRIMARY.has(f.title)).map((f) => (
+        <FeatureCard key={f.title} {...f} />
       ))}
     </ul>
+
+    {compact && (
+      <details className="group mt-6 rounded-2xl border border-summit-line bg-summit-platinum p-5 open:bg-white">
+        <summary className="cursor-pointer font-display text-[16px] font-bold text-summit-ink">More of what is included</summary>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {FEATURES.filter((f) => !PRIMARY.has(f.title)).map((f) => (
+            <FeatureCard key={f.title} {...f} />
+          ))}
+        </ul>
+      </details>
+    )}
 
     {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
   </Section>

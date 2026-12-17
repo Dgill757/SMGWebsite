@@ -3,6 +3,7 @@ import { SEO, getBreadcrumbSchema } from '@/lib/seo';
 import PageHero from '@/components/layout/PageHero';
 import { PageCTA } from '@/components/layout/Section';
 import HomeAlertBar from '@/components/home/HomeAlertBar';
+import PhoneRingSequence from '@/components/howitworks/PhoneRingSequence';
 import RevenueSection from '@/components/RevenueSection';
 import HowItWorks from '@/components/HowItWorks';
 import HowAvaWorks from '@/components/HowAvaWorks';
@@ -23,7 +24,8 @@ const HowItWorksPage: React.FC = () => (
         lede="We start by finding where jobs drop out of your business, then build the voice AI receptionist and follow-up that closes each leak. Setup is remote. Most clients are live in 48 to 72 hours."
       />
       <HomeAlertBar />
-      <RevenueSection />
+      <PhoneRingSequence />
+      <RevenueSection compact cta={false} />
       <HowItWorks />
       <IntegrationMarquee />
       <HowAvaWorks cta={false} />

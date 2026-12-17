@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { Building2, Home, Scale, Car, Calculator, Scissors, Headphones, Wrench, ChevronDown, ArrowRight, DollarSign, Users, Clock, BarChart } from 'lucide-react';
-import { toast } from '@/hooks/use-toast';
+import { SEO, getBreadcrumbSchema, getFAQSchema } from '@/lib/seo';
+import { CASE_STUDIES } from '@/data/proof';
+import { Building2, HardHat, Home, Scale, Car, Calculator, Scissors, Headphones, Wrench, ChevronDown, ArrowRight, DollarSign, Users, Clock, BarChart } from 'lucide-react';
 
 import ProblemStatementSection from '@/components/industry/ProblemStatementSection';
 import SolutionBenefitsSection from '@/components/industry/SolutionBenefitsSection';
@@ -1765,6 +1765,106 @@ const industriesData = {
   }
 };
 
+// Roofing is the ICP, so it gets its own page. Facts here are limited to what the site already states as proven:
+// the Teo Roofing case study, the $9,500 average job and the 67% unanswered figure (see src/data/company.ts and proof.ts).
+// No third-party statistics and no cost table, so the page does not need either to stand up.
+const roofingIndustry = {
+  title: "AI Voice Assistant for Roofing Contractors: Answer Every Call, Book Every Inspection",
+  subheading: "You are on a roof when the phone rings. The next roofer picks up. We make sure that roofer is you, every time.",
+  icon: <HardHat className="w-12 h-12" />,
+  description: "Roofing is a phone business. A homeowner with a leak calls the first few roofers they find and books whoever answers. Summit Voice AI for roofing answers every call day and night, asks the questions your crew would ask, books the inspection or estimate on your calendar and follows up on every open estimate afterwards.",
+  metaTitle: "AI Voice Assistant for Roofing Contractors | Answer Every Call | Summit Voice AI",
+  metaDescription: "A voice AI receptionist for roofing companies. Answers every call 24/7, books inspections and estimates, follows up on quotes and recovers missed-call revenue. See the Teo Roofing case study.",
+  problems: [
+    {
+      title: "Calls Go Unanswered While You Are On the Roof",
+      description: "About 67% of calls to small businesses go unanswered. A roofing owner is on a ladder, in a truck or with a customer for most of the day, so the phone rings out and the caller dials the next company.",
+      statistic: "67% Unanswered"
+    },
+    {
+      title: "Every Missed Call Is a Real Job",
+      description: "At a $9,500 average job, a handful of missed calls a day adds up to a very large number over a year. The calculator on this site shows the math with your own numbers.",
+      statistic: "$9,500 Average Job"
+    },
+    {
+      title: "Storms Flood the Phones All at Once",
+      description: "After hail or wind, calls come in faster than any office can answer. The jobs go to whoever picks up first, and the rest roll to voicemail.",
+      statistic: "Surge Volume"
+    },
+    {
+      title: "Nights and Weekends Are Dark",
+      description: "Homeowners call when they notice the leak, which is often at night or on a weekend. Voicemail is where those leads go to die.",
+      statistic: "After Hours"
+    },
+    {
+      title: "Estimates Go Quiet",
+      description: "Most estimates need more than one follow-up before the customer decides. The crew is busy, so the follow-up never happens and the quote goes cold.",
+      statistic: "Quotes Go Cold"
+    }
+  ],
+  benefits: [
+    "Every inbound call answered in under a second, 24 hours a day, including nights, weekends and storm surges",
+    "Callers qualified with the questions your crew would ask: address, roof type, leak or inspection, insurance claim or not",
+    "Inspections and estimates booked straight onto your calendar while the caller is still on the line",
+    "A confirmation text goes out after the call and the appointment lands in your CRM",
+    "Automatic follow-up on open estimates so quotes do not go quiet",
+    "Database reactivation: text and call follow-up across the old leads already sitting in your CRM",
+    "Call recordings and transcripts you can review whenever you want"
+  ],
+  comparisons: [
+    { feature: "24/7 Availability", traditional: false, voiceAI: true },
+    { feature: "Zero Hold Times", traditional: false, voiceAI: true },
+    { feature: "Simultaneous Call Handling", traditional: false, voiceAI: true },
+    { feature: "Books Inspections Automatically", traditional: false, voiceAI: true },
+    { feature: "Estimate Follow-Up", traditional: false, voiceAI: true },
+    { feature: "Customer Information Storage", traditional: true, voiceAI: true },
+    { feature: "Walking the Roof", traditional: true, voiceAI: false }
+  ],
+  useCases: [
+    {
+      title: "After-Hours Storm Leak",
+      description: "A homeowner notices a ceiling stain at 9:40 PM after a storm and calls the first roofer they find. This is a scripted example for illustration, not a recording of a customer call.",
+      steps: [
+        { type: "human" as const, text: "Hi, there is water coming through my ceiling after the storm. Can someone come look at it?" },
+        { type: "ai" as const, text: "I am sorry about that. I can get an inspection on the calendar for you. What is the address of the property?" },
+        { type: "human" as const, text: "412 Maple Court." },
+        { type: "ai" as const, text: "Thank you. Is the water still coming in, and have you placed a bucket or a tarp?" },
+        { type: "human" as const, text: "Still dripping a little. I put a bucket down." },
+        { type: "ai" as const, text: "Good. I have tomorrow morning or tomorrow afternoon open for an inspection. Which works better?" },
+        { type: "human" as const, text: "Morning please." },
+        { type: "ai" as const, text: "You are booked for tomorrow morning. You will get a text confirmation in a minute and our team has your notes." }
+      ],
+      outcome: "The caller is booked while still on the line, the notes are in the CRM and the owner finds it all waiting in the morning."
+    }
+  ],
+  faqs: [
+    {
+      question: "Will it sound like a robot to my customers?",
+      answer: "It sounds like a calm, helpful receptionist and it answers in under a second. The fastest way to judge is to call (240) 474-0668 yourself or use the browser demo on the voice demos page."
+    },
+    {
+      question: "Can it book inspections and estimates on my calendar?",
+      answer: "Yes. It qualifies the caller, offers open times from your calendar, books the appointment and sends a confirmation text. The appointment and the call notes land in your CRM."
+    },
+    {
+      question: "What happens when someone needs a person?",
+      answer: "You decide the rules. Urgent or unusual calls can be passed to you or your office, and everything else is handled and logged so you can review it later."
+    },
+    {
+      question: "How long does it take to go live?",
+      answer: "Setup is done remotely and most companies are live in 48 to 72 hours. We agree the scope with you on a 30 minute call first."
+    },
+    {
+      question: "Does it work with the CRM I already use?",
+      answer: "We connect to the major CRMs and field service tools used by contractors, and we can set up a CRM for you if you do not have one. Ask about your specific tools on the call."
+    },
+    {
+      question: "How do I see what it would be worth for my company?",
+      answer: "Use the free calculator on this site. Enter how many calls you miss, your average job and your close rate, and it shows the math. It is arithmetic from your own numbers, not a promise."
+    }
+  ]
+};
+
 // Helper component for the hero section
 const IconWithCircle = ({ icon }: { icon: React.ReactNode }) => (
   <div className="h-24 w-24 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,217,245,0.1)' }}>
@@ -1772,80 +1872,76 @@ const IconWithCircle = ({ icon }: { icon: React.ReactNode }) => (
   </div>
 );
 
+type HealthcareEntry = (typeof industriesData)['healthcare'];
+type IndustryEntry = Omit<HealthcareEntry, 'costs' | 'testimonial'> & {
+  costs?: HealthcareEntry['costs'];
+  testimonial?: HealthcareEntry['testimonial'];
+};
+
+const ALL_INDUSTRIES: Record<string, IndustryEntry> = { roofing: roofingIndustry, ...industriesData };
+
+/** Titles in the data carry legacy markup. Render plain text and split the lead from the tail in real JSX. */
+const plainTitle = (t: string) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
 const IndustryPage = () => {
   const { industrySlug } = useParams<{ industrySlug: string }>();
-  const [calendarOpen, setCalendarOpen] = useState(false);
-  
-  // If the industry doesn't exist, show a not found message
-  if (!industrySlug || !industriesData[industrySlug as keyof typeof industriesData]) {
-    // Redirect or show 404
+  const industry = industrySlug ? ALL_INDUSTRIES[industrySlug] : undefined;
+
+  // If the industry does not exist, show a not found message that search engines will not index
+  if (!industrySlug || !industry) {
     return (
-      <div className="pt-28 pb-20 container mx-auto px-4 text-center">
-        <h1 className="heading-lg mb-4">Industry Not Found</h1>
-        <p className="mb-8">We couldn't find the industry you're looking for.</p>
-        <a href="/industries" className="btn-primary inline-flex">
-          View All Industries
-        </a>
-      </div>
+      <>
+        <SEO title="Industry not found | Summit Voice AI" description="We could not find that industry." noIndex />
+        <main id="main" className="pt-28 pb-20 container mx-auto px-4 text-center">
+          <h1 className="heading-lg mb-4">Industry Not Found</h1>
+          <p className="mb-8">We couldn't find the industry you're looking for.</p>
+          <a href="/industries" className="btn-primary inline-flex">
+            View All Industries
+          </a>
+        </main>
+      </>
     );
   }
-  
-  const industry = industriesData[industrySlug as keyof typeof industriesData];
-  
-  // Get industry-specific stats data
+
   const statsData = getIndustryStats(industrySlug);
-  const industryName = getIndustryName(industrySlug);
-  
+  const industryName = industrySlug === 'roofing' ? 'Roofing' : getIndustryName(industrySlug);
+  const titleText = plainTitle(industry.title);
+  const [titleLead, titleTail] = titleText.split(': ');
+  const caseStudy = industry.testimonial ? undefined : CASE_STUDIES.find((c) => c.id === 'teo-roofing');
+
   const scrollToCalculator = () => {
     const calculatorElement = document.getElementById('roi-calculator');
     if (calculatorElement) {
       calculatorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      toast({
-        title: "ROI Calculator",
-        description: "See how much you can save with Summit Voice AI!",
-      });
     }
   };
-  
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: titleText,
+    description: industry.metaDescription,
+    provider: { '@type': 'Organization', name: 'Summit Voice AI, a division of Summit Systems' },
+  };
+
   return (
     <>
-      <Helmet>
-        <title>{industry.metaTitle}</title>
-        <meta name="description" content={industry.metaDescription} />
-        <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "Service",
-              "name": "${industry.title}",
-              "description": "${industry.metaDescription}",
-              "provider": {
-                "@type": "Organization",
-                "name": "Summit Systems"
-              }
-            }
-          `}
-        </script>
-        <script type="application/ld+json">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": [
-                ${industry.faqs.map(faq => `{
-                  "@type": "Question",
-                  "name": "${faq.question}",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "${faq.answer}"
-                  }
-                }`).join(',')}
-              ]
-            }
-          `}
-        </script>
-      </Helmet>
-      
+      <SEO
+        title={industry.metaTitle}
+        description={industry.metaDescription}
+        canonical={`/industries/${industrySlug}`}
+        schema={[
+          serviceSchema,
+          getFAQSchema(industry.faqs.map((f) => ({ question: f.question, answer: f.answer }))),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Industries', path: '/industries' },
+            { name: industryName, path: `/industries/${industrySlug}` },
+          ]),
+        ]}
+      />
+
+      <main id="main">
       {/* Hero Section */}
       <section className="pt-28 pb-16">
         <div className="container mx-auto px-4">
@@ -1856,14 +1952,21 @@ const IndustryPage = () => {
                   <span className="animate-pulse rounded-full w-2 h-2" style={{ background: '#0066FF' }}></span>
                   <span className="text-sm font-medium">Industry Solution</span>
                 </div>
-                
-                <h1 className="heading-xl" dangerouslySetInnerHTML={{ __html: industry.title }}>
+
+                <h1 className="heading-xl">
+                  {titleTail ? (
+                    <>
+                      {titleLead}: <span className="text-gradient">{titleTail}</span>
+                    </>
+                  ) : (
+                    titleText
+                  )}
                 </h1>
-                
+
                 <p className="text-xl text-muted-foreground">
                   {industry.subheading}
                 </p>
-                
+
                 <div className="pt-4 flex flex-wrap gap-4">
                   <a href="/book" className="btn-primary" style={{ textDecoration: "none" }}>
                     Book a 30 minute call
@@ -1873,19 +1976,19 @@ const IndustryPage = () => {
                   </button>
                 </div>
               </div>
-              
+
               <div className="lg:w-1/3 flex justify-center">
                 <IconWithCircle icon={industry.icon} />
               </div>
             </div>
-            
+
             <IndustryIntroCard
               description={industry.description}
               icon={industry.icon}
             />
-            
+
             <div className="mt-12 flex justify-center">
-              <button 
+              <button
                 onClick={() => {
                   const problemsSection = document.getElementById('problems-section');
                   if (problemsSection) {
@@ -1900,7 +2003,7 @@ const IndustryPage = () => {
           </div>
         </div>
       </section>
-      
+
       {statsData && (
         <IndustryStatsSection
           stats={statsData.stats}
@@ -1911,38 +2014,59 @@ const IndustryPage = () => {
 
       {/* Main Content */}
       <div id="problems-section">
-        <ProblemStatementSection 
-          problems={industry.problems} 
-          industryName={industrySlug!.charAt(0).toUpperCase() + industrySlug!.slice(1)}
+        <ProblemStatementSection
+          problems={industry.problems}
+          industryName={industryName}
         />
       </div>
-      
+
       <div id="roi-calculator">
-        <SolutionBenefitsSection 
+        <SolutionBenefitsSection
           benefits={industry.benefits}
           comparisons={industry.comparisons}
         />
       </div>
-      
-      <CostComparisonSection costs={industry.costs} />
+
+      {industry.costs && <CostComparisonSection costs={industry.costs} />}
 
       <UseCaseExamplesSection useCases={industry.useCases} />
 
-      <IndustryTestimonial {...industry.testimonial} />
-      
-      <IndustryFAQSection 
+      {industry.testimonial && <IndustryTestimonial {...industry.testimonial} />}
+
+      {caseStudy && (
+        <section className="py-16" style={{ background: 'linear-gradient(135deg, rgba(0,217,245,0.08), rgba(0,102,255,0.08))' }}>
+          <div className="container mx-auto px-4">
+            <h2 className="heading-md text-center mb-3">Success Story: {caseStudy.company}</h2>
+            <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10">{caseStudy.summary}</p>
+            <dl className="mx-auto grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
+              {caseStudy.metrics.map((m) => (
+                <div key={m.label} className="glass rounded-xl p-5 text-center">
+                  <dd className="font-display text-3xl font-extrabold text-summit-blue">{m.value}</dd>
+                  <dt className="mt-1 text-sm text-summit-slate">{m.label}</dt>
+                </div>
+              ))}
+            </dl>
+            {caseStudy.quote && (
+              <figure className="mx-auto mt-10 max-w-3xl text-center">
+                <blockquote className="text-lg italic text-summit-ink">"{caseStudy.quote}"</blockquote>
+                {caseStudy.quoteBy && <figcaption className="mt-3 text-sm font-semibold text-summit-slate">{caseStudy.quoteBy}</figcaption>}
+              </figure>
+            )}
+          </div>
+        </section>
+      )}
+
+      <IndustryFAQSection
         faqs={industry.faqs}
-        industryName={industrySlug!.charAt(0).toUpperCase() + industrySlug!.slice(1)} 
+        industryName={industryName}
       />
-      
-      <CtaSection 
-        heading="Find out where you are losing calls." 
+
+      <CtaSection
+        heading="Find out where you are losing calls."
         subheading={`We look at how your ${industryName} calls and leads are handled today and tell you what we would fix first.`}
         buttonText="Book a 30 minute call"
       />
-      
-      {/* Fix this later - we need a CalendarDialog component that accepts a boolean state */}
-      {/*<CalendarDialog open={calendarOpen} setOpen={setCalendarOpen} />*/}
+      </main>
     </>
   );
 };

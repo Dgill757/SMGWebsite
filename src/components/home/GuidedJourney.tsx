@@ -249,6 +249,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
         setStep(nextStep);
         if (nextStep >= total) {
           saveJourney({ done: true });
+          window.dispatchEvent(new Event('svai:journey-done'));
           track('journey_complete', { headache: next.headache, missed: next.missed, trade: next.trade });
           sound.cue('chime');
         }

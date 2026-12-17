@@ -52,6 +52,19 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+// Keyframes at equal steps along the story (0, .2, .4, .6, .8, 1), eased between.
+const kf = (arr: number[], p: number) => {
+  const f = clamp01(p) * (arr.length - 1);
+  const i = Math.min(arr.length - 2, Math.floor(f));
+  const u = f - i;
+  const e = u * u * (3 - 2 * u);
+  return arr[i] * (1 - e) + arr[i + 1] * e;
+};
+const K_OUT = [0.95, 0.36, 0.62, 0.32, 0.8, 0.5];
+const K_UP = [0.9, 0.2, 0.46, 0.15, 0.72, 0.42];
+const K_SWING = [0.38, -0.2, 0.26, -0.34, 0.16, 0];
+const K_FOV = [0.94, 0.68, 0.8, 0.64, 0.78, 0.86];
+const K_ROLL = [0, 0.05, -0.04, 0.06, -0.03, 0];
 
 function baseHeight(x: number, z: number) {
   const g = (cx: number, cz: number, a: number, s: number) => a * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / s);
@@ -88,8 +101,9 @@ varying float v_h;
 varying float v_leak;
 varying float v_r;
 varying float v_d;
+varying vec2 v_p;
 void main(){
-  v_n = a_nrm; v_h = a_pos.y; v_leak = a_leak; v_r = length(a_pos.xz); v_d = length(a_pos - u_eye);
+  v_n = a_nrm; v_h = a_pos.y; v_leak = a_leak; v_r = length(a_pos.xz); v_d = length(a_pos - u_eye); v_p = a_pos.xz;
   gl_Position = u_mvp * vec4(a_pos, 1.0);
 }`;
 const FS_FILL = `
@@ -99,7 +113,10 @@ varying float v_h;
 varying float v_leak;
 varying float v_r;
 varying float v_d;
+varying vec2 v_p;
 uniform vec3 u_light;
+uniform float u_sweep;
+uniform float u_sweepK;
 void main(){
   vec3 n = normalize(v_n);
   float d = max(dot(n, u_light), 0.0);
@@ -109,6 +126,11 @@ void main(){
   col += vec3(0.0, 0.50, 0.78) * rim * 0.20;
   col += vec3(0.05, 0.30, 0.50) * smoothstep(0.55, 1.2, v_h) * 0.45;
   col = mix(col, vec3(0.62, 0.34, 0.04), clamp(v_leak * 1.5, 0.0, 0.9));
+  // light sweep: a soft cyan band that rolls across the ridge once per beat
+  float sw = exp(-pow((dot(v_p, vec2(0.8, 0.6)) - u_sweep) * 3.2, 2.0));
+  col += vec3(0.08, 0.50, 0.86) * sw * u_sweepK * (0.3 + d) * 0.55;
+  // depth: far terrain sinks into blue haze, near terrain stays crisp
+  col = mix(col, vec3(0.045, 0.12, 0.25), smoothstep(2.4, 6.5, v_d) * 0.55);
   float fade = smoothstep(2.0, 0.85, v_r) * smoothstep(9.0, 3.0, v_d);
   gl_FragColor = vec4(col * fade, 0.95 * fade);
 }`;
@@ -119,6 +141,7 @@ attribute float a_leak;
 uniform mat4 u_mvp;
 uniform float u_time;
 uniform float u_build;
+uniform vec3 u_eye;
 varying float v_a;
 varying float v_h;
 varying float v_leak;
@@ -131,7 +154,7 @@ void main(){
   vec3 p = a_pos;
   p.y += pulse * 0.025;
   float fade = smoothstep(1.9, 0.5, r);
-  v_a = (0.12 + 0.55 * u_build) * fade + pulse * 0.55;
+  v_a = ((0.12 + 0.55 * u_build) * fade + pulse * 0.55) * smoothstep(8.5, 2.6, length(a_pos - u_eye));
   gl_Position = u_mvp * vec4(p, 1.0);
 }`;
 const FS_LINES = `
@@ -206,19 +229,20 @@ varying vec2 v_uv;
 void main(){ gl_FragColor = texture2D(u_tex, v_uv) * u_k; }`;
 
 type M4 = Float32Array;
-function perspective(fovy: number, aspect: number, near: number, far: number): M4 {
+// Matrices are written into preallocated arrays so a frame allocates nothing.
+function perspective(o: M4, fovy: number, aspect: number, near: number, far: number): M4 {
   const f = 1 / Math.tan(fovy / 2);
-  const o = new Float32Array(16);
+  o.fill(0);
   o[0] = f / aspect; o[5] = f; o[10] = (far + near) / (near - far); o[11] = -1; o[14] = (2 * far * near) / (near - far);
   return o;
 }
-function lookAt(e: number[], c: number[], up: number[]): M4 {
+function lookAt(o: M4, e: number[], c: number[], up: number[]): M4 {
   let zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2];
   let l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
   let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
   l = Math.hypot(xx, xy, xz); xx /= l; xy /= l; xz /= l;
   const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
-  const o = new Float32Array(16);
+  o.fill(0);
   o[0] = xx; o[1] = yx; o[2] = zx; o[4] = xy; o[5] = yy; o[6] = zy; o[8] = xz; o[9] = yz; o[10] = zz;
   o[12] = -(xx * e[0] + xy * e[1] + xz * e[2]);
   o[13] = -(yx * e[0] + yy * e[1] + yz * e[2]);
@@ -226,8 +250,7 @@ function lookAt(e: number[], c: number[], up: number[]): M4 {
   o[15] = 1;
   return o;
 }
-function mul(a: M4, b: M4): M4 {
-  const o = new Float32Array(16);
+function mul(o: M4, a: M4, b: M4): M4 {
   for (let i = 0; i < 4; i++)
     for (let j = 0; j < 4; j++)
       o[j * 4 + i] = a[i] * b[j * 4] + a[4 + i] * b[j * 4 + 1] + a[8 + i] * b[j * 4 + 2] + a[12 + i] * b[j * 4 + 3];
@@ -297,10 +320,24 @@ function freeTarget(gl: WebGLRenderingContext, t: Target | null) {
 const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, labels, onReady, onFail }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mounted = useRef(false);
+
+  // The effect below re-runs when mode or offsetX change, on the same canvas. Losing the context there would blank
+  // the scene, so the context is only released when the component is really gone (checked one tick later, which also
+  // survives React strict mode's mount, unmount, mount).
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    const releaseContext = () => {
+      window.setTimeout(() => {
+        if (!mounted.current) canvas.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();
+      }, 0);
+    };
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power', premultipliedAlpha: true });
     if (!gl) { onFail?.(); return; }
 
@@ -368,8 +405,8 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
     const U = (p: WebGLProgram, n: string) => gl.getUniformLocation(p, n);
-    const uFill = { mvp: U(fillProg, 'u_mvp'), eye: U(fillProg, 'u_eye'), light: U(fillProg, 'u_light') };
-    const uLine = { mvp: U(lineProg, 'u_mvp'), time: U(lineProg, 'u_time'), build: U(lineProg, 'u_build') };
+    const uFill = { mvp: U(fillProg, 'u_mvp'), eye: U(fillProg, 'u_eye'), light: U(fillProg, 'u_light'), sweep: U(fillProg, 'u_sweep'), sweepK: U(fillProg, 'u_sweepK') };
+    const uLine = { mvp: U(lineProg, 'u_mvp'), time: U(lineProg, 'u_time'), build: U(lineProg, 'u_build'), eye: U(lineProg, 'u_eye') };
     const uTri = { mvp: U(triProg, 'u_mvp') };
     const uSpr = { mvp: U(sprProg, 'u_mvp'), scale: U(sprProg, 'u_scale') };
     const uBlur = { tex: U(blurProg, 'u_tex'), dir: U(blurProg, 'u_dir') };
@@ -479,13 +516,23 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     const flow = Array.from({ length: 64 }, () => ({ o: rnd(), sp: 0.05 + rnd() * 0.06, w: (rnd() - 0.5) * 0.05 }));
     const drops = Array.from({ length: 48 }, (_, i) => ({ pit: i % 4, o: rnd(), sp: 0.16 + rnd() * 0.12, dx: (rnd() - 0.5) * 0.1, dz: (rnd() - 0.5) * 0.1 }));
 
+    // Size is cached by a ResizeObserver, so no layout is read inside the frame loop.
+    let cssW = canvas.clientWidth || 2;
+    let cssH = canvas.clientHeight || 2;
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(2, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(2, Math.floor(canvas.clientHeight * dpr));
+      // bloom renders three full targets, so cap the pixel ratio lower when it is on
+      const dpr = Math.min(window.devicePixelRatio || 1, bloomOK ? 1.25 : 1.5);
+      const w = Math.max(2, Math.floor(cssW * dpr));
+      const h = Math.max(2, Math.floor(cssH * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       return [w, h] as const;
     };
+    const proj = new Float32Array(16);
+    const view = new Float32Array(16);
+    const mvp = new Float32Array(16);
+    const upv = [0, 1, 0];
+    const eye = [0, 0, 0];
+    const look = [0, 0, 0];
 
     const t0 = performance.now();
     const draw = (now: number) => {
@@ -528,33 +575,53 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       smoothX += (pointerX - smoothX) * 0.05;
       smoothY += (pointerY - smoothY) * 0.05;
 
-      // ---- camera
-      let eye: number[];
-      let look: number[];
+      // ---- camera: five shots, one per beat of the story, each with its own height, side, lens and roll
       const aspect = W / H;
+      const intro = still ? 1 : smooth(0, 3.2, time); // slow push-in when the scene first appears
+      let fov = 0.8;
+      let roll = 0;
+      let sweep = -1.7 + 3.4 * ((time * 0.07) % 1);
+      let sweepK = 0.5;
       if (mode === 'story') {
         const p = st.p;
+        const beatPhase = (p * 5) % 1;
         const tc = Math.min(0.86, p);
         const a = trailAt(Math.max(0, tc - 0.2));
         const b = trailAt(Math.min(1, tc + 0.1));
         const ol = Math.hypot(a[0], a[2]) || 1;
-        const follow = [a[0] + (a[0] / ol) * 0.55, a[1] + 0.42, a[2] + (a[2] / ol) * 0.55];
+        const out = kf(K_OUT, p);
+        const up = kf(K_UP, p);
+        const sw = kf(K_SWING, p) + smoothX * 0.25;
+        const ox = (a[0] / ol) * out, oz = (a[2] / ol) * out;
+        const cs = Math.cos(sw), sn = Math.sin(sw);
+        const fx = a[0] + ox * cs - oz * sn + Math.sin(time * 0.6) * 0.008;
+        const fy = a[1] + up + Math.sin(time * 0.45) * 0.01;
+        const fz = a[2] + ox * sn + oz * cs;
         const pull = smooth(0.72, 1.0, p);
-        const wide = [Math.sin(0.7 + smoothX * 0.3) * 3.5, 1.5, Math.cos(0.7 + smoothX * 0.3) * 3.5];
-        eye = [follow[0] * (1 - pull) + wide[0] * pull, follow[1] * (1 - pull) + wide[1] * pull, follow[2] * (1 - pull) + wide[2] * pull];
-        const sum = [0, 0.78 * st.peakShown, 0];
-        look = [b[0] * (1 - pull) + sum[0] * pull, b[1] * (1 - pull) + sum[1] * pull, b[2] * (1 - pull) + sum[2] * pull];
+        const wx = Math.sin(0.7 + smoothX * 0.3) * 3.5, wz = Math.cos(0.7 + smoothX * 0.3) * 3.5;
+        eye[0] = fx * (1 - pull) + wx * pull; eye[1] = fy * (1 - pull) + 1.5 * pull; eye[2] = fz * (1 - pull) + wz * pull;
+        look[0] = b[0] * (1 - pull); look[1] = b[1] * (1 - pull) + 0.78 * st.peakShown * pull; look[2] = b[2] * (1 - pull);
+        fov = kf(K_FOV, p) + 0.05 * Math.exp(-beatPhase * 7); // a small lens breath at every cut
+        roll = kf(K_ROLL, p);
+        // scene-to-scene: a light sweep rolls across the ridge once per beat, then lets go
+        sweep = -1.7 + 3.4 * smooth(0, 0.6, beatPhase);
+        sweepK = 1 - smooth(0.6, 0.8, beatPhase);
       } else {
         const yaw = (still ? 0.5 : time * 0.05) + smoothX * 0.35;
         const pitch = 0.5 - smoothY * 0.08;
-        const dist = mode === 'tile' ? 3.5 : 3.8;
-        eye = [Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 0.35, Math.cos(yaw) * Math.cos(pitch) * dist];
-        look = [0, 0.35 + (st.peakShown - 1) * 0.3, 0];
+        const base = mode === 'tile' ? 3.5 : 3.8;
+        const dist = base * (1.28 - 0.28 * intro) + (still ? 0 : Math.sin(time * 0.17) * 0.18);
+        eye[0] = Math.sin(yaw) * Math.cos(pitch) * dist;
+        eye[1] = Math.sin(pitch) * dist + 0.35;
+        eye[2] = Math.cos(yaw) * Math.cos(pitch) * dist;
+        look[0] = 0; look[1] = 0.35 + (st.peakShown - 1) * 0.3 + (still ? 0 : Math.sin(time * 0.11) * 0.04); look[2] = 0;
+        fov = mode === 'hero' ? 0.88 - 0.08 * intro : 0.8;
       }
-      const view = lookAt(eye, look, [0, 1, 0]);
-      const proj = perspective(0.8, aspect, 0.05, 30);
+      upv[0] = Math.sin(roll); upv[1] = Math.cos(roll);
+      perspective(proj, fov, aspect, 0.05, 30);
       proj[8] = offsetX;
-      const mvp = mul(proj, view);
+      lookAt(view, eye, look, upv);
+      mul(mvp, proj, view);
       const build = Math.min(1, 0.3 + st.fillShown * 0.7);
 
       // ---- ribbon + beam
@@ -662,6 +729,8 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       gl.uniformMatrix4fv(uFill.mvp, false, mvp);
       gl.uniform3f(uFill.eye, eye[0], eye[1], eye[2]);
       gl.uniform3f(uFill.light, 0.45, 0.72, 0.52);
+      gl.uniform1f(uFill.sweep, sweep);
+      gl.uniform1f(uFill.sweepK, sweepK);
       gl.bindBuffer(gl.ARRAY_BUFFER, terrainVbo);
       setAttribs(3);
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
@@ -678,6 +747,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       gl.uniformMatrix4fv(uLine.mvp, false, mvp);
       gl.uniform1f(uLine.time, time);
       gl.uniform1f(uLine.build, build);
+      gl.uniform3f(uLine.eye, eye[0], eye[1], eye[2]);
       setAttribs(2);
       gl.bindBuffer(gl.ARRAY_BUFFER, terrainVbo);
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
@@ -751,7 +821,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
 
       // ---- HTML labels follow their 3D points
       if (labels) {
-        const cw = canvas.clientWidth, ch = canvas.clientHeight;
+        const cw = cssW, ch = cssH;
         labels.forEach((l, i) => {
           const el = labelRefs.current[i];
           if (!el) return;
@@ -770,20 +840,41 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     };
 
     const loop = (now: number) => {
-      if (visible && tabVisible) draw(now);
+      raf = 0;
+      // Fully stopped (no requestAnimationFrame at all) while off screen, in a hidden tab or after context loss.
+      if (!visible || !tabVisible || lost) return;
+      draw(now);
       raf = requestAnimationFrame(loop);
     };
+    const kick = () => {
+      if (!raf && visible && tabVisible && !lost) raf = requestAnimationFrame(loop);
+    };
+
+    const dispose = () => {
+      freeTarget(gl, scene); freeTarget(gl, blurA); freeTarget(gl, blurB);
+      [lineIbo, triIbo, terrainVbo, ribbonVbo, sprVbo, quad].forEach((b) => gl.deleteBuffer(b));
+      [fillProg, lineProg, triProg, sprProg, blurProg, copyProg].forEach((pr) => gl.deleteProgram(pr));
+    };
+
+    const ro = new ResizeObserver(() => {
+      cssW = canvas.clientWidth || 2;
+      cssH = canvas.clientHeight || 2;
+      if (still) draw(performance.now());
+    });
+    ro.observe(canvas);
 
     if (still) {
       draw(performance.now());
-      const onResize = () => draw(performance.now());
-      window.addEventListener('resize', onResize);
-      return () => window.removeEventListener('resize', onResize);
+      return () => {
+        ro.disconnect();
+        dispose();
+        releaseContext();
+      };
     }
 
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { threshold: 0 });
     io.observe(canvas);
-    const onVis = () => { tabVisible = !document.hidden; };
+    const onVis = () => { tabVisible = !document.hidden; kick(); };
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
       pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -793,15 +884,18 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pointermove', onMove, { passive: true });
     canvas.addEventListener('webglcontextlost', onLost);
-    raf = requestAnimationFrame(loop);
+    kick();
 
     return () => {
       cancelAnimationFrame(raf);
+      raf = 0;
       io.disconnect();
+      ro.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('webglcontextlost', onLost);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      dispose();
+      releaseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, still, offsetX]);

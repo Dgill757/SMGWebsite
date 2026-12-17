@@ -23,7 +23,7 @@ const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
       id="demo-calls-heading"
       title={
         <>
-          SummitVoiceAI <span className="text-summit-blue">Demo Calls</span>
+          Summit Voice AI <span className="text-summit-blue">Demo Calls</span>
         </>
       }
       lede="Hear Ava in real conversations, handling calls, qualifying leads, and booking appointments across industries."

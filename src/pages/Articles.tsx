@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SEO } from '@/lib/seo';
-import { getAllArticles } from '@/data/articles';
+import { articleIndex } from '@/data/articleIndex';
 import { categoriesOf, categoryFor, formatArticleDate, readingTime } from '@/data/articleCategories';
 import PageHero from '@/components/layout/PageHero';
 import { PageCTA, Section } from '@/components/layout/Section';
@@ -14,7 +14,7 @@ const Articles: React.FC = () => {
   const [category, setCategory] = useState<string>(ALL);
 
   const sorted = useMemo(
-    () => [...getAllArticles()].sort((a, b) => b.published_at.localeCompare(a.published_at)),
+    () => [...articleIndex].sort((a, b) => b.published_at.localeCompare(a.published_at)),
     [],
   );
   const categories = useMemo(() => categoriesOf(sorted), [sorted]);
@@ -34,7 +34,7 @@ const Articles: React.FC = () => {
         keywords={['voice ai articles', 'industry reports', 'service business insights', 'AI statistics', 'lead generation']}
       />
 
-      <main id="main-content">
+      <main id="main">
         <PageHero
           eyebrow="Articles"
           title="Plain-language reads for people who run crews, not computers."

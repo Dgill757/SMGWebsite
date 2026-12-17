@@ -376,6 +376,7 @@ export const getIndustryStats = (industrySlug: string) => {
 
 export const getIndustryName = (industrySlug: string): string => {
   const industryNames: Record<string, string> = {
+    "roofing": "Roofing",
     "home-services": "Home Services",
     "real-estate": "Real Estate",
     "healthcare": "Healthcare",
