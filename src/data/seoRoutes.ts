@@ -52,6 +52,7 @@ export const PUBLIC_PAGES: { path: string; priority: number; changefreq: ChangeF
 
 // home-services is the core ICP. The rest are secondary and carry a lower sitemap priority.
 export const INDUSTRY_SLUGS = [
+  'roofing',
   'home-services',
   'real-estate',
   'healthcare',
@@ -61,6 +62,10 @@ export const INDUSTRY_SLUGS = [
   'landscaping',
   'customer-service',
 ] as const;
+
+// Slugs that the SEO scripts only publish (sitemap, llms files, prerender) once their copy exists in
+// src/pages/IndustryPage.tsx. This lets /industries/roofing be added by the UI work without a second SEO change.
+export const OPTIONAL_INDUSTRY_SLUGS = ['roofing'] as const;
 
 // Articles that stay live but are kept out of the sitemap and llms files until their claims are
 // verified (see SEO_HANDOFF.md).
@@ -187,6 +192,11 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     title: 'AI Receptionist for Healthcare Practices | Summit Voice AI',
     description:
       'Voice AI receptionist for healthcare practices. Answers patient calls 24/7, schedules appointments and handles routine questions without phone trees.',
+  },
+  '/industries/roofing': {
+    title: 'AI Receptionist for Roofing Companies | Summit Voice AI',
+    description:
+      'A voice AI receptionist for roofing companies. Answers every call 24/7, books the inspection or estimate and follows up on every lead.',
   },
   '/industries/legal': {
     title: 'AI Receptionist for Law Firms | Summit Voice AI',

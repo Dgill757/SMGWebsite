@@ -9,6 +9,8 @@ export function buildRoutes(c, industries) {
   const listed = c.articles.filter((a) => a.show_in_listing);
   c.listedArticles = [...listed].sort((a, b) => b.published_at.localeCompare(a.published_at));
   c.industries = industries;
+  // Optional industry pages (for example roofing) only publish once their copy exists in IndustryPage.tsx.
+  c.INDUSTRY_SLUGS = [...c.INDUSTRY_SLUGS].filter((s) => !(c.OPTIONAL_INDUSTRY_SLUGS || []).includes(s) || industries[s]?.title);
 
   const meta = (path, fallbackTitle, fallbackDesc) => {
     const m = c.ROUTE_META[path] || {};
@@ -98,7 +100,7 @@ export function buildRoutes(c, industries) {
       ...m,
       keywords: [`voice AI receptionist for ${slug.replace(/-/g, ' ')}`, 'AI receptionist', 'voice AI', 'Summit Voice AI'],
       ogType: 'website',
-      priority: slug === 'home-services' ? 0.7 : 0.5,
+      priority: slug === 'roofing' ? 0.8 : slug === 'home-services' ? 0.7 : 0.5,
       changefreq: 'monthly',
       lastmod: c.CONTENT_LASTMOD,
       jsonld: [
