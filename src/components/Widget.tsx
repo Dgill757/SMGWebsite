@@ -1,6 +1,5 @@
 ﻿import React, { useEffect, useRef } from 'react';
-import RawHtmlBlock from './RawHtmlBlock';
-import SummitWidget from './SummitWidget';
+import VoiceOrb from './VoiceOrb';
 import { Section, SectionHeader } from '@/components/layout/Section';
 
 const STARS: number[][] = [
@@ -16,17 +15,6 @@ const Widget: React.FC = () => {
   const rafRef = useRef<number>(0);
   const target = useRef({ x: 0.5, y: 0.5 });
   const current = useRef({ x: 0.5, y: 0.5 });
-
-  useEffect(() => {
-    setTimeout(() => {
-      if (window.widgetLib && typeof window.widgetLib.scanWidgets === 'function') {
-        window.widgetLib.scanWidgets();
-        console.log('Thinkrr widget initialized');
-      } else {
-        console.log('Thinkrr widget library not available yet');
-      }
-    }, 150);
-  }, []);
 
   // The soft light that follows the pointer. Desktop only, off for reduced motion.
   useEffect(() => {
@@ -112,31 +100,13 @@ const Widget: React.FC = () => {
         <div className="relative mt-10 flex justify-center">
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,rgba(0,102,255,0.04)_40%,transparent_70%)] blur-[40px]" />
 
-          <div id="widget-container" className="relative z-[2]">
-            <SummitWidget />
-            <RawHtmlBlock
-              html='<div data-widget-key="8ba094ef-bcf2-4aec-bcef-ee65c95b0492"></div>'
-              id="pure-widget-container"
-            />
-          </div>
+          <VoiceOrb />
         </div>
 
         <p className="mt-8 text-center text-[13px] text-white/75">Powered by Summit Voice AI. Uses your microphone. Nothing to download.</p>
       </div>
 
       <style>{`
-        [data-widget-key="8ba094ef-bcf2-4aec-bcef-ee65c95b0492"] {
-          position: fixed !important;
-          bottom: -9999px !important;
-          left: -9999px !important;
-          opacity: 0 !important;
-          pointer-events: none !important;
-          z-index: -1 !important;
-        }
-        [data-widget-key="8ba094ef-bcf2-4aec-bcef-ee65c95b0492"] * {
-          pointer-events: auto !important;
-          visibility: visible !important;
-        }
         @keyframes summit-star-twinkle {
           0%,100% { opacity: 0.2; }
           50%      { opacity: 0.8; }

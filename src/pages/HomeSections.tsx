@@ -1,6 +1,5 @@
 import React from 'react';
 import ScrollStory from '@/components/home/ScrollStory';
-import HearItLive from '@/components/home/HearItLive';
 import HomeResults from '@/components/home/HomeResults';
 import HomeIndustries from '@/components/home/HomeIndustries';
 import GuidedJourney from '@/components/home/GuidedJourney';
@@ -13,7 +12,6 @@ import FAQSection from '@/components/FAQSection';
  */
 const HomeSections: React.FC = () => (
   <>
-    <HearItLive tone="white" />
     <GuidedJourney tone="platinum" calculatorAlias />
     <ScrollStory />
     <HomeResults />
