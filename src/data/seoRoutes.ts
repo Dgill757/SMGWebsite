@@ -65,7 +65,7 @@ export const INDUSTRY_SLUGS = [
 
 // Slugs that the SEO scripts only publish (sitemap, llms files, prerender) once their copy exists in
 // src/pages/IndustryPage.tsx. This lets /industries/roofing be added by the UI work without a second SEO change.
-export const OPTIONAL_INDUSTRY_SLUGS = ['roofing'] as const;
+export const OPTIONAL_INDUSTRY_SLUGS = [] as const;
 
 // Articles that stay live but are kept out of the sitemap and llms files. Empty: all articles are listed.
 export const SITEMAP_EXCLUDED_ARTICLES: string[] = [];

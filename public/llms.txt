@@ -26,6 +26,7 @@ Contact: phone (240) 474-0668 (live demo line, answered by the voice AI receptio
 - [Estimating software (Summit Estimates)](https://www.summitvoiceai.com/services/estimating-software): Faster, more consistent estimates for roofing and home service companies.
 
 ## Industries
+- [AI Receptionist for Roofing Companies](https://www.summitvoiceai.com/industries/roofing)
 - [AI Receptionist for Home Service Companies](https://www.summitvoiceai.com/industries/home-services)
 - [AI Receptionist for Real Estate](https://www.summitvoiceai.com/industries/real-estate)
 - [AI Receptionist for Healthcare Practices](https://www.summitvoiceai.com/industries/healthcare)

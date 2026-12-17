@@ -143,6 +143,7 @@ Includes:
 ## Industries served
 
 Roofing is the core market and the source of most experience and clients. Home service companies are the primary segment. Other industries use the same missed call and follow-up system.
+- AI Receptionist for Roofing Companies: https://www.summitvoiceai.com/industries/roofing
 - AI Receptionist for Home Service Companies: https://www.summitvoiceai.com/industries/home-services
 - AI Receptionist for Real Estate: https://www.summitvoiceai.com/industries/real-estate
 - AI Receptionist for Healthcare Practices: https://www.summitvoiceai.com/industries/healthcare
