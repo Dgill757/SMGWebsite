@@ -1,0 +1,95 @@
+// Postbuild prerender (npm "postbuild"). For every route it writes dist/<route>/index.html by
+// templating dist/index.html with route-specific head tags, JSON-LD and a crawler-readable body.
+//
+// Why: Googlebot renders JavaScript unreliably and most AI crawlers (GPTBot, ClaudeBot, PerplexityBot)
+// do not run it at all, so a client-side React app looks empty to them. This gives every route real HTML
+// while the SPA still mounts normally for people (React replaces the static block inside #root).
+//
+// Design notes:
+//   - Pure Node, no headless Chrome. esbuild (already a Vite dependency) loads the real data files.
+//   - Per-route head tags carry data-rh="true", the attribute react-helmet-async uses, so when React
+//     mounts it replaces them instead of duplicating them.
+//   - Vercel serves a real file before it applies the "/(.*)" -> /index.html rewrite, so
+//     dist/how-it-works/index.html answers /how-it-works with no change to vercel.json.
+//   - A failure never breaks the deploy: it logs loudly and leaves the plain SPA build in place.
+//     Set PRERENDER_STRICT=1 (used by `npm run seo:check`) to fail the build instead.
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadData, loadIndustries } from './seo/load.mjs';
+import { buildRoutes } from './seo/routes.mjs';
+import { buildBody, renderStaticPage, STATIC_CSS } from './seo/content.mjs';
+import { esc, jsonForScript } from './seo/html.mjs';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+const strict = process.env.PRERENDER_STRICT === '1';
+
+const attr = (o) =>
+  Object.entries(o)
+    .map(([k, v]) => `${k}="${esc(v)}"`)
+    .join(' ');
+
+function renderHead(route, c) {
+  const tags = c.buildSeoTags({
+    title: route.title,
+    description: route.description,
+    keywords: route.keywords,
+    canonical: route.path,
+    type: route.ogType,
+    publishedTime: route.publishedTime,
+  });
+  const lines = [`<title>${esc(tags.title)}</title>`];
+  // Industry pages still use raw Helmet (src/pages/IndustryPage.tsx) and never emit canonical or
+  // Open Graph tags, so those stay without data-rh and survive hydration. Description and keywords
+  // keep data-rh because that page does emit its own description.
+  const keep = (m) => route.kind === 'industry' && !['description', 'keywords'].includes(m.name);
+  for (const m of tags.meta) lines.push(`<meta${keep(m) ? '' : ' data-rh="true"'} ${attr(m.name ? { name: m.name } : { property: m.property })} content="${esc(m.content)}" />`);
+  for (const l of tags.links) lines.push(`<link${route.kind === 'industry' ? '' : ' data-rh="true"'} ${attr({ rel: l.rel, href: l.href })} />`);
+  lines.push('<meta name="author" content="Dan Gill III, Summit Voice AI, a division of Summit Systems" />');
+  lines.push(`<style id="seo-static-css">${STATIC_CSS}</style>`);
+  return `<!--seo:head-start-->\n    ${lines.join('\n    ')}\n    <!--seo:head-end-->`;
+}
+
+function renderJsonLd(route, c) {
+  const graph = c.getSiteGraphSchemas().map(({ '@context': _ctx, ...node }) => node);
+  const out = [`<script type="application/ld+json">${jsonForScript({ '@context': 'https://schema.org', '@graph': graph })}</script>`];
+  for (const node of route.jsonld || []) out.push(`<script data-rh="true" type="application/ld+json">${jsonForScript(node)}</script>`);
+  return `<!--seo:jsonld-start-->\n    ${out.join('\n    ')}\n    <!--seo:jsonld-end-->`;
+}
+
+async function main() {
+  const shellPath = path.join(dist, 'index.html');
+  if (!fs.existsSync(shellPath)) throw new Error('dist/index.html not found. Run vite build first.');
+  const shell = fs.readFileSync(shellPath, 'utf8');
+  if (!shell.includes('<!--seo:head-start') || !shell.includes('<!--seo:jsonld-start') || !shell.includes('<div id="root"></div>')) {
+    throw new Error('dist/index.html is missing the seo markers or the empty #root div.');
+  }
+
+  const c = await loadData(root);
+  const industries = loadIndustries(root, [...c.INDUSTRY_SLUGS]);
+  const { routes, warnings } = buildRoutes(c, industries);
+  warnings.forEach((w) => console.warn(`[prerender] warning: ${w}`));
+
+  // Render everything in memory first so a failure cannot leave dist half-written.
+  const pages = routes.map((route) => {
+    const body = renderStaticPage(buildBody(route, c), c);
+    const html = shell
+      .replace(/<!--seo:head-start[\s\S]*?<!--seo:head-end-->/, () => renderHead(route, c))
+      .replace(/<!--seo:jsonld-start-->[\s\S]*?<!--seo:jsonld-end-->/, () => renderJsonLd(route, c))
+      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    return { route, html };
+  });
+
+  for (const { route, html } of pages) {
+    const file = route.path === '/' ? shellPath : path.join(dist, route.path.slice(1), 'index.html');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, html, 'utf8');
+  }
+  console.log(`[prerender] wrote ${pages.length} routes to dist/ (${pages.map((p) => p.route.path).slice(0, 3).join(', ')} ...)`);
+  if (strict && warnings.length) process.exit(1);
+}
+
+main().catch((err) => {
+  console.error(`[prerender] FAILED, the site still works as a plain SPA but crawlers will not get static HTML: ${err.stack || err.message}`);
+  process.exit(strict ? 1 : 0);
+});
