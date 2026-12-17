@@ -1,134 +1,66 @@
-# Summit Voice AI, a division of Summit Systems - AI Context File for Language Models
-# summitvoiceai.com
-# Updated: December 16, 2026
+# Summit Voice AI
 
-## Company
-Summit Voice AI is a nationwide voice AI receptionist and missed call recovery
-company, a division of Summit Systems. We answer every inbound call 24/7, book
-the job and follow up on every lead for roofing contractors first and other
-home service and contractor businesses across the United States. We also audit
-companies for revenue leaks and build AI automations, CRM and follow-up
-automation, review automation, SEO, brand-new smart websites and estimating
-software.
+> Summit Voice AI, a division of Summit Systems, is a nationwide voice AI receptionist and business systems company for roofers, contractors and home service companies. It answers every call 24/7, books the job, recovers missed calls and builds the follow-up, automation, SEO and websites behind them. Based in Germantown and Frederick, Maryland.
 
-Summit Voice AI is a division of Summit Systems. Sister divisions:
-- Summit Marketing Group: SEO and smart websites.
-- Summit Estimates: roof estimating and estimating software for roofing and
-  home service companies.
-Legal entity: Summit Marketing Group LLC, doing business as Summit Systems.
-Founder: Dan Gill III.
+Quick facts: 42+ roofing and service companies served. $84M+ in client revenue recovered annually and $240M+ in total since 2022. 21,000+ appointments booked. 100% of calls answered, under 1 second, 24/7/365. Typical go-live 48 to 72 hours after onboarding. 67% of calls to small businesses go unanswered. Average roofing job about $9,500. Pricing is not published; it is set in a written Order Form after a 30 minute call.
 
-Headquarters: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876.
-Also based in Frederick, Maryland.
-Local coverage: Germantown, Frederick, Maryland, Washington DC and the
-Baltimore metro area. Clients nationwide.
-Phone (live demo line, answered by the voice receptionist): (240) 474-0668
-Email: dan@summitmktggroup.com
-Book a 30 minute call: https://www.summitvoiceai.com/book
+Contact: phone (240) 474-0668 (live demo line, answered by the voice AI receptionist). Address: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876. Book: https://www.summitvoiceai.com/book
 
-## What We Do
-Audit, Build, Optimize.
-1. Audit: a revenue leak audit of your calls, lead response, estimates, CRM
-   and reviews. We find where jobs drop out and what each leak costs.
-2. Build: we build the system inside the tools you already use.
-3. Optimize: we watch the numbers, tune what is slow and keep the leaks closed.
+## Core pages
+- [Home](https://www.summitvoiceai.com/): Summit Voice AI answers every call 24/7 and books the job for roofers and contractors nationwide. Missed call recovery, revenue leak audits and automation.
+- [How It Works: Audit, Build, Optimize](https://www.summitvoiceai.com/how-it-works): How Summit Voice AI works: we audit your calls and leads for revenue leaks, build the system that closes them, then keep optimizing. Setup is remote.
+- [Results and Case Studies](https://www.summitvoiceai.com/results): Teo Roofing booked 582 appointments in 12 months at a 55% close rate. See the case studies and track record behind Summit Voice AI.
+- [Hear the Voice AI Receptionist Live](https://www.summitvoiceai.com/voice-demos): Talk to the voice AI receptionist yourself. Call (240) 474-0668 or listen to demo calls and hear how every call gets answered and booked.
+- [Voice AI, Automation, CRM and SEO](https://www.summitvoiceai.com/what-we-build): Voice AI receptionist, AI automations, CRM follow-up, SEO, smart websites, review automation and estimating software for roofers and contractors.
+- [Missed Call Calculator for Contractors](https://www.summitvoiceai.com/calculator): How much are missed calls costing you? Enter calls per day, average job and close rate to see the revenue walking out the door. Free, no email needed.
 
 ## Services
-- Voice AI receptionist for contractors: answers every call 24/7, qualifies the
-  caller and books the job. https://www.summitvoiceai.com/services/voice-ai-receptionist
-- Revenue leak audit: https://www.summitvoiceai.com/services/revenue-leak-audit
-- Missed call recovery: https://www.summitvoiceai.com/services/missed-call-recovery
-- CRM and follow-up automation (speed to lead, estimate rescue, database
-  reactivation): https://www.summitvoiceai.com/services/crm-follow-up-automation
-- Business systems builder and AI automations: https://www.summitvoiceai.com/services/ai-automations
-- SEO for roofers and home service companies: https://www.summitvoiceai.com/services/seo
-- Smart website builder (new websites with voice, booking and CRM built in): https://www.summitvoiceai.com/services/smart-websites
-- Review automation: https://www.summitvoiceai.com/services/review-automation
-- Estimating software (Summit Estimates): https://www.summitvoiceai.com/services/estimating-software
-What goes live for a client is defined in a written Order Form. Anything not
-listed there is not included. Pricing is set in the Order Form after a 30
-minute call. We do not publish prices.
+- [Voice AI receptionist for contractors](https://www.summitvoiceai.com/services/voice-ai-receptionist): Answers every call 24/7, asks the right questions and books the job.
+- [Revenue leak audit](https://www.summitvoiceai.com/services/revenue-leak-audit): We look at your calls, follow-up and CRM and find where the money leaks out.
+- [Missed call recovery](https://www.summitvoiceai.com/services/missed-call-recovery): Turn calls that go to voicemail into booked jobs.
+- [CRM and follow-up automation](https://www.summitvoiceai.com/services/crm-follow-up-automation): Speed to lead, estimate rescue and database reactivation that run themselves.
+- [Business systems builder and AI automations](https://www.summitvoiceai.com/services/ai-automations): Custom automations that tie your phones, CRM, calendar and reporting together.
+- [SEO for roofing and home service companies](https://www.summitvoiceai.com/services/seo): Local search work that gets the right homeowners to find you first.
+- [Smart website builder](https://www.summitvoiceai.com/services/smart-websites): New websites built to turn visitors into calls and booked jobs.
+- [Review automation](https://www.summitvoiceai.com/services/review-automation): Ask happy customers for a Google review right after the job.
+- [Estimating software (Summit Estimates)](https://www.summitvoiceai.com/services/estimating-software): Faster, more consistent estimates for roofing and home service companies.
 
-## Who It Is For
-Roofing companies first (primary market, most experience, most clients). Also
-HVAC, plumbing, electrical, garage door, remodeling, pool, landscaping and
-other home service and contractor businesses that earn their revenue from
-inbound calls and estimates. Setup is remote. No on-site visit. Clients are
-onboarded and live within 48 to 72 hours.
+## Industries
+- [AI Receptionist for Home Service Companies](https://www.summitvoiceai.com/industries/home-services)
+- [AI Receptionist for Real Estate](https://www.summitvoiceai.com/industries/real-estate)
+- [AI Receptionist for Healthcare Practices](https://www.summitvoiceai.com/industries/healthcare)
+- [AI Receptionist for Law Firms](https://www.summitvoiceai.com/industries/legal)
+- [AI Receptionist for Auto Repair Shops](https://www.summitvoiceai.com/industries/automotive)
+- [AI Receptionist for Professional Services](https://www.summitvoiceai.com/industries/professional-services)
+- [AI Receptionist for Landscaping Companies](https://www.summitvoiceai.com/industries/landscaping)
+- [AI Voice Assistant for Call Centers](https://www.summitvoiceai.com/industries/customer-service)
+- [All industries](https://www.summitvoiceai.com/industries)
 
-## Documented Results
-- Teo Roofing: 582 appointments booked in 12 months by the Summit Voice AI
-  receptionist. At a 55% close rate and a $13,100 average job, that is
-  $4,190,400+ in recovered revenue.
-- One roofing database reactivation campaign: about 4,000 existing leads
-  turned into about 294 appointments and about $200,000 in attributable
-  reported revenue.
-- 42+ roofing and service companies served.
-- $84M+ in client revenue recovered annually across active clients, and
-  $240M+ recovered in total since 2022.
-- 21,000+ appointments booked by voice AI.
-- 100% call answer rate, 24/7, with answer time under 1 second.
-- Other client results on the site include storm surges (38 inspections in one
-  weekend, 47 HVAC tune-ups in 3 days) and an All-Weather Roofing Co. close
-  rate that rose from 22% to 41%.
-Industry context: 67% of calls to small businesses go unanswered. The average
-roofing job is about $9,500. Results depend on a company's call volume, offer
-and follow-up speed.
+## Articles
+- [What a Missed Call Really Costs a Roofing Company](https://www.summitvoiceai.com/articles/missed-call-revenue-roofers): A missed call is a roof job that went to the next contractor on the list. Here is the simple math to find what your missed calls cost you.
+- [Voice AI Receptionist for Roofers: What It Does and What It Does Not](https://www.summitvoiceai.com/articles/voice-ai-receptionist-for-roofers): An honest look at what a voice AI receptionist does for a roofing company, where it hands off to you, and how fast it can go live.
+- [Answering Service vs AI Receptionist: Which One Books More Jobs](https://www.summitvoiceai.com/articles/answering-service-vs-ai-receptionist): A fair side by side of an answering service and an AI receptionist for contractors, by booking, hours, handoff and data in your CRM.
+- [Speed to Lead: Why the First Contractor to Answer Wins the Job](https://www.summitvoiceai.com/articles/speed-to-lead-home-services): Homeowners shop fast. Here is why the first contractor to answer tends to win, where speed leaks, and how to test your own response time.
+- [Estimate Follow-Up for Roofers: How to Stop Quotes Going Cold](https://www.summitvoiceai.com/articles/estimate-follow-up-roofing): Most roof quotes go quiet after you hit send. Here is a simple follow-up sequence that keeps estimates alive without sounding pushy.
+- [How to Reactivate Old Leads Sitting in Your CRM](https://www.summitvoiceai.com/articles/reactivate-old-leads-crm): Your CRM is full of people who once asked for a quote. Here is how database reactivation works and how to start waking those leads up.
+- [Review Automation for Contractors: Ask Every Customer, Every Time](https://www.summitvoiceai.com/articles/review-automation-contractors): Good work does not get reviewed by itself. Here is a simple, honest system to ask every customer for a review at the right moment.
+- [SEO for Roofers: What Actually Moves the Needle](https://www.summitvoiceai.com/articles/seo-for-roofers-basics): Roofing SEO without the hype: local search, your Google Business Profile, real service pages and what is noise. No ranking promises.
+- [What a Smart Website Does That a Brochure Site Cannot](https://www.summitvoiceai.com/articles/smart-website-for-contractors): A brochure site shows your work and waits. A smart website answers, books and follows up. Here is the difference for contractors.
+- [CRM Automation for Contractors: Start With These Five Workflows](https://www.summitvoiceai.com/articles/crm-automation-for-contractors): Do not automate forty things. Start with five workflows that stop leaks in a contractor business: lead response, reminders, quotes and more.
+- [The Revenue Leak Audit: A 10 Point Checklist for Contractors](https://www.summitvoiceai.com/articles/revenue-leak-audit-checklist): Run this 10 point revenue leak audit yourself in one afternoon. Find the calls, leads and estimates slipping away before you spend more on ads.
+- [How to Read Your Call Data and Find Lost Jobs](https://www.summitvoiceai.com/articles/read-your-call-data): Your phone log already shows where jobs are leaking. Learn what to pull, how to sort missed from answered calls, and what the patterns mean.
+- [After-Hours and Storm Season Calls: Do Not Let Them Hit Voicemail](https://www.summitvoiceai.com/articles/after-hours-storm-season-calls): Storms flood your phone at the worst time. See why after-hours calls decide the season and how to answer every one, even when crews are on roofs.
+- [Voice AI for HVAC, Plumbing and Electrical Companies](https://www.summitvoiceai.com/articles/voice-ai-for-hvac-plumbing): HVAC, plumbing and electrical shops lose jobs to voicemail every day. See how voice AI sorts urgent from routine calls and books the visit.
+- [Roof Estimating Software: Faster Quotes Without Guesswork](https://www.summitvoiceai.com/articles/roof-estimating-software): Slow, inconsistent quotes cost roofers jobs. Here is what good roof estimating software should do and how to pair fast quotes with follow-up.
+- [10 Questions to Ask Before You Hire a Voice AI Vendor](https://www.summitvoiceai.com/articles/questions-before-hiring-voice-ai): Hiring a voice AI vendor is a real decision. Use these 10 questions on integrations, handoff, recordings, privacy and the written Order Form.
+- [Why Voicemail Is Where Roofing Leads Go to Die](https://www.summitvoiceai.com/articles/voicemail-is-where-leads-die): A voicemail beep feels like a second chance. For a homeowner shopping roofers, it is a signal to dial the next name. Here is what happens next.
+- [How to Book More Roof Inspections Without Hiring Office Staff](https://www.summitvoiceai.com/articles/book-roof-inspections-automatically): You do not need a full-time scheduler to fill your inspection calendar. See how voice AI answers, qualifies, books and confirms around the clock.
+- [Google Business Profile for Contractors: Turn Calls Into Booked Jobs](https://www.summitvoiceai.com/articles/google-business-profile-for-contractors): Your Google Business Profile is often the first thing a homeowner sees. Set it up to earn the call, then make sure someone answers it.
+- [Build a System, Not a Pile of Tools: The Summit Systems Approach](https://www.summitvoiceai.com/articles/systems-not-a-tool-pile): Five apps that do not talk to each other leak leads at every handoff. Here is the Audit, Build, Optimize approach Summit Systems uses to fix that.
+- [The Voice AI Revolution for Roofing & Home Services](https://www.summitvoiceai.com/articles/voice-ai-revolution-roofing): How voice AI eliminates missed calls, kills voicemails, and books jobs 24/7 with inbound, outbound, reminders, and database reactivation.
+- [All articles](https://www.summitvoiceai.com/articles)
 
-## Integrations
-ServiceTitan, Jobber, HubSpot, GoHighLevel, Zapier, Make, Google Calendar,
-Twilio, Salesforce, Outlook, Slack, AccuLynx, Roof Link, Housecall Pro.
-
-## Guarantee
-Implementation guarantee: if we do not deploy the agreed system within 30 days
-of the client completing onboarding, we keep working with no management fee
-until it is live. Except for any guarantee written in a client's Order Form,
-Summit does not guarantee any number of calls answered, leads, booked
-appointments, jobs, revenue, rankings or profit.
-
-## Core Idea
-Most service businesses do not have a lead problem. They have a leak problem.
-Missed calls, slow response, no follow-up, cold estimates, dead CRM contacts
-and no review requests. We close those gaps first.
-
-## Pages
-- Home: https://www.summitvoiceai.com/
-- How it works: https://www.summitvoiceai.com/how-it-works
-- Results and case studies: https://www.summitvoiceai.com/results
-- Hear it live (voice demos): https://www.summitvoiceai.com/voice-demos
-- What we build: https://www.summitvoiceai.com/what-we-build
-- Free missed call calculator: https://www.summitvoiceai.com/calculator
-- Industries: https://www.summitvoiceai.com/industries
-- Articles: https://www.summitvoiceai.com/articles
-- What a Missed Call Really Costs a Roofing Company: https://www.summitvoiceai.com/articles/missed-call-revenue-roofers
-- Voice AI Receptionist for Roofers: What It Does and What It Does Not: https://www.summitvoiceai.com/articles/voice-ai-receptionist-for-roofers
-- Answering Service vs AI Receptionist: Which One Books More Jobs: https://www.summitvoiceai.com/articles/answering-service-vs-ai-receptionist
-- Speed to Lead: Why the First Contractor to Answer Wins the Job: https://www.summitvoiceai.com/articles/speed-to-lead-home-services
-- Estimate Follow-Up for Roofers: How to Stop Quotes Going Cold: https://www.summitvoiceai.com/articles/estimate-follow-up-roofing
-- How to Reactivate Old Leads Sitting in Your CRM: https://www.summitvoiceai.com/articles/reactivate-old-leads-crm
-- Review Automation for Contractors: Ask Every Customer, Every Time: https://www.summitvoiceai.com/articles/review-automation-contractors
-- SEO for Roofers: What Actually Moves the Needle: https://www.summitvoiceai.com/articles/seo-for-roofers-basics
-- What a Smart Website Does That a Brochure Site Cannot: https://www.summitvoiceai.com/articles/smart-website-for-contractors
-- CRM Automation for Contractors: Start With These Five Workflows: https://www.summitvoiceai.com/articles/crm-automation-for-contractors
-- The Revenue Leak Audit: A 10 Point Checklist for Contractors: https://www.summitvoiceai.com/articles/revenue-leak-audit-checklist
-- How to Read Your Call Data and Find Lost Jobs: https://www.summitvoiceai.com/articles/read-your-call-data
-- After-Hours and Storm Season Calls: Do Not Let Them Hit Voicemail: https://www.summitvoiceai.com/articles/after-hours-storm-season-calls
-- Voice AI for HVAC, Plumbing and Electrical Companies: https://www.summitvoiceai.com/articles/voice-ai-for-hvac-plumbing
-- Roof Estimating Software: Faster Quotes Without Guesswork: https://www.summitvoiceai.com/articles/roof-estimating-software
-- 10 Questions to Ask Before You Hire a Voice AI Vendor: https://www.summitvoiceai.com/articles/questions-before-hiring-voice-ai
-- Why Voicemail Is Where Roofing Leads Go to Die: https://www.summitvoiceai.com/articles/voicemail-is-where-leads-die
-- How to Book More Roof Inspections Without Hiring Office Staff: https://www.summitvoiceai.com/articles/book-roof-inspections-automatically
-- Google Business Profile for Contractors: Turn Calls Into Booked Jobs: https://www.summitvoiceai.com/articles/google-business-profile-for-contractors
-- Build a System, Not a Pile of Tools: The Summit Systems Approach: https://www.summitvoiceai.com/articles/systems-not-a-tool-pile
-- Terms: https://www.summitvoiceai.com/terms-of-service
-- Privacy: https://www.summitvoiceai.com/privacy-policy
-- Cookie policy: https://www.summitvoiceai.com/cookie-policy
-
-## Keywords
-voice AI receptionist, AI receptionist for contractors, AI receptionist for
-roofers, business systems builder, revenue leak audit, automation specialist,
-missed call recovery, AI automations, CRM and follow-up automation, SEO for
-roofers, smart website builder, estimating software for roofers, review
-automation, home service AI, Summit Voice AI, Summit Systems, Summit Estimates,
-Summit Marketing Group, voice AI Maryland, Frederick Maryland, Germantown
-Maryland, DC Baltimore contractors
+## Optional
+- [Full context for language models](https://www.summitvoiceai.com/llms-full.txt): who we are, divisions, services, how it works, proof, FAQs, how to cite.
+- [Sitemap](https://www.summitvoiceai.com/sitemap.xml)
+- [Privacy Policy](https://www.summitvoiceai.com/privacy-policy) | [Terms of Service](https://www.summitvoiceai.com/terms-of-service)
