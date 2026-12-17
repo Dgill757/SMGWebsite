@@ -483,7 +483,17 @@ export default function SummitWidget() {
             ? "End the Summit Voice AI demo call"
             : "Talk to the Summit Voice AI receptionist demo with your microphone"
         }
-        onClick={handleOrbClick}
+        onClick={(e) => {
+          // Only the orb itself starts a call. A stray tap on an orbiting logo or empty ring does nothing.
+          // Keyboard activation reports detail 0, which always counts.
+          if (e.detail !== 0) {
+            const r = e.currentTarget.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            if (Math.hypot(dx, dy) > orbSize * 0.8) return;
+          }
+          handleOrbClick();
+        }}
         style={{
           position: "relative",
           width: containerSize,

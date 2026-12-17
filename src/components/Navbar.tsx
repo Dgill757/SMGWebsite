@@ -100,7 +100,7 @@ const Navbar: React.FC = () => {
         solid ? 'border-b border-white/10 bg-summit-midnight/95 backdrop-blur' : 'bg-transparent'
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => window.scrollTo(0, 0)}
@@ -163,7 +163,7 @@ const Navbar: React.FC = () => {
 
       {menuOpen && (
         <div id="mobile-menu" ref={menuRef} className="max-h-[calc(100svh-68px)] overflow-y-auto border-t border-white/10 bg-summit-midnight lg:hidden">
-          <div className="mx-auto flex max-w-[1280px] flex-col px-5 py-3 sm:px-6">
+          <div className="mx-auto flex max-w-[1240px] flex-col px-5 py-3 sm:px-6">
             {[...NAV_LINKS, ...MORE_LINKS].map(({ label, to }) => (
               <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
                 {label}

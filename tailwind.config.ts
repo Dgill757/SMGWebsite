@@ -84,8 +84,9 @@ export default {
 				}
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
-				display: ['Montserrat', 'Inter', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
+				sans: ['Switzer', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
+				display: ['"Cabinet Grotesk"', 'Switzer', 'system-ui', 'Segoe UI', 'Arial', 'sans-serif'],
+				mono: ['ui-monospace', '"SF Mono"', '"Cascadia Mono"', '"Segoe UI Mono"', 'Consolas', 'monospace'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
