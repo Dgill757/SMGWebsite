@@ -150,7 +150,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
                 i === step ? 'border-summit-blue bg-summit-blue text-white' : i < step ? 'border-summit-blue/30 bg-white text-summit-blue' : 'border-summit-line bg-white text-summit-slate'
               }`}
             >
-              <span className="block text-[10.5px] font-semibold opacity-80">Step {i + 1}</span>
+              <span className="block text-[11px] font-semibold">Step {i + 1}</span>
               {s}
             </button>
           </li>

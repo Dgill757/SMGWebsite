@@ -96,7 +96,7 @@ export function Transcript({ shown, className = '' }: { shown: number; className
                 : 'rounded-br-sm bg-white/10 text-white/90'
             }`}
           >
-            <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-wider opacity-70">
+            <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wider">
               {line.who === 'ava' ? 'Ava' : 'Caller'}
             </span>
             {line.text}

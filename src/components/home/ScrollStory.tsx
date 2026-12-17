@@ -121,7 +121,7 @@ const ScrollStory: React.FC = () => {
           <h2 id="story-heading" className="mt-3 max-w-[640px] font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[46px]">
             See what the summit of your business looks like.
           </h2>
-          <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-white/75">From first ring to finished job, one system. Scroll to climb it.</p>
+          <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-white/75">From first ring to finished job, one system.{enhanced ? " Scroll to climb it." : ""}</p>
 
           {!enhanced && (
             <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-summit-midnight-2/60 p-2 sm:p-4">

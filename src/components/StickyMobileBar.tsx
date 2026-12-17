@@ -11,7 +11,7 @@ const StickyMobileBar: React.FC = () => (
     <a
       href={COMPANY.phoneHref}
       className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-summit-cyan font-display text-[15px] font-bold text-summit-midnight"
-      aria-label={`Call ${COMPANY.phone}`}
+      aria-label={`Call now, ${COMPANY.phone}`}
     >
       <Phone size={17} aria-hidden="true" /> Call now
     </a>

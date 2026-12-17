@@ -40,7 +40,7 @@ const StaticSummit: React.FC<Props> = ({ leak = 0.7, fill = 0.6, peak = 1, label
 
   return (
     <svg
-      viewBox="0 0 800 480"
+      viewBox="0 100 800 380"
       role="img"
       aria-label="A mountain showing the path from missed calls to the summit of your business: calls answered, leads followed up, estimates won, reviews collected and cash collected."
       className={className}
