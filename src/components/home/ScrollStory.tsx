@@ -156,7 +156,7 @@ const ScrollStory: React.FC = () => {
             >
               Book a 30 minute call
             </a>
-            <a href="#calculator" className="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-[13px] font-display text-[15px] font-bold text-white transition-colors hover:bg-white/10">
+            <a href="#journey" className="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-[13px] font-display text-[15px] font-bold text-white transition-colors hover:bg-white/10">
               See what your leaks cost
             </a>
             <Link to="/how-it-works" className="py-2 text-[15px] font-semibold text-summit-cyan underline-offset-4 hover:underline">

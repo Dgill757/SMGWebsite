@@ -4,6 +4,7 @@ import SceneLayer from '@/components/three/SceneLayer';
 import StaticSummit from '@/components/three/StaticSummit';
 import type { SceneParams } from '@/components/three/SummitScene';
 import { Section } from '@/components/layout/Section';
+import { getJourney } from '@/lib/journey';
 
 /**
  * Missed call revenue calculator, as a short customer journey.
@@ -93,8 +94,10 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
   const [step, setStep] = useState(0);
 
   // Step 1: your phones (per day, because nobody knows their monthly call volume)
-  const [callsPerDay, setCallsPerDay] = useState(14);
-  const [missedPerDay, setMissedPerDay] = useState(4);
+  // Pre-filled from "Tell us about your business" (this tab's session only) when the visitor already answered it.
+  const [journeyMissed] = useState(() => getJourney().missed);
+  const [callsPerDay, setCallsPerDay] = useState(() => Math.max(14, (getJourney().missed ?? 0) + 6));
+  const [missedPerDay, setMissedPerDay] = useState(journeyMissed ?? 4);
   // Step 2: your jobs
   const [avgJobValue, setAvgJobValue] = useState(9500);
   const [closeRate, setCloseRate] = useState(40);

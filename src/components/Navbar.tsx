@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { COMPANY, BOOKING_LINKS } from '@/data/company';
+import SoundToggle from './SoundToggle';
 
 /** Five links, one phone, one button. Everything else is reachable from the pages and the footer. */
 const NAV_LINKS = [
@@ -68,7 +69,8 @@ const Navbar: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <SoundToggle className="hidden xl:inline-flex" />
           <a
             href={COMPANY.phoneHref}
             className="hidden items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10 md:inline-flex"
@@ -111,6 +113,7 @@ const Navbar: React.FC = () => {
                 {label}
               </Link>
             ))}
+            <SoundToggle label className="w-full justify-start px-2 py-3.5 text-base" />
             <a href={REVENUE_RECOVERY_URL} target="_blank" rel="noopener noreferrer" className="rounded-md px-2 py-3.5 text-base font-medium text-white/90 hover:bg-white/10">
               Revenue Recovery
             </a>

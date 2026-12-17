@@ -37,3 +37,12 @@
   .sv-slide-up, .sv-wave-bar, .sv-dot, .sv-marquee { animation: none; }
   .sv-marquee-wrap { overflow-x: auto !important; }
 }
+
+/* Guided journey: question panels slide in from the side. Content is visible without it. */
+@keyframes sv-journey-r { from { transform: translateX(18px); } to { transform: none; } }
+@keyframes sv-journey-l { from { transform: translateX(-18px); } to { transform: none; } }
+.sv-journey-in-r { animation: sv-journey-r 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sv-journey-in-l { animation: sv-journey-l 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .sv-journey-in-r, .sv-journey-in-l { animation: none; }
+}

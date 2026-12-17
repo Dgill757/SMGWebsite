@@ -1,10 +1,11 @@
 import { SERVICES } from '@/data/services';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { BOOKING_LINKS, COMPANY } from '@/data/company';
+import { MAKE_WEBHOOK_URL, getJourney, journeySummary } from '@/lib/journey';
 
-const WEBHOOK_URL = 'https://hook.us1.make.com/z4gfd71t668ji99fhqbiwazr82986xb7';
+const WEBHOOK_URL = MAKE_WEBHOOK_URL;
 
 const EXPLORE = [
   { label: 'How it works', href: '/how-it-works' },
@@ -36,14 +37,31 @@ const linkCls = 'text-[15px] text-white/80 hover:text-white hover:underline';
 const Footer: React.FC = () => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [hp, setHp] = useState(''); // honeypot: real people never see or fill this
+
+  // If the visitor already told us about their business in this tab, pre-fill the form (nothing is sent until they press the button).
+  useEffect(() => {
+    const j = getJourney();
+    if (!j.trade && !j.name && !j.phone && !j.email) return;
+    setForm((f) => ({
+      name: f.name || j.name || '',
+      email: f.email || j.email || '',
+      phone: f.phone || j.phone || '',
+      message: f.message || (j.trade ? `${journeySummary(j)}.` : ''),
+    }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (hp) { setStatus('success'); return; } // bot: pretend it worked, send nothing
     setStatus('loading');
+    const ctrl = new AbortController();
+    const t = window.setTimeout(() => ctrl.abort(), 10000);
     try {
       const res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
         body: JSON.stringify({ ...form, source: 'footer-contact', timestamp: new Date().toISOString() }),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
@@ -51,6 +69,8 @@ const Footer: React.FC = () => {
       setForm({ name: '', email: '', phone: '', message: '' });
     } catch {
       setStatus('error');
+    } finally {
+      window.clearTimeout(t);
     }
   };
 
@@ -131,6 +151,10 @@ const Footer: React.FC = () => {
               </p>
             ) : (
               <form onSubmit={handleSubmit} className="mt-4 space-y-3" noValidate={false}>
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="ft-company-site">Leave this empty</label>
+                  <input id="ft-company-site" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+                </div>
                 <div>
                   <label htmlFor="ft-name" className="sr-only">Name</label>
                   <input id="ft-name" required autoComplete="name" placeholder="Your name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -156,6 +180,9 @@ const Footer: React.FC = () => {
                 >
                   {status === 'loading' ? 'Sending...' : 'Send message'}
                 </button>
+                <p className="text-[12.5px] leading-snug text-white/60">
+                  By sending this you agree we may contact you about your message. See our <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.
+                </p>
                 {status === 'error' && (
                   <p role="alert" className="text-sm text-[#ff9aa2]">
                     That did not go through. Please call {COMPANY.phone} or email {COMPANY.email}.
