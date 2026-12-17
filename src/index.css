@@ -1,3 +1,8 @@
+@font-face { font-family: 'Cabinet Grotesk'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/cabinet-grotesk-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cabinet Grotesk'; font-weight: 800; font-style: normal; font-display: swap; src: url('/fonts/cabinet-grotesk-800.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/switzer-400.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/switzer-500.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/switzer-600.woff2') format('woff2'); }
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -959,5 +964,5 @@ img, iframe, video, embed {
 .btn-2.on-light { color: #0B1426; background: #fff; border-color: #C9D3E4; }
 .btn-2.on-light svg { color: #0066FF; }
 .btn-2.on-light:hover { border-color: #0066FF; }
-.btn-1:focus-visible, .btn-2:focus-visible { outline: 2px solid #00D9F5; outline-offset: 3px; }
+.btn-1:focus-visible, .btn-2:focus-visible { outline: 2px solid #0066FF; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(255,255,255,0.92); }
 }

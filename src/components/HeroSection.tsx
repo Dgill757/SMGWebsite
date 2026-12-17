@@ -121,7 +121,7 @@ const HeroSection: React.FC = () => {
         mode="hero"
         paramsRef={sceneParams}
         offsetX={peakOffset}
-        className="absolute inset-0 -z-10 hidden opacity-[0.7] md:block"
+        className="absolute inset-0 -z-10 hidden md:block"
         fallback={
           <StaticSummit
             leak={0.6}
@@ -156,8 +156,8 @@ const HeroSection: React.FC = () => {
             </h1>
 
             <p className="t-lede mt-4 text-[color:var(--on-dark-body)] lg:mt-5 lg:max-w-[520px]">
-              <span className="hidden sm:inline">Ava is a voice AI receptionist for roofers and contractors. </span>
-              She answers every call, books the inspection and follows up on every lead.
+              <span className="sm:hidden">Voice AI that answers every call, books the inspection and follows up on every lead.</span>
+              <span className="hidden sm:inline">Ava is a voice AI receptionist for roofers and contractors. She answers every call, books the inspection and follows up on every lead.</span>
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8">

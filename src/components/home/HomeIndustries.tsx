@@ -39,7 +39,7 @@ const HomeIndustries: React.FC = () => (
           }}
         >
           <div className="relative">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/12 text-white">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.12] text-white">
               <Wrench size={24} aria-hidden="true" />
             </span>
             <p className="t-eyebrow mt-6 text-white/85">Where we started</p>

@@ -370,6 +370,7 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
   }, [scale]);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loop = (now: number) => {
       if (!isPausedRef.current) {
         if (lastTimeRef.current !== null) {
@@ -388,7 +389,8 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
       } else {
         lastTimeRef.current = null;
       }
-      rafRef.current = requestAnimationFrame(loop);
+      // Reduced motion: place the logos once and stop.
+      if (!reduced) rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
     return () => {
