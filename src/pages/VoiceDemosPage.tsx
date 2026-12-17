@@ -20,9 +20,7 @@ const VoiceDemosPage: React.FC = () => (
         lede="Call the demo line, start a browser call, or listen to recorded calls. It takes a minute and it is the fastest way to know if it sounds right for your company."
       />
       <Widget />
-      <div className="bg-white text-summit-ink">
-        <DemoCallsSection />
-      </div>
+      <DemoCallsSection cta={false} />
       <PageCTA />
     </main>
   </>

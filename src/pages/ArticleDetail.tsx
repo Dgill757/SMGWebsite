@@ -1,41 +1,78 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, Tag, ExternalLink, Home, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { SEO, getFAQSchema, getBreadcrumbSchema } from '@/lib/seo';
 import { COMPANY } from '@/data/company';
 import { getArticleBySlug, getAllArticles } from '@/data/articles';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import type { Article } from '@/data/articles';
+import { categoryFor, formatArticleDate, readingTime, relatedArticles } from '@/data/articleCategories';
 import RawHtmlBlock from '@/components/RawHtmlBlock';
+import { Section, SectionHeader } from '@/components/layout/Section';
 import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbPage,
-} from '@/components/ui/breadcrumb';
+  ArticleCard,
+  InlineCTA,
+  ReadingProgress,
+  TableOfContents,
+  slugifyHeading,
+  useStickyFix,
+} from '@/components/articles/ArticleBits';
+import type { TocItem } from '@/components/articles/ArticleBits';
 
+/** Looks the article up first, so the view below can use hooks without any early return before them. */
 const ArticleDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  
-  if (!slug) {
-    return <Navigate to="/articles" replace />;
-  }
-
-  const article = getArticleBySlug(slug);
-
+  const article = slug ? getArticleBySlug(slug) : undefined;
   if (!article) {
     return <Navigate to="/articles" replace />;
   }
+  return <ArticleView key={article.slug} article={article} />;
+};
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const bodyRef = React.useRef<HTMLDivElement>(null);
+  const roiRef = React.useRef<HTMLDetailsElement>(null);
+  const [toc, setToc] = React.useState<TocItem[]>([]);
+  const [midSlot, setMidSlot] = React.useState<HTMLElement | null>(null);
+
+  useStickyFix(rootRef);
+
+  // Rich legacy article (its own styles and charts) gets the full width, plain articles get a 72ch reading column.
+  const rich = /<script|<style/i.test(article.content_html);
+
+  // Build the table of contents from the rendered headings (RawHtmlBlock fills the body in its own effect, which runs before this one).
+  React.useEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+    const used = new Set<string>();
+    const heads = Array.from(body.querySelectorAll<HTMLElement>('h2'));
+    const items: TocItem[] = heads.map((h) => {
+      if (!h.id) h.id = slugifyHeading(h.textContent || '', used);
+      return { id: h.id, text: (h.textContent || '').trim() };
     });
-  };
+    // Only one h1 per page: the title above. Keep any h1 inside the article text as a visual heading but announce it as h2.
+    body.querySelectorAll('h1').forEach((h) => {
+      h.setAttribute('role', 'heading');
+      h.setAttribute('aria-level', '2');
+    });
+    setToc(items);
+    if (heads.length >= 3) {
+      const slot = document.createElement('div');
+      slot.setAttribute('data-article-cta-slot', '');
+      heads[Math.floor(heads.length / 2)].before(slot);
+      setMidSlot(slot);
+    }
+    return () => {
+      body.querySelectorAll('[data-article-cta-slot]').forEach((n) => n.remove());
+      setMidSlot(null);
+    };
+  }, [article.slug]);
+
+  // Open the calculator when someone arrives on #roi-calculator.
+  React.useEffect(() => {
+    if (window.location.hash === '#roi-calculator' && roiRef.current) roiRef.current.open = true;
+  }, []);
 
   React.useEffect(() => {
     // Load Chart.js and initialize all charts
@@ -386,13 +423,9 @@ const ArticleDetail: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const related = getAllArticles()
-    .filter((a) => a.slug !== article.slug)
-    .map((a) => ({ a, score: a.tags.filter((t) => article.tags.includes(t)).length + (a.category && a.category === article.category ? 2 : 0) }))
-    .filter((x) => x.score > 0)
-    .sort((x, y) => y.score - x.score)
-    .slice(0, 3)
-    .map((x) => x.a);
+  const related = relatedArticles(article, getAllArticles(), 3);
+  const category = categoryFor(article);
+  const byline = article.division === 'Summit Voice AI' || !article.division ? COMPANY.divisionLine : `${article.division}, a division of Summit Systems`;
 
   return (
     <>
@@ -412,7 +445,7 @@ const ArticleDetail: React.FC = () => {
             mainEntityOfPage: `${COMPANY.site}/articles/${article.slug}`,
             author: { '@type': 'Person', name: COMPANY.founder, jobTitle: COMPANY.founderTitle },
             publisher: { '@type': 'Organization', name: COMPANY.brand, url: COMPANY.site, logo: { '@type': 'ImageObject', url: `${COMPANY.site}/brand/icon-512.png` } },
-            about: article.category || article.tags[0],
+            about: categoryFor(article),
           },
           getBreadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -422,132 +455,88 @@ const ArticleDetail: React.FC = () => {
           ...(article.faqs && article.faqs.length ? [getFAQSchema(article.faqs)] : []),
         ]}
       />
-      
-      <main className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
-        <div className="container mx-auto px-4 pt-24 pb-8 max-w-6xl">
-          {/* Breadcrumbs */}
-          <Breadcrumb className="mb-6">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/" className="flex items-center">
-                    <Home className="w-4 h-4 mr-1" />
+
+      <ReadingProgress targetId="article-body" />
+
+      <main id="main-content" ref={rootRef as React.RefObject<HTMLElement>}>
+        <header className="relative isolate overflow-hidden bg-summit-midnight pb-10 pt-[104px] text-white sm:pb-14 sm:pt-[120px]">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_80%_at_85%_0%,rgba(0,102,255,0.28),transparent_70%)]" />
+          <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" className="mb-5">
+              <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-[13px] text-white/70">
+                <li>
+                  <Link to="/" className="hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-cyan">
                     Home
                   </Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>
-                <ChevronRight className="w-4 h-4" />
-              </BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/articles">Articles & Reports</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator>
-                <ChevronRight className="w-4 h-4" />
-              </BreadcrumbSeparator>
-              <BreadcrumbItem>
-                <BreadcrumbPage className="line-clamp-1">{article.title}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight size={14} />
+                </li>
+                <li>
+                  <Link to="/articles" className="hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-summit-cyan">
+                    Articles
+                  </Link>
+                </li>
+              </ol>
+            </nav>
+            <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-cyan">{category}</p>
+            <h1 className="mt-3 max-w-[900px] font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px] lg:text-[52px]">
+              {article.title}
+            </h1>
+            <p className="mt-4 max-w-[68ch] text-[17px] leading-relaxed text-white/80 sm:text-lg">{article.excerpt}</p>
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-white/70">
+              <span>{byline}</span>
+              <span aria-hidden="true">&middot;</span>
+              <time dateTime={article.published_at}>{formatArticleDate(article.published_at)}</time>
+              <span aria-hidden="true">&middot;</span>
+              <span>{readingTime(article)} min read</span>
+            </p>
+          </div>
+        </header>
 
-          {/* Back to Articles Link */}
-          <Button variant="ghost" asChild className="mb-6 p-0">
-            <Link to="/articles" className="flex items-center text-muted-foreground hover:text-foreground">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Articles
-            </Link>
-          </Button>
+        <div className="bg-white">
+          <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-6 sm:py-14 lg:px-8">
+            <div className="lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12">
+              <aside className="lg:self-start lg:sticky lg:top-[96px] lg:max-h-[calc(100vh-120px)] lg:overflow-y-auto">
+                <TableOfContents items={toc} />
+              </aside>
 
-          {/* Article Header */}
-          <header className="mb-12 text-center">
-            <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 rounded-3xl p-8 md:p-12 border border-primary/20 shadow-lg">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground mb-6 leading-tight">
-                {article.title}
-              </h1>
-              
-              {/* Meta Information */}
-              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground mb-6">
-                <div className="flex items-center bg-card/50 rounded-full px-4 py-2 border">
-                  <Calendar className="w-4 h-4 mr-2" />
-                  <span className="font-medium">{formatDate(article.published_at)}{article.read_time ? ` · ${article.read_time} min read` : ''}</span>
+              <article id="article-body" className="min-w-0">
+                <div className={`svai-article ${rich ? 'svai-article-rich' : ''}`}>
+                  <div ref={bodyRef}>
+                    <RawHtmlBlock html={article.content_html} className="article-content svai-prose" />
+                  </div>
+                  {midSlot && createPortal(<InlineCTA variant="mid" bookHref={article.cta_booking_url} />, midSlot)}
                 </div>
-                {article.category && (
-                  <div className="flex items-center rounded-full bg-summit-blue/10 px-4 py-2 font-semibold text-summit-blue">{article.category}</div>
-                )}
-                <div className="flex items-center flex-wrap gap-2">
-                  <Tag className="w-4 h-4" />
-                  {article.tags.map(tag => (
-                    <Badge key={tag} variant="secondary" className="text-xs capitalize font-medium">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                {article.excerpt}
-              </p>
-            </div>
-          </header>
 
-          {/* Article Content */}
-          <article className="prose prose-lg prose-slate max-w-none mb-16">
-            <div className="bg-card rounded-3xl shadow-xl border border-border/50 overflow-hidden">
-              <RawHtmlBlock 
-                html={article.content_html}
-                className="article-content"
-              />
-            </div>
-          </article>
-
-          {/* Enhanced CTA */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-primary via-primary to-primary/80 rounded-3xl p-8 md:p-12 text-center text-primary-foreground shadow-2xl mb-16 border border-primary/20">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-pulse"></div>
-            <div className="relative z-10">
-              <h3 className="text-2xl md:text-3xl font-black mb-4">
-                Find out where you are losing jobs.
-              </h3>
-              <p className="text-primary-foreground/90 mb-6 text-lg max-w-2xl mx-auto leading-relaxed">
-                Book a 30 minute call. We will look at how your calls and leads are handled today and tell you what we would fix first. Or hear it live at (240) 474-0668.
-              </p>
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="text-lg px-10 py-4 font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-              >
-                <a
-                  href={article.cta_booking_url}
-                  className="inline-flex items-center"
-                >
-                  Book a 30 minute call
-                  <ExternalLink className="w-5 h-5 ml-2" />
-                </a>
-              </Button>
+                <InlineCTA variant="end" bookHref={article.cta_booking_url} />
+              </article>
             </div>
           </div>
+        </div>
 
-          {related.length > 0 && (
-            <section aria-labelledby="related-heading" className="mb-16">
-              <h2 id="related-heading" className="mb-6 font-display text-2xl font-extrabold text-summit-ink">Keep reading</h2>
-              <ul className="grid gap-4 md:grid-cols-3">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link to={`/articles/${r.slug}`} className="block h-full rounded-2xl border border-summit-line bg-white p-5 transition-colors hover:border-summit-blue/50">
-                      <span className="font-display text-base font-bold leading-snug text-summit-ink">{r.title}</span>
-                      <span className="mt-2 block text-sm text-summit-slate">{r.excerpt}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+        {related.length > 0 && (
+          <Section tone="platinum" labelledBy="related-heading">
+            <SectionHeader id="related-heading" eyebrow="Keep reading" title="More for your business" />
+            <ul className="mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug} className="min-w-0">
+                  <ArticleCard article={r} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
 
+        <Section tone="white" labelledBy="roi-summary-heading" className="!py-10 sm:!py-12">
+          <details ref={roiRef} className="group rounded-2xl border border-summit-line bg-summit-platinum">
+            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-[17px] font-bold text-summit-ink [&::-webkit-details-marker]:hidden">
+              <span id="roi-summary-heading">Run the numbers on your own business</span>
+              <span aria-hidden="true" className="text-summit-blue transition-transform group-open:rotate-180">&#9662;</span>
+            </summary>
+            <div className="px-3 pb-5 sm:px-5">
           {/* ROI Calculator */}
-          <section id="roi-calculator" className="my-20">
+          <section id="roi-calculator" className="my-4">
             <style>
               {`
                 /* --- INPUT UX PATCH --- */
@@ -980,158 +969,113 @@ const ArticleDetail: React.FC = () => {
               `}
             </script>
           </section>
-        </div>
+            </div>
+          </details>
+        </Section>
       </main>
 
       <style>{`
-        .article-content {
-          line-height: 1.8;
-          padding: 2rem;
+        /* Reading column. Scoped under .svai-article so it beats the inline styles some articles ship with. */
+        .svai-article .article-content {
+          background: transparent !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          font-family: inherit;
+          color: #1A2233;
+          font-size: 1.0625rem;
+          line-height: 1.7;
+          max-width: 72ch;
+          overflow-wrap: break-word;
         }
-        
-        .article-content h1,
-        .article-content h2,
-        .article-content h3,
-        .article-content h4 {
-          margin-top: 3rem;
-          margin-bottom: 1.5rem;
-          font-weight: 800;
+        .svai-article.svai-article-rich .article-content { max-width: none; font-size: 1.0625rem; }
+        @media (min-width: 768px) { .svai-article .article-content { font-size: 1.125rem; } }
+
+        .svai-article .article-content h2:not([class]) {
+          font-family: 'Montserrat', Inter, sans-serif;
+          font-size: 1.625rem;
           line-height: 1.2;
-          color: hsl(var(--foreground));
+          font-weight: 800;
+          letter-spacing: -0.01em;
+          color: #1A2233;
+          margin: 2.75rem 0 1rem;
+          scroll-margin-top: 140px;
         }
-        
-        .article-content h1 {
-          font-size: 2.75rem;
-          background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary)) 70%, hsl(var(--accent)));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+        .svai-article .article-content h3:not([class]) {
+          font-family: 'Montserrat', Inter, sans-serif;
+          font-size: 1.25rem;
+          line-height: 1.3;
+          font-weight: 700;
+          color: #1A2233;
+          margin: 2rem 0 0.75rem;
         }
-        
-        .article-content h2 {
-          font-size: 2.25rem;
-          color: hsl(var(--primary));
+        .svai-article .article-content h2[id] { scroll-margin-top: 140px; }
+        @media (min-width: 768px) {
+          .svai-article .article-content h2:not([class]) { font-size: 2rem; }
+          .svai-article .article-content h3:not([class]) { font-size: 1.375rem; }
         }
-        
-        .article-content h3 {
-          font-size: 1.75rem;
-          color: hsl(var(--primary));
+        .svai-article .article-content > :first-child { margin-top: 0; }
+
+        .svai-article .article-content p:not([class]) { margin: 0 0 1.25rem; color: #1A2233; font-size: inherit; line-height: 1.7; }
+        .svai-article .article-content a:not([class]) { color: #0066FF; text-decoration: underline; text-underline-offset: 3px; }
+        .svai-article .article-content a:not([class]):hover { color: #0058dd; }
+        .svai-article .article-content strong { font-weight: 700; }
+
+        .svai-article .article-content ul:not([class]),
+        .svai-article .article-content ol:not([class]) { margin: 0 0 1.5rem; padding-left: 1.5rem; }
+        .svai-article .article-content ul:not([class]) { list-style: disc; }
+        .svai-article .article-content ol:not([class]) { list-style: decimal; }
+        .svai-article .article-content li:not([class]) { margin: 0 0 0.5rem; padding-left: 0.25rem; color: #1A2233; }
+        .svai-article .article-content li::marker { color: #0066FF; font-weight: 700; }
+
+        .svai-article .article-content blockquote {
+          margin: 2rem 0;
+          padding: 0.25rem 0 0.25rem 1.25rem;
+          border-left: 4px solid #0066FF;
+          color: #5A6577;
+          font-size: 1.1875rem;
+          line-height: 1.6;
         }
-        
-        .article-content h4 {
-          font-size: 1.375rem;
-        }
-        
-        .article-content p {
-          margin-bottom: 1.75rem;
-          color: hsl(var(--muted-foreground));
-          font-size: 1.125rem;
-        }
-        
-        .article-content ul,
-        .article-content ol {
-          margin-bottom: 2rem;
-          padding-left: 2rem;
-        }
-        
-        .article-content li {
-          margin-bottom: 0.75rem;
-          color: hsl(var(--muted-foreground));
-        }
-        
-        .article-content img {
-          max-width: 100%;
-          height: auto;
-          border-radius: 1rem;
-          margin: 2rem auto;
+        .svai-article .article-content blockquote p { color: inherit !important; margin: 0; }
+
+        .svai-article .article-content table {
           display: block;
-          box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+          width: 100%;
+          max-width: 100%;
+          overflow-x: auto;
+          margin: 0 0 1.75rem;
+          border-collapse: collapse;
+          font-size: 0.9375rem;
+          line-height: 1.5;
+          -webkit-overflow-scrolling: touch;
         }
-        
-        .article-content canvas {
-          max-width: 100% !important;
-          height: auto !important;
-          border-radius: 0.75rem;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-        
-        .article-content .chart-container {
+        .svai-article .article-content th,
+        .svai-article .article-content td { padding: 0.65rem 0.85rem; border: 1px solid #DCE3EE; text-align: left; vertical-align: top; min-width: 7rem; }
+        .svai-article .article-content th { background: #F5F7FA; font-weight: 700; color: #1A2233; }
+
+        .svai-article .article-content img { max-width: 100%; height: auto; border-radius: 1rem; margin: 2rem 0; display: block; }
+        .svai-article .article-content canvas { max-width: 100% !important; }
+        .svai-article .article-content hr { border: 0; border-top: 1px solid #DCE3EE; margin: 2.5rem 0; }
+        .svai-article .article-content section { margin: 2rem 0; }
+        .svai-article .article-content .chart-container {
           margin: 2rem auto;
           padding: 1rem;
-          background: hsl(var(--card));
+          background: #fff;
           border-radius: 1rem;
-          border: 1px solid hsl(var(--border));
-          box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+          border: 1px solid #DCE3EE;
         }
-        
-        .article-content section {
-          margin: 3rem 0;
-        }
-        
-        .article-content .bg-white {
-          background: hsl(var(--card)) !important;
-          border: 1px solid hsl(var(--border));
-        }
-        
-        .article-content .bg-gray-50 {
-          background: hsl(var(--muted)) !important;
-        }
-        
-        .article-content .text-gray-700 {
-          color: hsl(var(--foreground)) !important;
-        }
-        
-        .article-content .text-gray-600 {
-          color: hsl(var(--muted-foreground)) !important;
-        }
-        
-        @media (max-width: 768px) {
-          .article-content {
-            font-size: 1rem;
-            padding: 1.5rem;
-          }
-          
-          .article-content h1 {
-            font-size: 2rem;
-          }
-          
-          .article-content h2 {
-            font-size: 1.75rem;
-          }
-          
-          .article-content h3 {
-            font-size: 1.5rem;
-          }
-          
-          .article-content h4 {
-            font-size: 1.25rem;
-          }
-          
-          .article-content canvas {
-            height: 250px !important;
-          }
-          
-          .article-content .chart-container {
-            height: 280px !important;
-          }
-        }
-        
-        /* Chart responsiveness improvements */
-        .article-content .chart-container canvas {
-          display: block !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-        }
-        
-        /* Loading state for charts */
-        .article-content .chart-container:empty::after {
+        .svai-article .article-content .chart-container canvas { display: block !important; visibility: visible !important; opacity: 1 !important; }
+        .svai-article .article-content .chart-container:empty::after {
           content: 'Loading chart...';
           display: flex;
           align-items: center;
           justify-content: center;
           height: 100%;
-          color: hsl(var(--muted-foreground));
+          color: #5A6577;
           font-style: italic;
+        }
+        @media (max-width: 768px) {
+          .svai-article .article-content canvas { height: 250px !important; }
+          .svai-article .article-content .chart-container { height: 280px !important; }
         }
       `}</style>
     </>

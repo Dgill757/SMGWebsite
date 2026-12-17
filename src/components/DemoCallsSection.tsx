@@ -1,207 +1,71 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
+import { Play } from 'lucide-react';
+import { Section, SectionHeader, CTARow } from '@/components/layout/Section';
 
-// ── Video data, swap YouTube IDs when real demos are ready ──────────────────
+// ── Video data, swap sources when new demos are ready ───────────────────────
 const VIDEOS = [
-  {
-    src: '/Demo-videos/Roofing-Demo-compressed.mp4',
-    poster: '/Demo-videos/Roofing-Demo-poster.jpg',
-    title: 'AI Roofing Demo',
-    tag: 'Home Services',
-    accent: '#00D9F5',
-  },
-  {
-    src: '/Demo-videos/Deck-Landscaping-demo-compressed.mp4',
-    poster: '/Demo-videos/Deck-Landscaping-demo-poster.jpg',
-    title: 'AI Deck & Landscaping Demo',
-    tag: 'Home Services',
-    accent: '#0066FF',
-  },
-  {
-    src: '/Demo-videos/Pool-Demo-compressed.mp4',
-    poster: '/Demo-videos/Pool-Demo-poster.jpg',
-    title: 'AI Pool Demo',
-    tag: 'Home Services',
-    accent: '#FBBF24',
-  },
-  {
-    src: '/Demo-videos/Real-Estate-Demo-compressed.mp4',
-    poster: '/Demo-videos/Real-Estate-Demo-poster.jpg',
-    title: 'AI Realtor Demo',
-    tag: 'Real Estate',
-    accent: '#00D9F5',
-  },
+  { src: '/Demo-videos/Roofing-Demo-compressed.mp4', poster: '/Demo-videos/Roofing-Demo-poster.jpg', title: 'AI Roofing Demo', tag: 'Home Services' },
+  { src: '/Demo-videos/Deck-Landscaping-demo-compressed.mp4', poster: '/Demo-videos/Deck-Landscaping-demo-poster.jpg', title: 'AI Deck & Landscaping Demo', tag: 'Home Services' },
+  { src: '/Demo-videos/Pool-Demo-compressed.mp4', poster: '/Demo-videos/Pool-Demo-poster.jpg', title: 'AI Pool Demo', tag: 'Home Services' },
+  { src: '/Demo-videos/Real-Estate-Demo-compressed.mp4', poster: '/Demo-videos/Real-Estate-Demo-poster.jpg', title: 'AI Realtor Demo', tag: 'Real Estate' },
 ];
 
-function useInView(ref: React.RefObject<Element>, threshold = 0.1, rootMargin = '0px') {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } }, { threshold, rootMargin });
-    obs.observe(el); return () => obs.disconnect();
-  }, [ref, threshold, rootMargin]);
-  return inView;
+/** Props shared by the legacy sections. Pages that already end in a closing CTA can turn the inline one off. */
+interface CtaProps {
+  cta?: boolean;
 }
 
-interface VideoCardProps {
-  src: string;
-  poster: string;
-  title: string;
-  tag: string;
-  accent: string;
-  delay: string;
-  inView: boolean;
-}
+const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
+  <Section id="demo-calls" tone="white" labelledBy="demo-calls-heading">
+    <SectionHeader
+      align="center"
+      eyebrow="Real Demos"
+      id="demo-calls-heading"
+      title={
+        <>
+          SummitVoiceAI <span className="text-summit-blue">Demo Calls</span>
+        </>
+      }
+      lede="Hear Ava in real conversations, handling calls, qualifying leads, and booking appointments across industries."
+    />
 
-const VideoCard: React.FC<VideoCardProps> = ({ src, poster, title, tag, accent, delay, inView }) => {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        borderRadius: 20,
-        overflow: 'hidden',
-        border: `1px solid ${hovered ? accent + '66' : '#DCE3EE'}`,
-        background: '#FFFFFF',
-        boxShadow: 'none',
-        transition: 'all 0.32s ease',
-        transform: hovered ? 'translateY(-4px) scale(1.012)' : 'none',
-        opacity: inView ? 1 : 0,
-        animation: inView ? `fadeSlideUp 0.55s ease ${delay} both` : 'none',
-        willChange: 'transform'}}
-    >
-      {/* 16:9 Local Video, the poster thumbnail (a small JPG) shows immediately;
-          the actual <video> isn't mounted with a src until the section scrolls
-          near viewport, so none of the 4 large demo files are fetched on initial
-          page load. The poster attribute also means no black flash once it mounts. */}
-      <div style={{ position: 'relative', paddingBottom: '56.25%', background: 'transparent'}}>
-        {inView ? (
-          <video
-            src={`${src}#t=0.1`}
-            poster={poster}
-            title={title}
-            controls
-            preload="none"
-            playsInline
-            style={{
-              position: 'absolute', top: 0, left: 0,
-              width: '100%', height: '100%',
-              objectFit: 'cover'}}
-          />
-        ) : (
-          <div style={{
-            position: 'absolute', inset: 0,
-            display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <img
-              src={poster}
-              alt={title}
-              loading="lazy"
-              style={{
-                position: 'absolute', inset: 0,
-                width: '100%', height: '100%',
-                objectFit: 'cover'}}
-            />
-            <div style={{
-              position: 'relative',
-              width: 54, height: 54, borderRadius: '50%',
-              background: `${accent}33`,
-              backdropFilter: 'blur(4px)',
-              border: `1px solid ${accent}60`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Card footer */}
-      <div style={{
-        padding: '1rem 1.25rem',
-        background: `linear-gradient(135deg, ${accent}0A, #FFFFFF)`,
-        borderTop: `1px solid ${accent}20`,
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <div>
-          <div style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: accent, marginBottom: '0.2rem'}}>
-            {tag}
-          </div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#1A2233', letterSpacing: '-0.01em'}}>
-            {title}
-          </div>
-        </div>
-        {/* Play icon */}
-        <div style={{
-          width: 38, height: 38, borderRadius: '50%',
-          background: `${accent}22`,
-          border: `1px solid ${accent}40`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          flexShrink: 0}}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill={accent}>
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// ── Main section ─────────────────────────────────────────────────────────────
-const DemoCallsSection: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionRef, 0.1, '200px');
-
-  return (
-    <section
-      ref={sectionRef}
-      id="demo-calls"
-      style={{ position: 'relative', background: 'transparent', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
-    >
-      {/* BG glows */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-        <div style={{ position: 'absolute', width: 600, height: 400, top: '40%', left: '25%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.070) 0%, transparent 65%)'}} />
-        <div style={{ position: 'absolute', width: 500, height: 350, top: '60%', left: '75%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(ellipse, rgba(0,102,255,0.06) 0%, transparent 65%)'}} />
-      </div>
-
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
-
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.112)', border: '1px solid rgba(0,102,255,0.31)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
-            Real Demos
-          </div>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#1A2233', marginBottom: '1.2rem'}}>
-            SummitVoiceAI{' '}
-            <span style={{ color: '#0066FF'}}>Demo Calls</span>
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.65, maxWidth: 520, margin: '0 auto'}}>
-            Hear Ava in real conversations, handling calls, qualifying leads, and booking appointments across industries.
-          </p>
-        </div>
-
-        {/* 2 × 2 video grid */}
-        <div
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.75rem'}}
-          className="demo-grid"
+    {/*
+      Posters show immediately. preload="none" means none of the four large files is
+      fetched until someone presses play, so the page stays light and nothing is hidden.
+    */}
+    <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:gap-7">
+      {VIDEOS.map((v) => (
+        <li
+          key={v.title}
+          className="group overflow-hidden rounded-3xl border border-summit-line bg-white shadow-[0_8px_28px_rgba(11,20,38,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.14)]"
         >
-          {VIDEOS.map((v, i) => (
-            <VideoCard
-              key={v.title}
-              {...v}
-              delay={`${i * 0.1 + 0.2}s`}
-              inView={inView}
+          <div className="relative aspect-video bg-summit-midnight">
+            <video
+              src={`${v.src}#t=0.1`}
+              poster={v.poster}
+              title={v.title}
+              aria-label={`${v.title}, demo call video`}
+              controls
+              preload="none"
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
             />
-          ))}
-        </div>
-      </div>
+          </div>
+          <div className="flex items-center justify-between gap-4 border-t border-summit-line bg-summit-platinum px-5 py-4 sm:px-6">
+            <div className="min-w-0">
+              <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">{v.tag}</p>
+              <h3 className="mt-1 font-display text-[17px] font-bold tracking-tight text-summit-ink">{v.title}</h3>
+            </div>
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-summit-blue/10 text-summit-blue">
+              <Play size={15} fill="currentColor" strokeWidth={0} />
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
 
-      <style>{`
-        @media (max-width: 768px) { .demo-grid { grid-template-columns: 1fr !important; } }
-        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-      `}</style>
-    </section>
-  );
-};
+    {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
+  </Section>
+);
 
 export default DemoCallsSection;

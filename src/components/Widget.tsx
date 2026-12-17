@@ -1,9 +1,17 @@
 ﻿import React, { useEffect, useRef } from 'react';
 import RawHtmlBlock from './RawHtmlBlock';
 import SummitWidget from './SummitWidget';
+import { Section, SectionHeader } from '@/components/layout/Section';
+
+const STARS: number[][] = [
+  [8, 15], [15, 70], [22, 40], [30, 85], [38, 25], [45, 60], [52, 10],
+  [60, 90], [67, 35], [72, 65], [78, 20], [83, 80], [90, 45], [95, 15],
+  [12, 50], [25, 95], [48, 75], [70, 5], [85, 55], [93, 30],
+];
+
+const WAVE_HEIGHTS = [0.6, 1, 1.4, 1, 0.7, 1.2, 0.9, 1.5, 0.8, 1.1, 0.6, 1.3];
 
 const Widget: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
   const mouseGlowRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
   const target = useRef({ x: 0.5, y: 0.5 });
@@ -20,12 +28,13 @@ const Widget: React.FC = () => {
     }, 150);
   }, []);
 
+  // The soft light that follows the pointer. Desktop only, off for reduced motion.
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hasPointer = window.matchMedia('(pointer: fine)').matches;
     if (reduced || !hasPointer) return;
 
-    const section = sectionRef.current;
+    const section = document.getElementById('experience-ava');
     if (!section) return;
 
     const onMove = (e: MouseEvent) => {
@@ -59,185 +68,51 @@ const Widget: React.FC = () => {
     };
   }, []);
 
-  const stars: number[][] = [
-    [8, 15], [15, 70], [22, 40], [30, 85], [38, 25], [45, 60], [52, 10],
-    [60, 90], [67, 35], [72, 65], [78, 20], [83, 80], [90, 45], [95, 15],
-    [12, 50], [25, 95], [48, 75], [70, 5], [85, 55], [93, 30],
-  ];
-
   return (
-    <section
-      ref={sectionRef}
-      id="experience-ava"
-      style={{
-        position: 'relative',
-        background: '#0B1426',
-        padding: 'clamp(3.5rem, 6vw, 5.25rem) 1.5rem',
-        overflow: 'hidden',
-        scrollMarginTop: '80px'}}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          overflow: 'hidden',
-          pointerEvents: 'none',
-          zIndex: 0}}
-      >
-        {stars.map(([left, top], i) => (
-          <div
+    <Section id="experience-ava" tone="dark" labelledBy="experience-ava-heading" className="overflow-hidden">
+      {/* Backdrop: stars, breathing glow, pointer light, voice bars. All decorative. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {STARS.map(([left, top], i) => (
+          <span
             key={i}
-            style={{
-              position: 'absolute',
-              left: `${left}%`,
-              top: `${top}%`,
-              width: i % 3 === 0 ? 2 : 1,
-              height: i % 3 === 0 ? 2 : 1,
-              borderRadius: '50%',
-              background: 'rgba(255,255,255,0.3)',
-              animation: `summit-star-twinkle ${2 + (i % 3)}s ease-in-out infinite`,
-              animationDelay: `${(i * 0.3) % 3}s`}}
+            className={`absolute rounded-full bg-white/30 ${i % 3 === 0 ? 'h-0.5 w-0.5' : 'h-px w-px'}`}
+            style={{ left: `${left}%`, top: `${top}%`, animation: `summit-star-twinkle ${2 + (i % 3)}s ease-in-out ${((i * 0.3) % 3).toFixed(1)}s infinite` }}
           />
         ))}
-        <style>{`
-          @keyframes summit-star-twinkle {
-            0%,100% { opacity: 0.2; }
-            50%      { opacity: 0.8; }
-          }
-        `}</style>
-      </div>
-
-      <div
-        ref={mouseGlowRef}
-        aria-hidden="true"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1}}
-      />
-
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1}}>
         <div
-          style={{
-            position: 'absolute',
-            width: 800,
-            height: 560,
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            background: 'radial-gradient(ellipse, rgba(0,217,245,0.09) 0%, rgba(0,102,255,0.06) 40%, transparent 70%)',
-            animation: 'widgetGlowBreath 7s ease-in-out infinite'}}
+          className="absolute left-1/2 top-1/2 h-[560px] w-[800px] max-w-none -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse,rgba(0,217,245,0.09)_0%,rgba(0,102,255,0.06)_40%,transparent_70%)]"
+          style={{ animation: 'widgetGlowBreath 7s ease-in-out infinite' }}
         />
       </div>
-
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: '3rem',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          gap: 3,
-          alignItems: 'center',
-          pointerEvents: 'none',
-          opacity: 1,
-          zIndex: 2}}
-      >
-        {[0.6, 1, 1.4, 1, 0.7, 1.2, 0.9, 1.5, 0.8, 1.1, 0.6, 1.3].map((h, i) => (
-          <div
+      <div ref={mouseGlowRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-12 left-1/2 flex -translate-x-1/2 items-center gap-[3px]">
+        {WAVE_HEIGHTS.map((h, i) => (
+          <span
             key={i}
-            style={{
-              width: 3,
-              borderRadius: 99,
-              height: `${h * 14}px`,
-              background: '#00D9F5',
-              animation: `wave ${0.9 + i * 0.07}s ease-in-out infinite`,
-              animationDelay: `${i * 0.08}s`}}
+            className="w-[3px] rounded-full bg-summit-cyan"
+            style={{ height: `${h * 14}px`, animation: `wave ${(0.9 + i * 0.07).toFixed(2)}s ease-in-out ${(i * 0.08).toFixed(2)}s infinite` }}
           />
         ))}
       </div>
 
-      <div style={{ maxWidth: 980, margin: '0 auto', position: 'relative', zIndex: 3}}>
-        <div style={{ textAlign: 'center', marginBottom: '2.75rem'}}>
-          <div
-            className="badge-live-pulse"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              border: '1px solid rgba(0,217,245, 0.5)',
-              background: 'rgba(0,217,245, 0.08)',
-              boxShadow: '0 8px 28px rgba(0,0,0,0.25), inset 0 8px 28px rgba(0,0,0,0.25)',
-              borderRadius: 999,
-              padding: '0.4rem 1.1rem',
-              marginBottom: '1.25rem'}}
-          >
-            <span
-              style={{
-                display: 'inline-block',
-                width: 7,
-                height: 7,
-                borderRadius: '50%',
-                background: '#00D9F5',
-                boxShadow: '0 0 6px #00D9F5, 0 8px 28px rgba(0,0,0,0.25)',
-                animation: 'ping-slow 2s cubic-bezier(0,0,0.2,1) infinite'}}
-            />
-            <span
-              style={{
-                fontSize: '0.8125rem',
-                color: '#ffffff',
-                textShadow: 'none',
-                fontWeight: 600,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase'}}
-            >
-              LIVE DEMO, TALK TO AVA NOW
-            </span>
-          </div>
-          <h2
-            style={{
-              fontWeight: 800,
-              fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.025em',
-              color: '#fff',
-              marginBottom: '0.85rem',
-              overflowWrap: 'break-word'}}
-          >
-            Experience Ava{' '}
-            <span
-              style={{ color: '#00D9F5'}}
-            >
-              First-Hand
-            </span>
-          </h2>
-          <p
-            className="font-semibold"
-            style={{
-              fontSize: '0.95rem',
-              lineHeight: 1.65,
-              maxWidth: 440,
-              margin: '0 auto', color: '#00D9F5'}}
-          >
-            Click below and have a real conversation with our AI voice agent. No sign-up required.
-          </p>
-        </div>
+      <div className="relative mx-auto max-w-[980px]">
+        <SectionHeader
+          tone="dark"
+          align="center"
+          eyebrow="Live demo, talk to Ava now"
+          id="experience-ava-heading"
+          title={
+            <>
+              Experience Ava <span className="text-summit-cyan">First-Hand</span>
+            </>
+          }
+          lede="Click below and have a real conversation with our AI voice agent. No sign-up required."
+        />
 
-        <div style={{ position: 'relative', display: 'flex', justifyContent: 'center', marginBottom: '1.75rem'}}>
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: '600px',
-              height: '600px',
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(6,182,212,0.06) 0%, rgba(0,102,255,0.04) 40%, transparent 70%)',
-              filter: 'blur(40px)',
-              pointerEvents: 'none',
-              zIndex: 0}}
-          />
+        <div className="relative mt-10 flex justify-center">
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,rgba(0,102,255,0.04)_40%,transparent_70%)] blur-[40px]" />
 
-          <div id="widget-container" style={{ position: 'relative', zIndex: 2}}>
+          <div id="widget-container" className="relative z-[2]">
             <SummitWidget />
             <RawHtmlBlock
               html='<div data-widget-key="8ba094ef-bcf2-4aec-bcef-ee65c95b0492"></div>'
@@ -246,15 +121,7 @@ const Widget: React.FC = () => {
           </div>
         </div>
 
-        <p
-          style={{
-            textAlign: 'center',
-            marginTop: '1.25rem',
-            fontSize: '0.8125rem',
-            color: 'rgba(255,255,255,0.78)'}}
-        >
-          Powered by SummitVoiceAI · No data stored · End-to-end encrypted
-        </p>
+        <p className="mt-8 text-center text-[13px] text-white/75">Powered by SummitVoiceAI · No data stored · End-to-end encrypted</p>
       </div>
 
       <style>{`
@@ -270,16 +137,16 @@ const Widget: React.FC = () => {
           pointer-events: auto !important;
           visibility: visible !important;
         }
-        @keyframes widgetPulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.45; transform: scale(0.82); }
+        @keyframes summit-star-twinkle {
+          0%,100% { opacity: 0.2; }
+          50%      { opacity: 0.8; }
         }
         @keyframes widgetGlowBreath {
           0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
           50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.07); }
         }
       `}</style>
-    </section>
+    </Section>
   );
 };
 

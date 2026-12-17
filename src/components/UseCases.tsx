@@ -1,8 +1,24 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Wrench, Home, Stethoscope, Scale, Car, Briefcase, Star } from 'lucide-react';
+import { Section, SectionHeader, CTARow } from '@/components/layout/Section';
+import '@/components/layout/motion.css';
 
-const INDUSTRIES = [
+type IconType = React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean; className?: string }>;
+
+interface Industry {
+  id: string;
+  Icon: IconType;
+  name: string;
+  tag: string;
+  description: string;
+  benefits: { title: string; desc: string }[];
+  testimonial: { quote: string; author: string; company: string };
+  metrics: string[];
+}
+
+const INDUSTRIES: Industry[] = [
   {
-    id: 'home-services', icon: '🔧', name: 'Home Services',
+    id: 'home-services', Icon: Wrench, name: 'Home Services',
     tag: 'Plumbers · HVAC · Electricians · Landscapers',
     description: 'Home service pros miss 30-40% of calls during busy seasons. Ava captures every lead, qualifies the job scope, and books your techs, even at 2am on a Sunday.',
     benefits: [
@@ -11,10 +27,10 @@ const INDUSTRIES = [
       { title: 'Pre-Visit Intel', desc: 'Collect issue details before arrival so techs show up prepared.' },
     ],
     testimonial: { quote: 'We were missing 5 calls a day after hours. Ava answers every one. Revenue up 40% in two months.', author: 'Michael J.', company: 'Comfort Air Systems' },
-    metrics: ['↑ 40% Revenue', '0 Missed Calls', '$8,500/mo Saved'], accent: '#0066FF',
+    metrics: ['↑ 40% Revenue', '0 Missed Calls', '$8,500/mo Saved'],
   },
   {
-    id: 'real-estate', icon: '🏠', name: 'Real Estate',
+    id: 'real-estate', Icon: Home, name: 'Real Estate',
     tag: 'Agents · Brokers · Property Managers',
     description: 'Buyers expect instant responses. Ava pre-qualifies every inquiry, auto-schedules showings, and sends listing details, so you only meet serious buyers.',
     benefits: [
@@ -23,10 +39,10 @@ const INDUSTRIES = [
       { title: 'Listing Details on Demand', desc: 'Auto-send MLS links and virtual tours during the call.' },
     ],
     testimonial: { quote: "Ava pre-qualifies prospects and only sends me serious buyers. I've saved 15 hours a week.", author: 'Sarah L.', company: 'Premier Properties' },
-    metrics: ['3x More Showings', '15 hrs/wk Saved', '↑ 52% Close Rate'], accent: '#0066FF',
+    metrics: ['3x More Showings', '15 hrs/wk Saved', '↑ 52% Close Rate'],
   },
   {
-    id: 'healthcare', icon: '🏥', name: 'Healthcare',
+    id: 'healthcare', Icon: Stethoscope, name: 'Healthcare',
     tag: 'Medical · Dental · Wellness · Clinics',
     description: 'Overwhelmed front desks lose patients to competitors who answer faster. Ava schedules appointments and reduces no-shows with automated reminders.',
     benefits: [
@@ -35,10 +51,10 @@ const INDUSTRIES = [
       { title: 'No-Show Reduction', desc: 'Automated reminder sequences cut no-shows by up to 60%.' },
     ],
     testimonial: { quote: 'We reduced front desk staffing 50% while patient satisfaction scores went up.', author: 'Dr. Amanda R.', company: 'Bright Smile Dental' },
-    metrics: ['↓ 60% No-Shows', '50% Fewer Staff Costs', '↑ 4.9★ Reviews'], accent: '#00D9F5',
+    metrics: ['↓ 60% No-Shows', '50% Fewer Staff Costs', '↑ 4.9★ Reviews'],
   },
   {
-    id: 'legal', icon: '⚖️', name: 'Legal Services',
+    id: 'legal', Icon: Scale, name: 'Legal Services',
     tag: 'Law Firms · Solo Practitioners',
     description: 'Every missed call from a potential client is revenue walking to your competition. Ava conducts initial intake and fills your consultation calendar automatically.',
     benefits: [
@@ -47,10 +63,10 @@ const INDUSTRIES = [
       { title: 'Retainer Follow-Up', desc: 'Automated sequences nurture undecided prospects.' },
     ],
     testimonial: { quote: 'Ava qualifies leads and schedules consultations so I can focus on actual legal work.', author: 'James W., Esq.', company: 'West Law Partners' },
-    metrics: ['↑ 68% Consultations', '$127K Annual Value', '0 Intake Delays'], accent: '#0066FF',
+    metrics: ['↑ 68% Consultations', '$127K Annual Value', '0 Intake Delays'],
   },
   {
-    id: 'automotive', icon: '🚗', name: 'Automotive',
+    id: 'automotive', Icon: Car, name: 'Automotive',
     tag: 'Dealerships · Repair Shops · Detailers',
     description: 'Ava handles appointment booking, captures vehicle info upfront, and sends automated status updates, so your advisors focus on cars, not calls.',
     benefits: [
@@ -59,10 +75,10 @@ const INDUSTRIES = [
       { title: 'Repair Status Updates', desc: 'Customers get proactive SMS, zero "is my car ready?" calls.' },
     ],
     testimonial: { quote: 'Appointment bookings up 35%, no-shows virtually eliminated. The ROI is incredible.', author: 'Robert T.', company: 'Precision Auto Care' },
-    metrics: ['↑ 35% Bookings', '↓ 90% No-Shows', '↑ 215% After-Hours Rev.'], accent: '#0066FF',
+    metrics: ['↑ 35% Bookings', '↓ 90% No-Shows', '↑ 215% After-Hours Rev.'],
   },
   {
-    id: 'professional', icon: '💼', name: 'Professional Services',
+    id: 'professional', Icon: Briefcase, name: 'Professional Services',
     tag: 'Consultants · Financial · Marketing',
     description: 'Chasing unqualified leads is the biggest time drain. Ava pre-screens every prospect against your ideal client profile before they reach your calendar.',
     benefits: [
@@ -71,121 +87,130 @@ const INDUSTRIES = [
       { title: 'Proposal Follow-Up', desc: 'Automated nudges on sent proposals improve close rates 30%+.' },
     ],
     testimonial: { quote: 'Ava prescreens and only books meetings with clients matching our ideal profile. Game changer.', author: 'Lisa M.', company: 'Digital Growth Partners' },
-    metrics: ['↑ 82% Qualified Leads', '↓ 70% Wasted Calls', '↑ 30% Close Rate'], accent: '#00D9F5',
+    metrics: ['↑ 82% Qualified Leads', '↓ 70% Wasted Calls', '↑ 30% Close Rate'],
   },
 ];
 
-function useInView(ref: React.RefObject<Element>, threshold = 0.1) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } }, { threshold });
-    obs.observe(el); return () => obs.disconnect();
-  }, [ref, threshold]);
-  return inView;
+/** Props shared by the legacy sections. Pages that already end in a closing CTA can turn the inline one off. */
+interface CtaProps {
+  cta?: boolean;
 }
 
-const UseCases: React.FC = () => {
+const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
   const [active, setActive] = useState(0);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionRef);
   const ind = INDUSTRIES[active];
 
   return (
-    <section ref={sectionRef} id="use-cases"
-      style={{ position: 'relative', background: 'transparent', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
-    >
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-        <div style={{ position: 'absolute', width: 700, height: 700, top: -200, left: -200, background: 'radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 65%)', borderRadius: '50%'}} />
-        <div style={{ position: 'absolute', width: 600, height: 600, bottom: -100, right: -100, background: 'radial-gradient(circle, rgba(0,102,255,0.06) 0%, transparent 65%)', borderRadius: '50%'}} />
-      </div>
+    <Section id="use-cases" tone="platinum" labelledBy="use-cases-heading">
+      <SectionHeader
+        align="center"
+        eyebrow="Industry Solutions"
+        id="use-cases-heading"
+        title={
+          <>
+            Built for <span className="text-summit-blue">Your Industry</span>
+          </>
+        }
+        lede="Ava is trained and customized for your specific industry, language, and workflows."
+      />
 
-      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,102,255,0.1)', border: '1px solid rgba(0,102,255,0.29)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(26,34,51,0.85)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
-            Industry Solutions
-          </div>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#1A2233', marginBottom: '1.2rem'}}>
-            Built for <span style={{ color: '#0066FF'}}>Your Industry</span>
-          </h2>
-          <p style={{ fontSize: '1.1rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.65, maxWidth: 520, margin: '0 auto'}}>
-            Ava is trained and customized for your specific industry, language, and workflows.
-          </p>
-        </div>
-
-        {/* Pills */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', marginBottom: '3.5rem'}}>
-          {INDUSTRIES.map((ind2, i) => (
-            <button key={ind2.id} onClick={() => setActive(i)} style={{
-              display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.55rem 1.2rem',
-              background: active === i ? `${ind2.accent}18` : '#FFFFFF',
-              border: `1px solid ${active === i ? `${ind2.accent}45` : '#DCE3EE'}`,
-              borderRadius: 999, cursor: 'pointer', transition: 'all 0.25s ease',
-              color: active === i ? ind2.accent : 'rgba(26,34,51,0.85)',
-              fontSize: '0.9375rem', fontWeight: active === i ? 600 : 500}}>
-              <span style={{ fontSize: '1rem'}}>{ind2.icon}</span>{ind2.name}
+      {/* Industry tabs: a scroll strip on phones, centered wrap from sm up */}
+      <div
+        role="tablist"
+        aria-label="Industries"
+        className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-6 lg:mx-0 lg:mt-10 lg:px-0"
+      >
+        {INDUSTRIES.map((item, i) => {
+          const on = i === active;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={`use-case-tab-${item.id}`}
+              aria-selected={on}
+              aria-controls="use-case-panel"
+              onClick={() => setActive(i)}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[15px] transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+                on
+                  ? 'border-summit-blue bg-summit-blue/10 font-semibold text-summit-blue'
+                  : 'border-summit-line bg-white font-medium text-summit-ink/85 hover:border-summit-blue/50'
+              }`}
+            >
+              <item.Icon size={17} strokeWidth={1.9} aria-hidden={true} />
+              {item.name}
             </button>
-          ))}
-        </div>
-
-        {/* Content Grid */}
-        <div style={{ display: 'grid', gap: '1.5rem', gridTemplateColumns: 'repeat(3,1fr)'}} className="use-cases-content-grid">
-          {/* Description */}
-          <div style={{ background: `${ind.accent}0D`, border: `1px solid ${ind.accent}25`, borderRadius: 24, padding: '2rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)', transition: 'all 0.5s ease 0.1s'}}>
-            <div style={{ fontSize: '2.5rem', marginBottom: '1rem'}}>{ind.icon}</div>
-            <div style={{ fontSize: '0.8125rem', color: ind.accent, fontWeight: 700, letterSpacing: '0.08em', marginBottom: '0.5rem', textTransform: 'uppercase' as const}}>{ind.tag}</div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#1A2233', marginBottom: '1rem', letterSpacing: '-0.02em'}}>{ind.name}</h3>
-            <p style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.85)', lineHeight: 1.7, marginBottom: '1.5rem'}}>{ind.description}</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
-              {ind.metrics.map((m) => (
-                <div key={m} style={{ padding: '0.5rem 0.85rem', background: `${ind.accent}15`, border: `1px solid ${ind.accent}30`, borderRadius: 8, fontSize: '0.9375rem', color: '#1A2233', fontWeight: 600}}>{m}</div>
-              ))}
-            </div>
-          </div>
-
-          {/* Benefits */}
-          <div style={{ background: '#FFFFFF', border: '1px solid #DCE3EE', borderRadius: 24, padding: '2rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)', transition: 'all 0.5s ease 0.2s'}}>
-            <div style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)', fontWeight: 700, letterSpacing: '0.08em', marginBottom: '1.5rem', textTransform: 'uppercase' as const}}>Key Benefits</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem'}}>
-              {ind.benefits.map((b, i) => (
-                <div key={b.title} style={{ display: 'flex', gap: '1rem'}}>
-                  <div style={{ width: 32, height: 32, borderRadius: 10, flexShrink: 0, background: `${ind.accent}18`, border: `1px solid ${ind.accent}30`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8125rem', fontWeight: 800, color: ind.accent, fontFamily: 'monospace'}}>
-                    {String(i+1).padStart(2,'0')}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: '#1A2233', marginBottom: '0.3rem'}}>{b.title}</div>
-                    <div style={{ fontSize: '0.9375rem', color: 'rgba(26,34,51,0.72)', lineHeight: 1.6}}>{b.desc}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Testimonial */}
-          <div style={{ background: '#FFFFFF', border: '1px solid #DCE3EE', borderRadius: 24, padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(20px)', transition: 'all 0.5s ease 0.3s'}}>
-            <div>
-              <div style={{ fontSize: '3.5rem', color: ind.accent, lineHeight: 0.75, marginBottom: '1.5rem', fontFamily: 'Georgia,serif', opacity: 0.5}}>"</div>
-              <p style={{ fontSize: '1.05rem', color: '#1A2233', lineHeight: 1.7, fontStyle: 'italic', marginBottom: '2rem'}}>{ind.testimonial.quote}</p>
-            </div>
-            <div>
-              <div style={{ height: 1, background: '#FFFFFF', marginBottom: '1.25rem'}} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem'}}>
-                <div style={{ width: 42, height: 42, borderRadius: '50%', background: `linear-gradient(135deg,${ind.accent},#0066FF)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', fontWeight: 700, color: '#1A2233'}}>
-                  {ind.testimonial.author[0]}
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, color: '#1A2233', fontSize: '0.9375rem'}}>{ind.testimonial.author}</div>
-                  <div style={{ fontSize: '0.8125rem', color: 'rgba(26,34,51,0.72)'}}>{ind.testimonial.company}</div>
-                </div>
-                <div style={{ marginLeft: 'auto', display: 'flex', gap: '2px'}}>
-                  {[...Array(5)].map((_,i) => <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="#F59E0B"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>)}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
-    </section>
+
+      <div
+        key={ind.id}
+        id="use-case-panel"
+        role="tabpanel"
+        aria-labelledby={`use-case-tab-${ind.id}`}
+        className="sv-slide-up mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-6"
+      >
+        {/* Description */}
+        <div className="rounded-3xl border border-summit-blue/20 bg-summit-blue/[0.04] p-6 sm:p-8">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-summit-blue text-white">
+            <ind.Icon size={24} strokeWidth={1.8} aria-hidden={true} />
+          </span>
+          <p className="mt-4 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">{ind.tag}</p>
+          <h3 className="mt-2 font-display text-[22px] font-bold tracking-tight text-summit-ink">{ind.name}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-summit-ink/85">{ind.description}</p>
+          <ul className="mt-5 flex flex-col gap-2">
+            {ind.metrics.map((m) => (
+              <li key={m} className="rounded-lg border border-summit-blue/20 bg-white px-3.5 py-2 text-[15px] font-semibold tabular-nums text-summit-ink">
+                {m}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Benefits */}
+        <div className="rounded-3xl border border-summit-line bg-white p-6 shadow-[0_8px_28px_rgba(11,20,38,0.06)] sm:p-8">
+          <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-slate">Key Benefits</p>
+          <ol className="mt-5 flex flex-col gap-6">
+            {ind.benefits.map((b, i) => (
+              <li key={b.title} className="flex gap-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-summit-blue/20 bg-summit-blue/10 font-display text-[13px] font-extrabold tabular-nums text-summit-blue">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h4 className="font-display text-[15px] font-bold text-summit-ink">{b.title}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-summit-slate">{b.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Testimonial */}
+        <figure className="flex flex-col justify-between rounded-3xl border border-summit-line bg-white p-6 shadow-[0_8px_28px_rgba(11,20,38,0.06)] sm:p-8 md:col-span-2 lg:col-span-1">
+          <blockquote>
+            <span aria-hidden="true" className="block font-serif text-[56px] leading-[0.7] text-summit-blue/40">&ldquo;</span>
+            <p className="mt-4 text-[17px] italic leading-relaxed text-summit-ink">{ind.testimonial.quote}</p>
+          </blockquote>
+          <figcaption className="mt-6 flex items-center gap-3 border-t border-summit-line pt-5">
+            <span aria-hidden="true" className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-summit-blue to-summit-indigo font-display text-base font-bold text-white">
+              {ind.testimonial.author[0]}
+            </span>
+            <span className="min-w-0">
+              <span className="block font-display text-[15px] font-bold text-summit-ink">{ind.testimonial.author}</span>
+              <span className="block text-[13px] text-summit-slate">{ind.testimonial.company}</span>
+            </span>
+            <span className="ml-auto flex gap-0.5 text-[#F59E0B]" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((s) => (
+                <Star key={s} size={12} fill="currentColor" strokeWidth={0} />
+              ))}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
+    </Section>
   );
 };
 

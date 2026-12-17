@@ -1,14 +1,24 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Phone, Users, Calendar, RefreshCw, CreditCard } from 'lucide-react';
+import { Section, SectionHeader, CTARow } from '@/components/layout/Section';
+import '@/components/layout/motion.css';
 
 // ── Step definitions ─────────────────────────────────────────────────────────
-const STEPS = [
+type Line = { from: 'caller' | 'ava'; text: string };
+
+interface Step {
+  id: string;
+  Icon: React.ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>;
+  label: string;
+  /** Per-step accent. Dynamic, so it is applied with a few inline colors only. */
+  accent: string;
+  demo: { tag: string; title: string; lines: Line[] };
+}
+
+const STEPS: Step[] = [
   {
     id: 'calls',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-    ),
+    Icon: Phone,
     label: 'Handles Calls',
     accent: '#00D9F5',
     demo: {
@@ -16,328 +26,242 @@ const STEPS = [
       title: 'Ava Answers Instantly',
       lines: [
         { from: 'caller', text: 'Hi, I need a plumber as soon as possible, my basement is flooding.' },
-        { from: 'ava',    text: "I'm dispatching an emergency crew to your area right now. Can I get your address to confirm availability?" },
+        { from: 'ava', text: "I'm dispatching an emergency crew to your area right now. Can I get your address to confirm availability?" },
         { from: 'caller', text: '847 Maple Lane, Springfield.' },
-        { from: 'ava',    text: "Got it. A tech will be there within 45 minutes. You'll receive a confirmation text shortly." },
+        { from: 'ava', text: "Got it. A tech will be there within 45 minutes. You'll receive a confirmation text shortly." },
       ],
     },
   },
   {
     id: 'qualify',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-      </svg>
-    ),
+    Icon: Users,
     label: 'Qualifies Leads',
     accent: '#0066FF',
     demo: {
       tag: 'Lead Scoring',
       title: 'Ava Qualifies in Real Time',
       lines: [
-        { from: 'ava',    text: "What's the approximate scope of work you're looking for?" },
+        { from: 'ava', text: "What's the approximate scope of work you're looking for?" },
         { from: 'caller', text: 'Full roof replacement, about 2,400 square feet.' },
-        { from: 'ava',    text: 'Have you had other estimates, or are you still in the early planning stage?' },
+        { from: 'ava', text: 'Have you had other estimates, or are you still in the early planning stage?' },
         { from: 'caller', text: 'Ready to move forward within the next two weeks.' },
       ],
     },
   },
   {
     id: 'book',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
-        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-      </svg>
-    ),
+    Icon: Calendar,
     label: 'Books Appointments',
     accent: '#22C55E',
     demo: {
       tag: 'Scheduling',
       title: 'Calendar Booked Automatically',
       lines: [
-        { from: 'ava',    text: "I have Thursday at 10 AM or Friday at 2 PM available. Which works best for you?" },
-        { from: 'caller', text: "Thursday at 10 works perfectly." },
-        { from: 'ava',    text: "Done. You'll receive a calendar invite and reminder 24 hours before. Is there a best number to confirm on?" },
-        { from: 'caller', text: "Yes, 555-0142." },
+        { from: 'ava', text: 'I have Thursday at 10 AM or Friday at 2 PM available. Which works best for you?' },
+        { from: 'caller', text: 'Thursday at 10 works perfectly.' },
+        { from: 'ava', text: "Done. You'll receive a calendar invite and reminder 24 hours before. Is there a best number to confirm on?" },
+        { from: 'caller', text: 'Yes, 555-0142.' },
       ],
     },
   },
   {
     id: 'followup',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
-        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-      </svg>
-    ),
+    Icon: RefreshCw,
     label: 'Handles Follow-up',
     accent: '#00D9F5',
     demo: {
       tag: 'Automated Follow-up',
       title: 'Zero Leads Fall Through the Cracks',
       lines: [
-        { from: 'ava',    text: "Hi, this is Ava from Summit Services. Just checking in on the quote we sent Monday, any questions?" },
-        { from: 'caller', text: "Actually, yes, can you add gutter replacement to the estimate?" },
-        { from: 'ava',    text: "Absolutely. I'll flag that update for the team and have a revised quote to you by end of day." },
-        { from: 'caller', text: "Perfect, thank you." },
+        { from: 'ava', text: 'Hi, this is Ava from Summit Services. Just checking in on the quote we sent Monday, any questions?' },
+        { from: 'caller', text: 'Actually, yes, can you add gutter replacement to the estimate?' },
+        { from: 'ava', text: "Absolutely. I'll flag that update for the team and have a revised quote to you by end of day." },
+        { from: 'caller', text: 'Perfect, thank you.' },
       ],
     },
   },
   {
     id: 'payments',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
-      </svg>
-    ),
+    Icon: CreditCard,
     label: 'Handles Payments',
     accent: '#FBBF24',
     demo: {
       tag: 'Payment Processing',
       title: 'Frictionless Payment Collection',
       lines: [
-        { from: 'ava',    text: "Your balance of $1,850 is due upon completion. Would you like to pay now by card, or on the day of service?" },
+        { from: 'ava', text: 'Your balance of $1,850 is due upon completion. Would you like to pay now by card, or on the day of service?' },
         { from: 'caller', text: "I'll pay now, it's easier." },
-        { from: 'ava',    text: "Great. I'll send a secure payment link to your phone right now. It takes less than a minute." },
-        { from: 'caller', text: "Got it, paying now." },
+        { from: 'ava', text: "Great. I'll send a secure payment link to your phone right now. It takes less than a minute." },
+        { from: 'caller', text: 'Got it, paying now.' },
       ],
     },
   },
 ];
 
-// ── Waveform animation ───────────────────────────────────────────────────────
+const BAR_HEIGHTS = [0.4, 0.7, 1, 0.85, 0.6, 1, 0.75, 0.5, 0.9, 0.65, 1, 0.8, 0.55];
+
+/** Decorative voice bars. Motion only, content is never hidden. */
 const Waveform: React.FC<{ accent: string }> = ({ accent }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 3, height: 28}}>
-    {[0.4, 0.7, 1, 0.85, 0.6, 1, 0.75, 0.5, 0.9, 0.65, 1, 0.8, 0.55].map((h, i) => (
-      <div
+  <div className="flex h-7 items-center gap-[3px]" aria-hidden="true">
+    {BAR_HEIGHTS.map((h, i) => (
+      <span
         key={i}
-        style={{
-          width: 3,
-          height: `${h * 100}%`,
-          background: accent,
-          borderRadius: 2,
-          opacity: 0.85,
-          animation: `wave-bar 1.1s ease-in-out ${(i * 0.08).toFixed(2)}s infinite alternate`}}
+        className="sv-wave-bar block w-[3px] rounded-sm opacity-90"
+        style={{ height: `${h * 100}%`, background: accent, animationDelay: `${(i * 0.08).toFixed(2)}s` }}
       />
     ))}
-    <style>{`
-      @keyframes wave-bar {
-        from { transform: scaleY(0.3); opacity: 0.4; }
-        to   { transform: scaleY(1);   opacity: 1;   }
-      }
-    `}</style>
   </div>
 );
 
-// ── useInView helper ─────────────────────────────────────────────────────────
-function useInView(ref: React.RefObject<Element>, threshold = 0.1) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } }, { threshold });
-    obs.observe(el); return () => obs.disconnect();
-  }, [ref, threshold]);
-  return inView;
+// ── Main component ────────────────────────────────────────────────────────────
+/** Props shared by the legacy sections. Pages that already end in a closing CTA can turn the inline one off. */
+interface CtaProps {
+  cta?: boolean;
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
-const HowAvaWorks: React.FC = () => {
+const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
   const [activeId, setActiveId] = useState(STEPS[0].id);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionRef);
-
-  const active = STEPS.find(s => s.id === activeId) ?? STEPS[0];
+  const active = STEPS.find((s) => s.id === activeId) ?? STEPS[0];
 
   return (
-    <section
-      ref={sectionRef}
-      id="how-ava-works"
-      style={{ position: 'relative', background: '#0B1426', padding: 'clamp(3.5rem, 6vw, 5.25rem) 0', overflow: 'hidden'}}
-    >
-      {/* BG glow */}
-      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-        <div style={{ position: 'absolute', width: 700, height: 500, top: '40%', left: '55%', transform: 'translate(-50%,-50%)', background: `radial-gradient(ellipse, ${active.accent}12 0%, transparent 65%)`, transition: 'background 0.6s ease'}} />
-      </div>
+    <Section id="how-ava-works" tone="dark" labelledBy="how-ava-works-heading" className="overflow-hidden">
+      {/* Ambient glow that follows the active step */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[55%] top-[40%] h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 transition-[background] duration-700"
+        style={{ background: `radial-gradient(ellipse, ${active.accent}12 0%, transparent 65%)` }}
+      />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem', position: 'relative'}}>
+      <div className="relative">
+        <SectionHeader
+          tone="dark"
+          align="center"
+          eyebrow="How Your Smart AI Works"
+          id="how-ava-works-heading"
+          title={
+            <>
+              From First Ring to <span className="text-summit-cyan">Closed Deal</span> - Automatically
+            </>
+          }
+          lede="Ava handles every stage of your sales process without missing a beat. Click a step to see her in action."
+        />
 
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem', opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateY(24px)', transition: 'all 0.6s ease'}}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0,217,245,0.08)', border: '1px solid rgba(0,217,245,0.2)', borderRadius: 999, padding: '0.4rem 1rem', marginBottom: '1.5rem', fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(255,255,255,0.88)', letterSpacing: '0.06em', textTransform: 'uppercase' as const}}>
-            How Your Smart AI Works
-          </div>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(2rem,4vw,3.2rem)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#fff', marginBottom: '1.2rem'}}>
-            From First Ring to{' '}
-            <span style={{ color: '#00D9F5'}}>Closed Deal</span>
-            {' '}- Automatically
-          </h2>
-          <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.65, maxWidth: 560, margin: '0 auto'}}>
-            Ava handles every stage of your sales process without missing a beat. Click a step to see her in action.
-          </p>
-        </div>
-
-        {/* Content grid */}
-        <div
-          style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', gap: '2.5rem', alignItems: 'start'}}
-          className="how-ava-grid"
-        >
-          {/* Left: step list */}
-          <div style={{
-            display: 'flex', flexDirection: 'column', gap: '0.75rem',
-            opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateX(-20px)',
-            transition: 'all 0.6s ease 0.15s'}}>
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-8">
+          {/* Steps: a scroll strip on phones, a stacked list on desktop */}
+          <div
+            role="tablist"
+            aria-label="Stages Ava handles"
+            aria-orientation="vertical"
+            className="-mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
+          >
             {STEPS.map((step, i) => {
               const isActive = step.id === activeId;
+              const { Icon } = step;
               return (
                 <button
                   key={step.id}
+                  type="button"
+                  role="tab"
+                  id={`how-ava-tab-${step.id}`}
+                  aria-selected={isActive}
+                  aria-controls="how-ava-panel"
                   onClick={() => setActiveId(step.id)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '1rem',
-                    padding: '1.1rem 1.4rem',
-                    borderRadius: 16,
-                    border: `1px solid ${isActive ? step.accent + '55' : 'rgba(255,255,255,0.07)'}`,
-                    background: isActive
-                      ? `linear-gradient(135deg, ${step.accent}12, rgba(255,255,255,0.03))`
-                      : 'rgba(255,255,255,0.02)',
-                    cursor: 'pointer',
-                    transition: 'all 0.25s ease',
-                    textAlign: 'left',
-                    width: '100%',
-                    boxShadow: isActive ? `0 0 24px ${step.accent}20` : 'none',
-                    transform: isActive ? 'translateX(4px)' : 'none'}}
+                  className={`flex shrink-0 snap-start items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-[background-color,border-color,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan sm:px-5 sm:py-4 lg:w-full lg:gap-4 ${
+                    isActive ? 'bg-white/[0.07] lg:translate-x-1' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
+                  }`}
+                  style={isActive ? { borderColor: `${step.accent}66`, boxShadow: `0 0 24px ${step.accent}20` } : undefined}
                 >
-                  {/* Step number */}
-                  <div style={{
-                    width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    background: isActive ? step.accent : 'rgba(255,255,255,0.06)',
-                    fontSize: '0.8125rem', fontWeight: 800, color: isActive ? '#000' : 'rgba(255,255,255,0.78)',
-                    transition: 'all 0.25s ease'}}>
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-extrabold tabular-nums ${
+                      isActive ? 'text-summit-midnight' : 'bg-white/[0.08] text-white/75'
+                    }`}
+                    style={isActive ? { background: step.accent } : undefined}
+                  >
                     {i + 1}
-                  </div>
-
-                  {/* Icon */}
-                  <div style={{ color: isActive ? step.accent : 'rgba(255,255,255,0.78)', transition: 'color 0.25s ease', flexShrink: 0}}>
-                    {step.icon}
-                  </div>
-
-                  {/* Label */}
-                  <span style={{
-                    fontSize: '0.95rem', fontWeight: 700,
-                    color: isActive ? '#fff' : 'rgba(255,255,255,0.78)',
-                    transition: 'color 0.25s ease',
-                    letterSpacing: '-0.01em'}}>
+                  </span>
+                  <span className={`shrink-0 ${isActive ? '' : 'text-white/75'}`} style={isActive ? { color: step.accent } : undefined}>
+                    <Icon size={20} strokeWidth={1.8} aria-hidden={true} />
+                  </span>
+                  <span className={`whitespace-nowrap font-display text-[15px] font-bold tracking-tight lg:whitespace-normal ${isActive ? 'text-white' : 'text-white/75'}`}>
                     {step.label}
                   </span>
-
-                  {/* Active indicator */}
                   {isActive && (
-                    <div style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: step.accent, boxShadow: `0 0 8px ${step.accent}`}} />
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto hidden h-1.5 w-1.5 rounded-full lg:block"
+                      style={{ background: step.accent, boxShadow: `0 0 8px ${step.accent}` }}
+                    />
                   )}
                 </button>
               );
             })}
           </div>
 
-          {/* Right: demo card */}
-          <div style={{
-            opacity: inView ? 1 : 0, transform: inView ? 'none' : 'translateX(20px)',
-            transition: 'all 0.6s ease 0.25s'}}>
+          {/* Demo card */}
+          <div
+            key={active.id}
+            id="how-ava-panel"
+            role="tabpanel"
+            aria-labelledby={`how-ava-tab-${active.id}`}
+            className="sv-slide-up overflow-hidden rounded-3xl border bg-white/[0.03] shadow-[0_30px_60px_rgba(0,0,0,0.4)]"
+            style={{ borderColor: `${active.accent}40` }}
+          >
             <div
-              key={activeId}
-              style={{
-                background: 'rgba(255,255,255,0.025)',
-                border: `1px solid ${active.accent}35`,
-                borderRadius: 24,
-                overflow: 'hidden',
-                boxShadow: `0 0 0 1px ${active.accent}15, 0 30px 60px rgba(0,0,0,0.4), 0 0 40px ${active.accent}12`,
-                animation: 'fadeSlideIn 0.35s ease'}}
+              className="flex items-center justify-between gap-3 border-b px-5 py-4 sm:px-7 sm:py-5"
+              style={{ borderColor: `${active.accent}25`, background: `linear-gradient(135deg, ${active.accent}10, rgba(255,255,255,0.02))` }}
             >
-              {/* Card header */}
-              <div style={{
-                padding: '1.25rem 1.75rem',
-                borderBottom: `1px solid ${active.accent}25`,
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                background: `linear-gradient(135deg, ${active.accent}10, rgba(255,255,255,0.02))`}}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem'}}>
-                  <div style={{ display: 'flex', gap: 5}}>
-                    {['#EF4444','#FBBF24','#22C55E'].map(c => (
-                      <div key={c} style={{ width: 10, height: 10, borderRadius: '50%', background: c}} />
-                    ))}
-                  </div>
-                  <Waveform accent={active.accent} />
+              <div className="flex items-center gap-3">
+                <div className="flex gap-[5px]" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
-                  <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#22C55E', boxShadow: '0 0 8px rgba(34,197,94,0.8)', animation: 'pulse-dot 2s ease-in-out infinite'}} />
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.06em', textTransform: 'uppercase'}}>
-                    {active.demo.tag}
-                  </span>
-                </div>
+                <Waveform accent={active.accent} />
               </div>
-
-              {/* Demo title */}
-              <div style={{ padding: '1.25rem 1.75rem 0.75rem', borderBottom: `1px solid rgba(255,255,255,0.05)`}}>
-                <div style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: active.accent, marginBottom: '0.3rem'}}>
-                  {active.label}
-                </div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#fff', letterSpacing: '-0.01em'}}>
-                  {active.demo.title}
-                </div>
-              </div>
-
-              {/* Conversation */}
-              <div style={{ padding: '1.25rem 1.75rem', display: 'flex', flexDirection: 'column', gap: '0.85rem'}}>
-                {active.demo.lines.map((line, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      display: 'flex',
-                      flexDirection: line.from === 'ava' ? 'row' : 'row-reverse',
-                      gap: '0.65rem',
-                      animation: `fadeSlideIn 0.3s ease ${(i * 0.07).toFixed(2)}s both`}}
-                  >
-                    {/* Avatar */}
-                    <div style={{
-                      width: 30, height: 30, borderRadius: '50%', flexShrink: 0,
-                      background: line.from === 'ava'
-                        ? `linear-gradient(135deg, ${active.accent}, #0066FF)`
-                        : 'rgba(255,255,255,0.12)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: '0.8125rem', fontWeight: 700, color: '#fff'}}>
-                      {line.from === 'ava' ? 'A' : 'C'}
-                    </div>
-
-                    {/* Bubble */}
-                    <div style={{
-                      maxWidth: '78%',
-                      padding: '0.65rem 0.9rem',
-                      borderRadius: line.from === 'ava' ? '4px 14px 14px 14px' : '14px 4px 14px 14px',
-                      background: line.from === 'ava'
-                        ? `linear-gradient(135deg, ${active.accent}18, rgba(255,255,255,0.04))`
-                        : 'rgba(255,255,255,0.07)',
-                      border: `1px solid ${line.from === 'ava' ? active.accent + '30' : 'rgba(255,255,255,0.08)'}`,
-                      fontSize: '0.9375rem',
-                      color: 'rgba(255,255,255,0.88)',
-                      lineHeight: 1.6}}>
-                      {line.text}
-                    </div>
-                  </div>
-                ))}
+              <div className="flex items-center gap-2">
+                <span aria-hidden="true" className="sv-dot h-[7px] w-[7px] rounded-full bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
+                <span className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white/75">{active.demo.tag}</span>
               </div>
             </div>
+
+            <div className="border-b border-white/5 px-5 pb-3 pt-5 sm:px-7">
+              <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: active.accent }}>
+                {active.label}
+              </p>
+              <h3 className="mt-1 font-display text-[19px] font-bold tracking-tight text-white sm:text-xl">{active.demo.title}</h3>
+            </div>
+
+            <ul className="flex flex-col gap-3.5 px-5 py-5 sm:px-7">
+              {active.demo.lines.map((line, i) => {
+                const isAva = line.from === 'ava';
+                return (
+                  <li key={i} className={`flex gap-2.5 ${isAva ? '' : 'flex-row-reverse'}`}>
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full font-display text-[13px] font-bold text-white ${isAva ? '' : 'bg-white/[0.12]'}`}
+                      style={isAva ? { background: `linear-gradient(135deg, ${active.accent}, #0066FF)` } : undefined}
+                    >
+                      {isAva ? 'A' : 'C'}
+                    </span>
+                    <p
+                      className={`max-w-[82%] border px-3.5 py-2.5 text-[15px] leading-relaxed text-white/90 sm:max-w-[78%] ${
+                        isAva ? 'rounded-[4px_14px_14px_14px]' : 'rounded-[14px_4px_14px_14px] border-white/10 bg-white/[0.07]'
+                      }`}
+                      style={isAva ? { borderColor: `${active.accent}30`, background: `linear-gradient(135deg, ${active.accent}18, rgba(255,255,255,0.04))` } : undefined}
+                    >
+                      <span className="sr-only">{isAva ? 'Ava: ' : 'Caller: '}</span>
+                      {line.text}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-      </div>
 
-      <style>{`
-        @media (max-width: 768px) { .how-ava-grid { grid-template-columns: 1fr !important; } }
-        @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-        @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-      `}</style>
-    </section>
+        {cta && <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />}
+      </div>
+    </Section>
   );
 };
 

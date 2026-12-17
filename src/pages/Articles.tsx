@@ -1,150 +1,121 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Tag } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SEO } from '@/lib/seo';
-import { getAllArticles, getArticlesByTag } from '@/data/articles';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { getAllArticles } from '@/data/articles';
+import { categoriesOf, categoryFor, formatArticleDate, readingTime } from '@/data/articleCategories';
+import PageHero from '@/components/layout/PageHero';
+import { PageCTA, Section } from '@/components/layout/Section';
+import { ArticleCard } from '@/components/articles/ArticleBits';
+
+const ALL = 'All';
 
 const Articles: React.FC = () => {
-  const [selectedTag, setSelectedTag] = useState<string>('');
-  const articles = selectedTag ? getArticlesByTag(selectedTag) : getAllArticles();
-  
-  // Get all unique tags
-  const tagCounts = new Map<string, number>();
-  getAllArticles().forEach(a => a.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
-  // Most used topics first, capped so the filter bar stays readable.
-  const allTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14).map(([t]) => t);
+  const [category, setCategory] = useState<string>(ALL);
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  const sorted = useMemo(
+    () => [...getAllArticles()].sort((a, b) => b.published_at.localeCompare(a.published_at)),
+    [],
+  );
+  const categories = useMemo(() => categoriesOf(sorted), [sorted]);
+
+  const featured = sorted[0];
+  const visible = useMemo(() => {
+    const rest = category === ALL ? sorted.slice(1) : sorted.filter((a) => categoryFor(a) === category);
+    return rest;
+  }, [sorted, category]);
 
   return (
     <>
-      <SEO 
+      <SEO
         title="Articles | Summit Voice AI, a division of Summit Systems"
         description="Plain-language articles for roofing and home service owners on missed calls, voice AI receptionists, follow-up, reviews, SEO, websites and estimating."
         canonical="/articles"
-        keywords={["voice ai articles", "industry reports", "service business insights", "AI statistics", "lead generation"]}
+        keywords={['voice ai articles', 'industry reports', 'service business insights', 'AI statistics', 'lead generation']}
       />
-      
-      <main className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/20">
-        <div className="container mx-auto px-4 pb-12 pt-28">
-          {/* Header Section */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Articles
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Plain-language reads for roofing and home service owners on missed calls, follow-up and leads that go cold.</p>
-          </div>
 
-          {/* Tag Filter */}
-          <div className="mb-8">
-            <div className="flex flex-wrap gap-2 justify-center">
-              <Button
-                variant={selectedTag === '' ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedTag('')}
-                className="mb-2"
-              >
-                All Articles
-              </Button>
-              {allTags.map(tag => (
-                <Button
-                  key={tag}
-                  variant={selectedTag === tag ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedTag(tag)}
-                  className="mb-2 capitalize"
-                >
-                  <Tag className="w-3 h-3 mr-1" />
-                  {tag}
-                </Button>
-              ))}
+      <main id="main-content">
+        <PageHero
+          eyebrow="Articles"
+          title="Plain-language reads for people who run crews, not computers."
+          lede="Missed calls, follow-up and leads that go cold. Short, practical, written for roofing and home service owners."
+        />
+
+        <Section tone="platinum" labelledBy="articles-heading">
+          <h2 id="articles-heading" className="sr-only">
+            All articles
+          </h2>
+
+          {featured && category === ALL && (
+            <Link
+              to={`/articles/${featured.slug}`}
+              className="group relative mb-10 block overflow-hidden rounded-3xl bg-summit-midnight p-6 text-white shadow-[0_24px_60px_rgba(11,20,38,0.22)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-blue sm:p-10 lg:p-12"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_100%_0%,rgba(0,102,255,0.35),transparent_70%)]"
+              />
+              <div className="relative max-w-[760px]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="rounded-full bg-summit-cyan px-3 py-1 font-display text-[11.5px] font-bold uppercase tracking-[0.12em] text-summit-midnight">
+                    Latest
+                  </span>
+                  <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-summit-cyan">{categoryFor(featured)}</span>
+                </div>
+                <h3 className="mt-4 font-display text-[26px] font-extrabold leading-[1.12] tracking-tight sm:text-[34px] lg:text-[40px]">
+                  {featured.title}
+                </h3>
+                <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-white/80">{featured.excerpt}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-white/70">
+                  <span className="tabular-nums">
+                    {formatArticleDate(featured.published_at)} &middot; {readingTime(featured)} min read
+                  </span>
+                  <span className="inline-flex items-center gap-2 font-display font-bold text-white">
+                    Read the article
+                    <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+
+          <div role="group" aria-label="Filter articles by category" className="-mx-5 mb-8 overflow-x-auto px-5 pb-2 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0">
+            <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
+              {[{ name: ALL, count: sorted.length }, ...categories].map((c) => {
+                const active = category === c.name;
+                return (
+                  <button
+                    key={c.name}
+                    type="button"
+                    onClick={() => setCategory(c.name)}
+                    aria-pressed={active}
+                    className={`min-h-[44px] shrink-0 rounded-full border px-4 font-display text-[14px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+                      active
+                        ? 'border-summit-blue bg-summit-blue text-white'
+                        : 'border-summit-line bg-white text-summit-ink hover:border-summit-blue hover:text-summit-blue'
+                    }`}
+                  >
+                    {c.name} <span className={active ? 'text-white/75' : 'text-summit-slate'}>{c.count}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Articles Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            {articles.map((article) => (
-              <Card key={article.slug} className="glass card-hover-lift group h-full flex flex-col">
-                {article.thumbnail && (
-                  <div className="relative overflow-hidden rounded-t-lg">
-                    <img
-                      src={article.thumbnail}
-                      alt={article.title}
-                      loading="lazy"
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                )}
-                <CardHeader className="flex-grow">
-                  <CardTitle className="line-clamp-3 font-display leading-snug group-hover:text-primary transition-colors">
-                    {article.title}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-3">
-                    {article.excerpt}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center text-sm text-muted-foreground mb-3">
-                    <Calendar className="w-4 h-4 mr-1" />
-                    {formatDate(article.published_at)}{article.read_time ? ` · ${article.read_time} min read` : ''}
-                  </div>
-                  <div className="flex flex-wrap gap-1">
-                    {article.tags.slice(0, 3).map(tag => (
-                      <Badge key={tag} variant="secondary" className="text-xs capitalize">
-                        {tag}
-                      </Badge>
-                    ))}
-                    {article.tags.length > 3 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{article.tags.length - 3}
-                      </Badge>
-                    )}
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild className="w-full">
-                    <Link to={`/articles/${article.slug}`}>
-                      Read Article
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
+          {visible.length === 0 ? (
+            <p className="rounded-2xl border border-summit-line bg-white p-6 text-summit-slate">No articles in this category yet.</p>
+          ) : (
+            <ul className="grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((a) => (
+                <li key={a.slug} className="min-w-0">
+                  <ArticleCard article={a} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
 
-          {/* Global CTA Section */}
-          <div className="bg-gradient-to-r from-primary to-primary/90 rounded-xl p-8 md:p-12 text-center text-primary-foreground">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Find out where you are losing jobs.
-            </h2>
-            <p className="text-lg md:text-xl mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-              Book a 30 minute call. We look at how your calls and leads are handled today and tell you what we would fix first.
-            </p>
-            <Button
-              asChild
-              size="lg"
-              variant="secondary"
-              className="text-lg px-8 py-3"
-            >
-              <a
-                href="/book"
-                className="inline-flex items-center"
-              >
-                Book a 30 minute call
-              </a>
-            </Button>
-          </div>
-        </div>
+        <PageCTA />
       </main>
     </>
   );

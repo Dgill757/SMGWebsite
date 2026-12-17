@@ -7,48 +7,18 @@ const stats = [
   { value: '100%', label: 'Call Answer Rate, 24/7/365' },
 ];
 
+/** A thin proof strip. Static numbers, always visible. */
 export function SocialProofBar() {
   return (
-    <div style={{
-      background: 'rgba(0,102,255,0.042)',
-      borderTop: '1px solid rgba(0,102,255,0.20)',
-      borderBottom: '1px solid rgba(0,102,255,0.20)',
-      padding: '28px 24px'}}>
-      <div style={{
-        maxWidth: '900px',
-        margin: '0 auto',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(4, 1fr)',
-        gap: '24px',
-        textAlign: 'center'}}
-      className="social-proof-grid"
-      >
-        {stats.map((stat, i) => (
-          <div key={i}>
-            <div style={{
-              fontSize: 'clamp(1.4rem, 3vw, 2rem)',
-              fontWeight: 800,
-              color: '#0066FF',
-              lineHeight: 1.1,
-              marginBottom: '4px',
-              textShadow: 'none'}}>
-              {stat.value}
-            </div>
-            <div style={{
-              fontSize: '0.8125rem',
-              color: 'rgba(26,34,51,0.72)',
-              fontWeight: 500,
-              letterSpacing: '0.03em'}}>
-              {stat.label}
-            </div>
+    <div className="border-y border-summit-blue/20 bg-summit-blue/[0.04]">
+      <dl className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-6 px-5 py-8 text-center sm:px-6 lg:grid-cols-4 lg:px-8">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col">
+            <dt className="order-2 mt-1 text-[13px] font-medium leading-snug tracking-wide text-summit-slate">{stat.label}</dt>
+            <dd className="font-display text-[28px] font-extrabold leading-none tracking-tight tabular-nums text-summit-blue sm:text-[32px]">{stat.value}</dd>
           </div>
         ))}
-      </div>
-      <style>{`
-        @media (max-width: 600px) {
-          .social-proof-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-      `}</style>
+      </dl>
     </div>
   );
 }

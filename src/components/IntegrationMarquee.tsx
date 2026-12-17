@@ -1,94 +1,59 @@
 import React from 'react';
+import '@/components/layout/motion.css';
 
 const integrations = [
-  { name: 'ServiceTitan',    logo: '/logos/service-titan-logo-cropped.png' },
-  { name: 'Jobber',          logo: '/logos/jobber-logo-cropped.png' },
-  { name: 'HubSpot',         logo: '/logos/hubspot-logo-cropped.png' },
-  { name: 'GoHighLevel',     logo: '/logos/GHL-logo-cropped.png' },
-  { name: 'Zapier',          logo: '/logos/zapier-logo-cropped.png' },
-  { name: 'Make',            logo: '/logos/make.come-logo-cropped.png' },
+  { name: 'ServiceTitan', logo: '/logos/service-titan-logo-cropped.png' },
+  { name: 'Jobber', logo: '/logos/jobber-logo-cropped.png' },
+  { name: 'HubSpot', logo: '/logos/hubspot-logo-cropped.png' },
+  { name: 'GoHighLevel', logo: '/logos/GHL-logo-cropped.png' },
+  { name: 'Zapier', logo: '/logos/zapier-logo-cropped.png' },
+  { name: 'Make', logo: '/logos/make.come-logo-cropped.png' },
   { name: 'Google Calendar', logo: '/logos/google-calendar-logo-cropped.png' },
-  { name: 'Twilio',          logo: '/logos/twilio-logo-cropped.png' },
-  { name: 'Salesforce',      logo: '/logos/salesforce-logo-cropped.png' },
-  { name: 'Outlook',         logo: '/logos/outlook-logo-cropped.png' },
-  { name: 'Slack',           logo: '/logos/slack-logo-cropped.png' },
-  { name: 'AccuLynx',        logo: '/logos/Acculynx-logo-cropped.png' },
-  { name: 'Roof Link',       logo: '/logos/roof-link-logo-cropped.png' },
-  { name: 'Housecall Pro',   logo: '/logos/housecall-logo-cropped.png' },
+  { name: 'Twilio', logo: '/logos/twilio-logo-cropped.png' },
+  { name: 'Salesforce', logo: '/logos/salesforce-logo-cropped.png' },
+  { name: 'Outlook', logo: '/logos/outlook-logo-cropped.png' },
+  { name: 'Slack', logo: '/logos/slack-logo-cropped.png' },
+  { name: 'AccuLynx', logo: '/logos/Acculynx-logo-cropped.png' },
+  { name: 'Roof Link', logo: '/logos/roof-link-logo-cropped.png' },
+  { name: 'Housecall Pro', logo: '/logos/housecall-logo-cropped.png' },
 ];
 
-const items = [...integrations, ...integrations, ...integrations];
+const COPIES = 3;
+const items = Array.from({ length: COPIES }, () => integrations).flat();
 
 export function IntegrationMarquee() {
   return (
-    <div style={{
-      padding: '32px 0 28px',
-      overflow: 'hidden',
-      borderTop: '1px solid #DCE3EE',
-      borderBottom: '1px solid #DCE3EE',
-      position: 'relative'}}>
-      <div style={{
-        position: 'absolute', top: 0, left: 0, width: '120px', height: '100%',
-        background: 'linear-gradient(to right, transparent, transparent)',
-        zIndex: 2, pointerEvents: 'none'}} />
-      <div style={{
-        position: 'absolute', top: 0, right: 0, width: '120px', height: '100%',
-        background: 'linear-gradient(to left, transparent, transparent)',
-        zIndex: 2, pointerEvents: 'none'}} />
-      <p style={{
-        textAlign: 'center', fontSize: '0.8125rem', letterSpacing: '0.14em',
-        color: '#0066FF', fontWeight: 700, marginBottom: '20px',
-        textTransform: 'uppercase'}}>
+    <section id="integrations" aria-labelledby="integrations-label" className="relative scroll-mt-20 overflow-hidden border-y border-summit-line bg-white py-8">
+      <p id="integrations-label" className="px-5 text-center font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">
         Integrates With Tools You Already Use
       </p>
       <div
-        style={{
-          display: 'flex',
-          width: 'max-content',
-          animation: 'im-scroll 38s linear infinite'}}
-        onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.animationPlayState = 'paused'}
-        onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.animationPlayState = 'running'}
+        className="sv-marquee-wrap mt-5 overflow-hidden [-webkit-mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]"
       >
-        {items.map((item, i) => (
-          <div key={i} style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '8px 18px',
-            margin: '0 6px',
-            border: '1px solid #DCE3EE',
-            borderRadius: '999px',
-            background: '#FFFFFF',
-            whiteSpace: 'nowrap',
-            flexShrink: 0}}>
-            <img
-              src={item.logo}
-              alt={item.name}
-              style={{
-                width: '20px',
-                height: '20px',
-                objectFit: 'contain',
-                borderRadius: '3px',
-                display: 'block'}}
-              onError={e => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <span style={{
-              fontSize: '0.8125rem',
-              fontWeight: 600,
-              color: 'rgba(26,34,51,0.85)'}}>
-              {item.name}
-            </span>
-          </div>
-        ))}
+        <div role="list" aria-label="Supported integrations" className="sv-marquee flex w-max [--sv-copies:3] [--sv-dur:38s]">
+          {items.map((item, i) => (
+            <div
+              key={i}
+              role="listitem"
+              aria-hidden={i >= integrations.length || undefined}
+              className="mx-1.5 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-summit-line bg-white px-[18px] py-2"
+            >
+              <img
+                src={item.logo}
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                className="block h-5 w-5 rounded-[3px] object-contain"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+              <span className="text-[13px] font-semibold text-summit-ink/85">{item.name}</span>
+            </div>
+          ))}
+        </div>
       </div>
-      <style>{`
-        @keyframes im-scroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-33.333%); }
-        }
-      `}</style>
-    </div>
+    </section>
   );
 }

@@ -1,152 +1,84 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React from 'react';
+import { Section, SectionHeader, CTARow } from '@/components/layout/Section';
+import { useSeen } from '@/components/layout/useSeen';
+import { CountUp } from '@/components/results/StatTiles';
 import { TrackRecordParticles } from '@/components/TrackRecordParticles';
-
-function FadeUp({ children, delay = 0, className = '' }: {
-  children: React.ReactNode; delay?: number; className?: string;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-  return (
-    <motion.div ref={ref} className={className}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay, ease: [0.23, 1, 0.32, 1] }}>
-      {children}
-    </motion.div>
-  );
-}
-
-function CountUp({ end, prefix = '', suffix = '', delay = 0 }: {
-  end: number; prefix?: string; suffix?: string; delay?: number;
-}) {
-  const [val, setVal] = useState(0);
-  const [started, setStarted] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting && !started) setTimeout(() => setStarted(true), delay); },
-      { threshold: 0.4 }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [started, delay]);
-
-  useEffect(() => {
-    if (!started) return;
-    let start: number | null = null;
-    const tick = (ts: number) => {
-      if (!start) start = ts;
-      const p = Math.min((ts - start) / 2400, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.floor(eased * end));
-      if (p < 1) requestAnimationFrame(tick); else setVal(end);
-    };
-    requestAnimationFrame(tick);
-  }, [started, end]);
-
-  return <div ref={ref}>{prefix}{val.toLocaleString()}{suffix}</div>;
-}
 
 const items = [
   { end: 240, prefix: '$', suffix: 'M+', label: 'Total Revenue Recovered', sub: 'Across all clients, 4 years' },
-  { end: 21000, suffix: '+', label: 'Total Appointments Booked', sub: 'By AI - zero human effort' },
-  { end: 42, suffix: '+', label: 'Active Companies', sub: 'Roofing, home services & more' },
-  { end: 4, suffix: ' Years', label: 'Proven Track Record', sub: 'Documented results since 2022' },
+  { end: 21000, prefix: '', suffix: '+', label: 'Total Appointments Booked', sub: 'By AI - zero human effort' },
+  { end: 42, prefix: '', suffix: '+', label: 'Active Companies', sub: 'Roofing, home services & more' },
+  { end: 4, prefix: '', suffix: ' Years', label: 'Proven Track Record', sub: 'Documented results since 2022' },
 ];
 
-export function TrackRecord() {
+const Cell: React.FC<{ item: (typeof items)[number] }> = ({ item }) => {
+  const [ref, seen] = useSeen<HTMLDivElement>(0.4);
   return (
-    <section
-      style={{
-        position: 'relative',
-        padding: 'clamp(56px, 6vw, 84px) 24px',
-        borderTop: '1px solid rgba(0,217,245,0.07)',
-        background: 'linear-gradient(180deg, rgba(0,217,245,0.025) 0%, transparent 100%)'}}
-    >
-      <TrackRecordParticles />
-      <div style={{ position: 'relative', zIndex: 1, maxWidth: '1000px', margin: '0 auto', textAlign: 'center'}}>
-        <p
-          style={{
-            fontSize: '0.8125rem',
-            letterSpacing: '0.14em',
-            fontWeight: 700,
-            color: 'rgba(0,217,245,0.65)',
-            marginBottom: '12px',
-            textTransform: 'uppercase'}}
-        >
-          4 Years of Documented Results
-        </p>
-        <h2
-          style={{
-            fontSize: 'clamp(1.8rem, 4vw, 2.7rem)',
-            fontWeight: 900,
-            color: '#fff',
-            lineHeight: 1.15,
-            margin: '0 0 14px'}}
-        >
-          The Cumulative Track Record
-        </h2>
-        <p
-          style={{
-            color: 'rgba(255,255,255,0.78)',
-            fontSize: '0.9375rem',
-            maxWidth: '500px',
-            margin: '0 auto 52px',
-            lineHeight: 1.7}}
-        >
-          Every client, every call, every year since 2022.
-          Not projections - documented results.
-        </p>
+    <div ref={ref} className="bg-summit-midnight-2 px-5 py-8 text-center sm:px-6 sm:py-10">
+      <p className="font-display text-[32px] font-extrabold leading-none tracking-tight text-summit-cyan sm:text-[40px] lg:text-[48px]">
+        <CountUp end={item.end} prefix={item.prefix} suffix={item.suffix} seen={seen} />
+      </p>
+      <p className="mt-3 font-display text-[15px] font-bold text-white">{item.label}</p>
+      <p className="mt-1 text-[13px] text-white/75">{item.sub}</p>
+    </div>
+  );
+};
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: '2px',
-            background: 'rgba(0,217,245,0.07)',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            border: '1px solid rgba(0,217,245,0.12)'}}
-          className="tr-grid"
-        >
-          {items.map((item, i) => (
-            <FadeUp key={i} delay={i * 0.18}>
-              <div
-                style={{
-                  padding: '40px 20px',
-                  background: 'rgba(0,8,16,0.85)',
-                  textAlign: 'center'}}
-              >
-                <div
-                  style={{
-                    fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)',
-                    fontWeight: 900,
-                    color: '#00D9F5',
-                    letterSpacing: '-0.02em',
-                    lineHeight: 1,
-                    marginBottom: '10px',
-                    textShadow: 'none'}}
-                >
-                  <CountUp end={item.end} prefix={item.prefix || ''} suffix={item.suffix || ''} delay={i * 200} />
-                </div>
-                <div style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'rgba(255,255,255,0.88)', marginBottom: '4px'}}>
-                  {item.label}
-                </div>
-                <div style={{ fontSize: '0.8125rem', color: 'rgba(255,255,255,0.78)', fontWeight: 500}}>
-                  {item.sub}
-                </div>
-              </div>
-            </FadeUp>
-          ))}
+interface Props {
+  /** Render as a dark card inside another band (tabs). No Section wrapper, no CTA. */
+  embedded?: boolean;
+}
+
+export function TrackRecord({ embedded = false }: Props) {
+  const content = (
+    <>
+      {/* Particles fill the band. The wrapper is the canvas's measured parent. */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <TrackRecordParticles />
+      </div>
+
+      <div className="relative">
+        <SectionHeader
+          tone="dark"
+          align="center"
+          eyebrow="4 Years of Documented Results"
+          id="cumulative-track-record-heading"
+          title="The Cumulative Track Record"
+          lede="Every client, every call, every year since 2022. Not projections - documented results."
+        />
+
+        <div className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:mt-12">
+          <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
+            {items.map((item) => (
+              <Cell key={item.label} item={item} />
+            ))}
+          </div>
         </div>
 
-        <p style={{ marginTop: '20px', fontSize: '0.8125rem', color: 'rgba(255,255,255,0.78)', letterSpacing: '0.03em'}}>
+        <p className="mx-auto mt-5 max-w-[640px] text-center text-[13px] leading-relaxed text-white/70">
           Revenue figures based on client-reported close rates and average job values across live deployments since 2022.
         </p>
+
+        {!embedded && <CTARow tone="dark" className="mt-8 flex justify-center lg:mt-10" />}
       </div>
-      <style>{`@media(max-width:640px){.tr-grid{grid-template-columns:1fr 1fr!important;}}`}</style>
-    </section>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        id="cumulative-track-record"
+        role="region"
+        aria-labelledby="cumulative-track-record-heading"
+        className="relative scroll-mt-[124px] overflow-hidden rounded-3xl bg-summit-midnight px-5 py-10 text-white sm:px-8 sm:py-14 lg:px-12"
+      >
+        {content}
+      </div>
+    );
+  }
+  return (
+    <Section id="cumulative-track-record" tone="dark" labelledBy="cumulative-track-record-heading" className="overflow-hidden">
+      {content}
+    </Section>
   );
 }

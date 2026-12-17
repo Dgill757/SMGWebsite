@@ -20,9 +20,7 @@ const WhatWeBuildPage: React.FC = () => (
         lede="Each piece closes a specific leak: calls, follow-up, estimates, reviews and cash collected. Start with the one that costs you the most."
       />
       <WhatWeBuild />
-      <div className="bg-summit-platinum text-summit-ink" id="use-cases-wrap">
-        <UseCases />
-      </div>
+      <UseCases cta={false} />
       <PageCTA />
     </main>
   </>

@@ -5,11 +5,19 @@ import { Section, SectionHeader, PageCTA } from '@/components/layout/Section';
 import { CounterTiles, TeoBento, OtherCaseTiles } from '@/components/results/StatTiles';
 import Testimonials from '@/components/results/Testimonials';
 import { RoofingTestimonials } from '@/components/RoofingTestimonials';
-import { AnimatedStats } from '@/components/AnimatedStats';
-import { TrackRecord } from '@/components/TrackRecord';
-import { AvaComparison } from '@/components/AvaComparison';
 import { SocialProofBar } from '@/components/SocialProofBar';
+import ResultsNav, { type ResultsNavItem } from '@/components/results/ResultsNav';
+import MoreProof from '@/components/results/MoreProof';
 import { CASE_STUDIES } from '@/data/proof';
+
+/** In-page sub-nav. Each id is a section on this page. */
+const NAV: ResultsNavItem[] = [
+  { id: 'track-record', label: 'By the numbers' },
+  { id: 'case-studies', label: 'Case study' },
+  { id: 'more-case-studies', label: 'More case studies' },
+  { id: 'owner-testimonials', label: 'Owners' },
+  { id: 'more-results', label: 'More proof' },
+];
 
 const ResultsPage: React.FC = () => {
   const teo = CASE_STUDIES.find((c) => c.id === 'teo-roofing');
@@ -21,12 +29,15 @@ const ResultsPage: React.FC = () => {
         canonical="/results"
         schema={[getBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Results', path: '/results' }])]}
       />
-      <main id="main">
+      {/* Sections sit under the 68px header plus the 52px sub-nav, so anchor jumps clear both. */}
+      <main id="main" className="[&_section]:scroll-mt-[124px]">
         <PageHero
           eyebrow="Results"
           title="Real companies. Real numbers."
           lede="Case studies, client results and the track record behind the system. Every number on this page is one we can show you."
         />
+
+        <ResultsNav items={NAV} />
 
         <Section tone="white" id="track-record" labelledBy="by-numbers-heading">
           <SectionHeader eyebrow="Track record" id="by-numbers-heading" title="By the numbers." />
@@ -60,23 +71,13 @@ const ResultsPage: React.FC = () => {
           <div className="mt-2">
             <Testimonials />
           </div>
+          <div className="mt-12 border-t border-summit-line pt-12 lg:mt-14 lg:pt-14">
+            <RoofingTestimonials embedded />
+          </div>
         </Section>
 
-        <div className="bg-white">
-          <RoofingTestimonials />
-        </div>
-        <div className="bg-summit-platinum text-summit-ink">
-          <AnimatedStats />
-        </div>
-        <div className="bg-summit-midnight text-white">
-          <TrackRecord />
-        </div>
-        <div className="bg-white text-summit-ink" id="comparison">
-          <AvaComparison />
-        </div>
-        <div className="bg-summit-platinum">
-          <SocialProofBar />
-        </div>
+        <MoreProof />
+        <SocialProofBar />
         <PageCTA />
       </main>
     </>

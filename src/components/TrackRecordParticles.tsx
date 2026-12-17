@@ -50,8 +50,16 @@ export function TrackRecordParticles() {
     };
     resize();
 
-    const count = Math.floor(canvas.width * canvas.height / 12000);
-    const particles: Particle[] = Array.from({ length: count }, () => new Particle());
+    const particles: Particle[] = [];
+    // Rebuilt whenever the parent changes size, so it also looks right when it starts
+    // inside a hidden tab panel (0px wide) and is revealed later.
+    const rebuild = () => {
+      resize();
+      const count = Math.floor(canvas.width * canvas.height / 12000);
+      particles.length = 0;
+      for (let i = 0; i < count; i++) particles.push(new Particle());
+    };
+    rebuild();
 
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -61,7 +69,9 @@ export function TrackRecordParticles() {
     const onLeave = () => { mouse.x = -999; mouse.y = -999; };
     canvas.addEventListener('mousemove', onMove);
     canvas.addEventListener('mouseleave', onLeave);
-    window.addEventListener('resize', resize);
+    const ro = typeof ResizeObserver !== 'undefined' && canvas.parentElement ? new ResizeObserver(rebuild) : null;
+    if (ro && canvas.parentElement) ro.observe(canvas.parentElement);
+    else window.addEventListener('resize', rebuild);
 
     const connect = () => {
       const maxDist = (canvas.width / 8) ** 2;
@@ -103,7 +113,8 @@ export function TrackRecordParticles() {
     return () => {
       canvas.removeEventListener('mousemove', onMove);
       canvas.removeEventListener('mouseleave', onLeave);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', rebuild);
+      ro?.disconnect();
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -113,11 +124,7 @@ export function TrackRecordParticles() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      style={{
-        position: 'absolute', inset: 0,
-        width: '100%', height: '100%',
-        pointerEvents: 'none', zIndex: 0, opacity: 0.55,
-      }}
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-[0.55]"
     />
   );
 }

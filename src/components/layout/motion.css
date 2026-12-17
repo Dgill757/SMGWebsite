@@ -1,0 +1,39 @@
+/*
+ * Motion helpers for the rebuilt legacy sections.
+ * Rule: nothing here ever starts at opacity 0. Content is visible by default,
+ * motion is a bonus on top. Imported by the components that use it.
+ */
+
+@keyframes sv-slide-up {
+  from { transform: translateY(8px); }
+  to   { transform: none; }
+}
+
+@keyframes sv-wave {
+  from { transform: scaleY(0.3); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes sv-dot {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes sv-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% / var(--sv-copies, 2))); }
+}
+
+.sv-slide-up { animation: sv-slide-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sv-wave-bar { transform-origin: center; animation: sv-wave 1.1s ease-in-out infinite alternate; }
+.sv-dot { animation: sv-dot 2s ease-in-out infinite; }
+
+.sv-marquee { animation: sv-marquee var(--sv-dur, 50s) linear infinite; }
+.sv-marquee-wrap:hover .sv-marquee,
+.sv-marquee-wrap:focus-within .sv-marquee { animation-play-state: paused; }
+
+/* Reduced motion: stop everything and let the marquee be scrolled by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .sv-slide-up, .sv-wave-bar, .sv-dot, .sv-marquee { animation: none; }
+  .sv-marquee-wrap { overflow-x: auto !important; }
+}
