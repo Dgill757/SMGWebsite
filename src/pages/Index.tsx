@@ -35,7 +35,7 @@ const Index = () => {
       <SEO canonical="/" schema={[getFAQSchema(FAQS)]} />
       <main id="main">
         <HeroSection />
-        <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-hidden="true" />}>
+        <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0B1426' }} aria-hidden="true" />}>
           <HomeSections />
         </Suspense>
       </main>

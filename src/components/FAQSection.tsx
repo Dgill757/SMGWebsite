@@ -58,30 +58,34 @@ export const FAQS: { question: string; answer: string }[] = [
 ];
 
 const FAQSection: React.FC = () => (
-  <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20 bg-white py-14 text-summit-ink sm:py-16 lg:py-[84px]">
+  <section
+    id="faq"
+    aria-labelledby="faq-heading"
+    className="scroll-mt-20 border-t border-white/[0.06] bg-summit-midnight py-[var(--section-y)] text-white"
+  >
     <div className="mx-auto grid max-w-[1200px] gap-8 px-5 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-14 lg:px-8">
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">FAQ</p>
-        <h2 id="faq-heading" className="mt-3 font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[38px] lg:text-[44px]">
+        <p className="t-eyebrow text-summit-cyan">FAQ</p>
+        <h2 id="faq-heading" className="t-h2 mt-3 text-white">
           Straight answers.
         </h2>
-        <p className="mt-4 text-[16px] leading-relaxed text-summit-slate">Still have a question? Hear it live or talk to a person.</p>
-        <div className="mt-5 flex flex-col gap-3">
-          <a href={BOOKING_LINKS.book} className="inline-flex items-center justify-center rounded-xl bg-summit-blue px-6 py-3.5 font-display text-[15px] font-bold text-white transition-colors hover:bg-[#0058dd]">Book a 30 minute call</a>
-          <a href={COMPANY.phoneHref} className="inline-flex items-center justify-center rounded-xl border-2 border-summit-blue px-6 py-[12px] font-display text-[15px] font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white">Call {COMPANY.phone}</a>
+        <p className="t-body mt-4 text-[#C2CCDD]">Still have a question? Hear it live or talk to a person.</p>
+        <div className="mt-6 flex flex-col gap-3">
+          <a href={BOOKING_LINKS.book} className="btn-1">Book a 30 minute call</a>
+          <a href={COMPANY.phoneHref} className="btn-2">Call {COMPANY.phone}</a>
         </div>
       </div>
-      <Accordion type="single" collapsible className="rounded-2xl border border-summit-line bg-summit-platinum px-5 sm:px-7">
+      <Accordion type="single" collapsible className="card-dark px-5 sm:px-7 hover:!translate-y-0 hover:!border-white/[0.08]">
         {FAQS.map((f, i) => (
-          <AccordionItem key={f.question} value={`faq-${i}`} className="border-summit-line">
-            <AccordionTrigger className="min-h-[56px] text-left font-display text-base font-bold text-summit-ink hover:no-underline sm:text-[17px]">
+          <AccordionItem key={f.question} value={`faq-${i}`} className="border-white/[0.08]">
+            <AccordionTrigger className="t-body min-h-[56px] text-left !font-display !font-bold text-white hover:no-underline">
               {f.question}
             </AccordionTrigger>
-            <AccordionContent className="text-[15.5px] leading-relaxed text-summit-slate">
+            <AccordionContent className="t-body text-[#C2CCDD]">
               {f.answer.includes('Privacy Policy') ? (
                 <>
                   {f.answer.split('Privacy Policy')[0]}
-                  <Link to="/privacy-policy" className="font-semibold text-summit-blue underline">
+                  <Link to="/privacy-policy" className="font-semibold text-summit-cyan underline">
                     Privacy Policy
                   </Link>
                   {f.answer.split('Privacy Policy')[1]}

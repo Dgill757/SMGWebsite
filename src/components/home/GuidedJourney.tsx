@@ -284,13 +284,13 @@ const GuidedJourney: React.FC<JourneyProps> = ({
   const industry = INDUSTRY_FOR[trade];
 
   return (
-    <Section tone={tone} id={id} labelledBy={headingId}>
+    <Section tone={tone} id={id} labelledBy={headingId} className="[background-image:linear-gradient(180deg,#EAF0FA,#F5F7FA_240px)]">
       {calculatorAlias && <span id="calculator" className="absolute -top-20" aria-hidden="true" />}
       <SectionHeader eyebrow={eyebrow} id={headingId} as={h} title={title} lede={lede} />
 
-      <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mt-[var(--header-gap)] grid items-stretch gap-5 lg:grid-cols-[1.05fr_0.95fr]">
         {/* ------------------------------------------------ question / result */}
-        <div className="relative flex min-h-[460px] flex-col overflow-hidden rounded-3xl border border-summit-line bg-white p-5 shadow-[0_18px_50px_rgba(11,20,38,0.08)] sm:p-8">
+        <div className="card-light relative flex min-h-[420px] flex-col overflow-hidden !rounded-[28px] p-5 sm:p-7">
           <div className="flex items-center justify-between gap-4">
             <ol className="flex flex-1 gap-1.5" aria-label={`Step ${Math.min(step + 1, total)} of ${total}`}>
               {QUESTIONS.map((qq, i) => (
@@ -315,9 +315,9 @@ const GuidedJourney: React.FC<JourneyProps> = ({
           >
             {!ready ? null : !done ? (
               <>
-                <h3 className="max-w-[560px] font-display text-[24px] font-extrabold leading-[1.15] tracking-tight text-summit-ink sm:text-[30px]">{q.title}</h3>
-                <p className="mt-2 text-[15.5px] text-summit-slate">{q.sub}</p>
-                <div role="radiogroup" aria-label={q.title} className="mt-6 grid gap-3 sm:grid-cols-2">
+                <h3 className="t-h3 max-w-[560px] text-summit-ink">{q.title}</h3>
+                <p className="t-body mt-2 text-summit-slate">{q.sub}</p>
+                <div role="radiogroup" aria-label={q.title} className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {q.options.map((o, oi) => {
                     const selected = answers[q.key] === o.value;
                     const wide = q.options.length % 2 === 1 && oi === q.options.length - 1;
@@ -328,7 +328,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
                         role="radio"
                         aria-checked={selected}
                         onClick={() => choose(q, o.value)}
-                        className={`group relative flex min-h-[64px] items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue active:scale-[0.985] ${
+                        className={`group relative flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border-2 px-5 py-4 text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue active:scale-[0.985] ${
                           selected ? 'border-summit-blue bg-summit-blue/[0.06]' : 'border-summit-line bg-white hover:-translate-y-0.5 hover:border-summit-blue/50 hover:shadow-[0_10px_28px_rgba(0,102,255,0.12)]'
                         } ${wide ? 'sm:col-span-2' : ''}`}
                       >
@@ -347,7 +347,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
                     );
                   })}
                 </div>
-                <div className="mt-auto flex items-center justify-between pt-6">
+                <div className="mt-auto flex items-center justify-between pt-5">
                   <button
                     type="button"
                     onClick={back}
@@ -378,7 +378,7 @@ const GuidedJourney: React.FC<JourneyProps> = ({
         </div>
 
         {/* ------------------------------------------------ the mountain reacts */}
-        <div className="relative min-h-[280px] overflow-hidden rounded-3xl bg-summit-midnight text-white shadow-[0_24px_60px_rgba(11,20,38,0.25)] lg:min-h-0">
+        <div className="relative min-h-[280px] overflow-hidden rounded-[28px] bg-summit-midnight text-white shadow-[0_24px_60px_-24px_rgba(11,20,38,0.45)] lg:min-h-0">
           <SceneLayer
             mode="tile"
             paramsRef={paramsRef}
@@ -388,19 +388,19 @@ const GuidedJourney: React.FC<JourneyProps> = ({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,20,38,0.5),rgba(11,20,38,0)_28%,rgba(11,20,38,0)_58%,rgba(11,20,38,0.88))]" />
           <div className="relative flex h-full min-h-[280px] flex-col justify-between p-5 sm:p-7">
             <div>
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-summit-cyan">Your summit</p>
-              <p className="mt-1 max-w-[300px] text-[14px] leading-snug text-white/75">
+              <p className="t-eyebrow text-summit-cyan">Your summit</p>
+              <p className="t-small mt-2 max-w-[300px] text-[#C2CCDD]">
                 {done ? 'The leaks are filled and the peak has climbed.' : 'Amber pits are your missed calls. Each answer reshapes the mountain.'}
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-left">
               <div className="bg-summit-midnight/85 p-4 backdrop-blur">
-                <dt className="text-[12px] text-white/60">Missed a year</dt>
-                <dd className="mt-1 font-display text-2xl font-extrabold tabular-nums text-[#FFB347]">{(missed * 365).toLocaleString('en-US')}</dd>
+                <dt className="t-small text-[#8A97AD]">Missed a year</dt>
+                <dd className="t-stat mt-1.5 !text-[26px] text-[#FFB347]">{(missed * 365).toLocaleString('en-US')}</dd>
               </div>
               <div className="bg-summit-midnight/85 p-4 backdrop-blur">
-                <dt className="text-[12px] text-white/60">Walking out the door</dt>
-                <dd className="mt-1 font-display text-2xl font-extrabold tabular-nums text-white">{fmt$(perYear)}</dd>
+                <dt className="t-small text-[#8A97AD]">Walking out the door</dt>
+                <dd className="t-stat mt-1.5 !text-[26px] text-white">{fmt$(perYear)}</dd>
               </div>
             </dl>
           </div>
@@ -465,11 +465,11 @@ const Result: React.FC<ResultProps> = ({ answers, setAnswers, headline, perYear,
 
   return (
     <div className="flex flex-1 flex-col">
-      <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">What we would fix first</p>
-      <h3 className="mt-2 max-w-[560px] font-display text-[26px] font-extrabold leading-[1.12] tracking-tight text-summit-ink sm:text-[32px]">{headline.title}</h3>
-      <p className="mt-3 max-w-[560px] text-[16px] leading-relaxed text-summit-slate">{headline.body}</p>
+      <p className="t-eyebrow text-[#1539E8]">What we would fix first</p>
+      <h3 className="t-h3 mt-3 max-w-[560px] text-summit-ink">{headline.title}</h3>
+      <p className="t-body mt-2 max-w-[560px] text-summit-slate">{headline.body}</p>
 
-      <div className="mt-5 rounded-2xl border border-summit-blue/20 bg-summit-blue/[0.05] p-5">
+      <div className="mt-4 rounded-2xl border border-summit-blue/20 bg-summit-blue/[0.05] p-5">
         <p className="text-[15.5px] leading-relaxed text-summit-ink">
           You told us about <strong>{missed} missed calls on an average day</strong>. At a {fmt$(AVG_JOB)} average job and a 40% close rate, that is about{' '}
           <strong className="text-[#B45309]">{fmt$(perYear / 12)} a month</strong> walking out the door. If we only helped you win back 10% of it, that is about{' '}
@@ -479,10 +479,10 @@ const Result: React.FC<ResultProps> = ({ answers, setAnswers, headline, perYear,
         <p className="mt-2 text-[12.5px] text-summit-slate">Arithmetic from your answers, not a promise.</p>
       </div>
 
-      <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-4 grid gap-3 sm:grid-cols-3">
         <li>
           <Link to={headline.to} className={linkCard}>
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-summit-blue">Start here</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1539E8]">Start here</span>
             <span className="mt-1 font-display text-[15px] font-bold leading-snug text-summit-ink">{headline.cta}</span>
             <ArrowRight size={16} className="mt-auto pt-2 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
@@ -490,7 +490,7 @@ const Result: React.FC<ResultProps> = ({ answers, setAnswers, headline, perYear,
         {caseStudy && (
           <li>
             <Link to="/results" className={linkCard}>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-summit-blue">Real result</span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1539E8]">Real result</span>
               <span className="mt-1 font-display text-[15px] font-bold leading-snug text-summit-ink">{caseStudy.headline}</span>
               <ArrowRight size={16} className="mt-auto pt-2 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
@@ -498,7 +498,7 @@ const Result: React.FC<ResultProps> = ({ answers, setAnswers, headline, perYear,
         )}
         <li>
           <Link to={`/articles/${article.slug}`} className={linkCard}>
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-summit-blue">Read next</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1539E8]">Read next</span>
             <span className="mt-1 font-display text-[15px] font-bold leading-snug text-summit-ink">{article.title}</span>
             <ArrowRight size={16} className="mt-auto pt-2 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
@@ -516,24 +516,24 @@ const Result: React.FC<ResultProps> = ({ answers, setAnswers, headline, perYear,
         .
       </p>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <a
           href={BOOKING_LINKS.book}
           onClick={() => track('journey_book_click')}
-          className="inline-flex flex-1 items-center justify-center rounded-xl bg-summit-blue px-6 py-4 font-display text-[16px] font-bold text-white shadow-[0_10px_28px_rgba(0,102,255,0.3)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#0058dd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
+          className="btn-1 flex-1"
         >
           Book a 30 minute call
         </a>
         <a
           href={COMPANY.phoneHref}
           onClick={() => track('journey_call_click')}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-summit-blue px-6 py-[14px] font-display text-[16px] font-bold text-summit-blue transition-colors hover:bg-summit-blue hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
+          className="btn-2 on-light flex-1"
         >
           <Phone size={17} aria-hidden="true" /> Call {COMPANY.phone}
         </a>
       </div>
 
-      <details className="mt-5 rounded-2xl border border-summit-line bg-white p-4 open:shadow-sm">
+      <details className="mt-4 rounded-2xl border border-summit-line bg-white p-4 open:shadow-sm">
         <summary className="cursor-pointer font-display text-[15px] font-bold text-summit-ink">Want us to reach out instead? Send these answers to a person</summary>
         {status === 'sent' ? (
           <p className="mt-3 text-[15px] text-summit-ink" role="status">

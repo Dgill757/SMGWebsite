@@ -1,19 +1,19 @@
 import React from 'react';
-import ScrollStory from '@/components/home/ScrollStory';
+import HowWeHelp from '@/components/home/HowWeHelp';
 import HomeResults from '@/components/home/HomeResults';
 import HomeIndustries from '@/components/home/HomeIndustries';
 import GuidedJourney from '@/components/home/GuidedJourney';
 import FAQSection from '@/components/FAQSection';
 
 /**
- * The home page is one short conversion path, eight bands:
- * hero (dark), hear it live, the guided journey (questions, calculator math), the summit story (dark), results (dark),
- * industries, FAQ, final CTA (dark, rendered by App). Everything else lives on its own page.
+ * The home page is one short conversion path. The page is dark, with one light band and one saturated blue band:
+ * hero (dark, rendered by Index), how we help (midnight), guided journey and calculator (the only light band),
+ * results (blue), industries (navy), FAQ (midnight), final CTA (abyss, rendered by App).
  */
 const HomeSections: React.FC = () => (
   <>
+    <HowWeHelp />
     <GuidedJourney tone="platinum" calculatorAlias />
-    <ScrollStory />
     <HomeResults />
     <HomeIndustries />
     <FAQSection />

@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef } from 'react';
 import VoiceOrb from './VoiceOrb';
-import { Section, SectionHeader } from '@/components/layout/Section';
+import { Section } from '@/components/layout/Section';
 
 const STARS: number[][] = [
   [8, 15], [15, 70], [22, 40], [30, 85], [38, 25], [45, 60], [52, 10],
@@ -57,7 +57,7 @@ const Widget: React.FC = () => {
   }, []);
 
   return (
-    <Section id="experience-ava" tone="dark" labelledBy="experience-ava-heading" className="overflow-hidden">
+    <Section id="experience-ava" tone="dark" className="overflow-hidden !pt-8">
       {/* Backdrop: stars, breathing glow, pointer light, voice bars. All decorative. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {STARS.map(([left, top], i) => (
@@ -84,20 +84,8 @@ const Widget: React.FC = () => {
       </div>
 
       <div className="relative mx-auto max-w-[980px]">
-        <SectionHeader
-          tone="dark"
-          align="center"
-          eyebrow="Live demo, talk to Ava now"
-          id="experience-ava-heading"
-          title={
-            <>
-              Experience Ava <span className="text-summit-cyan">First-Hand</span>
-            </>
-          }
-          lede="Click below and have a real conversation with our AI voice agent. No sign-up required."
-        />
-
-        <div className="relative mt-10 flex justify-center">
+        {/* The page hero above owns the headline. This block is just the orb. */}
+        <div className="relative flex justify-center">
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,rgba(0,102,255,0.04)_40%,transparent_70%)] blur-[40px]" />
 
           <VoiceOrb />

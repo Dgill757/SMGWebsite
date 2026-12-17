@@ -9,25 +9,23 @@ interface Props {
   id?: string;
 }
 
-/** Compact dark intro band for the inner pages. Same palette as the home hero, none of the weight. */
+/** Compact dark intro band for the inner pages. Same palette and type tokens as the home hero, none of the weight. No photo. */
 const PageHero: React.FC<Props> = ({ eyebrow, title, lede, children, id = 'page-hero' }) => (
-  <section aria-labelledby={id} className="relative isolate overflow-hidden bg-summit-midnight pb-12 pt-[104px] text-white sm:pb-14 sm:pt-[120px]">
-    <img
-      src="/brand/mountain-banner.jpg"
-      alt=""
-      width={1600}
-      height={233}
-      decoding="async"
-      className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto w-full select-none object-cover opacity-40"
-    />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_80%_at_85%_0%,rgba(0,102,255,0.28),transparent_70%)]" />
+  <section
+    aria-labelledby={id}
+    className="relative isolate overflow-hidden pb-12 pt-[104px] text-white sm:pb-14 sm:pt-[120px]"
+    style={{
+      background:
+        'radial-gradient(60% 80% at 85% 0%, rgba(0,102,255,0.26), transparent 70%), linear-gradient(180deg, #070D1A 0%, #0B1426 100%)',
+    }}
+  >
     <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
-      <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-cyan">{eyebrow}</p>
-      <h1 id={id} className="mt-3 max-w-[820px] font-display text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[54px]">
+      <p className="t-eyebrow text-summit-cyan">{eyebrow}</p>
+      <h1 id={id} className="t-h1 mt-3 text-white" style={{ maxWidth: 'min(100%, 820px)' }}>
         {title}
       </h1>
-      <p className="mt-4 max-w-[640px] text-[17px] leading-relaxed text-white/80 sm:text-lg">{lede}</p>
-      <CTARow tone="dark" className="mt-7" />
+      <p className="t-lede mt-5 text-[#C2CCDD]">{lede}</p>
+      <CTARow tone="dark" className="mt-8" />
       {children}
     </div>
   </section>

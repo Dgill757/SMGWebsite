@@ -68,12 +68,18 @@ const K_ROLL = [0, 0.05, -0.04, 0.06, -0.03, 0];
 
 function baseHeight(x: number, z: number) {
   const g = (cx: number, cz: number, a: number, s: number) => a * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / s);
-  return (
+  const hills =
     g(0, 0, 1.0, 0.2) +
     g(0.72, -0.3, 0.52, 0.12) +
     g(-0.78, 0.18, 0.46, 0.14) +
     g(0.12, -0.82, 0.38, 0.1) +
-    g(-0.35, 0.75, 0.28, 0.1) +
+    g(-0.35, 0.75, 0.28, 0.1);
+  // Ridges and gullies radiating from the summit (a curved arete pattern), faded out at the summit itself so the peak stays put.
+  const r = Math.hypot(x, z);
+  const c = Math.abs(Math.sin(Math.atan2(z, x) * 3 + r * 3.2));
+  const arete = ((1 - c) * (1 - c) - 0.35) * smooth(0.08, 0.5, r);
+  return (
+    hills * (1 + 0.3 * arete) +
     0.022 * Math.sin(x * 9.3 + z * 2.1) * Math.cos(z * 8.7) +
     0.012 * Math.sin(x * 21 + z * 17)
   );
@@ -121,10 +127,10 @@ void main(){
   vec3 n = normalize(v_n);
   float d = max(dot(n, u_light), 0.0);
   float rim = pow(1.0 - max(n.y, 0.0), 2.0);
-  vec3 col = vec3(0.040, 0.075, 0.150);
-  col += vec3(0.0, 0.17, 0.40) * d;
-  col += vec3(0.0, 0.50, 0.78) * rim * 0.20;
-  col += vec3(0.05, 0.30, 0.50) * smoothstep(0.55, 1.2, v_h) * 0.45;
+  vec3 col = vec3(0.045, 0.072, 0.125);
+  col += vec3(0.10, 0.20, 0.36) * d;
+  col += vec3(0.30, 0.48, 0.66) * rim * 0.20;
+  col += vec3(0.30, 0.42, 0.56) * smoothstep(0.62, 1.1, v_h) * (0.25 + d) * 0.55;
   col = mix(col, vec3(0.62, 0.34, 0.04), clamp(v_leak * 1.5, 0.0, 0.9));
   // light sweep: a soft cyan band that rolls across the ridge once per beat
   float sw = exp(-pow((dot(v_p, vec2(0.8, 0.6)) - u_sweep) * 3.2, 2.0));
@@ -137,6 +143,7 @@ void main(){
 
 const VS_LINES = `
 attribute vec3 a_pos;
+attribute vec3 a_nrm;
 attribute float a_leak;
 uniform mat4 u_mvp;
 uniform float u_time;
@@ -154,7 +161,8 @@ void main(){
   vec3 p = a_pos;
   p.y += pulse * 0.025;
   float fade = smoothstep(1.9, 0.5, r);
-  v_a = ((0.12 + 0.55 * u_build) * fade + pulse * 0.55) * smoothstep(8.5, 2.6, length(a_pos - u_eye));
+  float relief = 0.4 + 1.5 * (1.0 - a_nrm.y) + 0.5 * smoothstep(0.2, 1.0, a_pos.y);
+  v_a = ((0.07 + 0.42 * u_build) * relief * fade + pulse * 0.5) * smoothstep(8.5, 2.6, length(a_pos - u_eye));
   gl_Position = u_mvp * vec4(p, 1.0);
 }`;
 const FS_LINES = `
@@ -163,8 +171,8 @@ varying float v_a;
 varying float v_h;
 varying float v_leak;
 void main(){
-  vec3 base = vec3(0.0, 0.40, 1.0);
-  vec3 hi = vec3(0.0, 0.85, 0.96);
+  vec3 base = vec3(0.20, 0.46, 0.88);
+  vec3 hi = vec3(0.50, 0.84, 0.95);
   vec3 c = mix(base, hi, smoothstep(0.1, 1.05, v_h));
   c = mix(c, vec3(1.0, 0.62, 0.10), clamp(v_leak * 1.6, 0.0, 1.0));
   gl_FragColor = vec4(c, v_a);
@@ -321,6 +329,9 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mounted = useRef(false);
+  // Read each frame, so changing it (the hero tracks the viewport width) never rebuilds the GL resources.
+  const offsetRef = useRef(offsetX);
+  offsetRef.current = offsetX;
 
   // The effect below re-runs when mode or offsetX change, on the same canvas. Losing the context there would blank
   // the scene, so the context is only released when the component is really gone (checked one tick later, which also
@@ -354,7 +365,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     let fillProg: WebGLProgram, lineProg: WebGLProgram, triProg: WebGLProgram, sprProg: WebGLProgram, blurProg: WebGLProgram, copyProg: WebGLProgram;
     try {
       fillProg = program(gl, VS_FILL, FS_FILL, ['a_pos', 'a_nrm', 'a_leak']);
-      lineProg = program(gl, VS_LINES, FS_LINES, ['a_pos', 'a_leak']);
+      lineProg = program(gl, VS_LINES, FS_LINES, ['a_pos', 'a_nrm', 'a_leak']);
       triProg = program(gl, VS_TRI, FS_TRI, ['a_pos', 'a_col']);
       sprProg = program(gl, VS_SPR, FS_SPR, ['a_pos', 'a_col', 'a_size']);
       blurProg = program(gl, VS_Q, FS_BLUR, ['a_pos']);
@@ -488,7 +499,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
         const t = i / (TRAIL_PTS - 1);
         const [x, z] = trailXZ(t);
         trailPos[i * 3] = x; trailPos[i * 3 + 2] = z;
-        trailPos[i * 3 + 1] = hAt(x, z, climb, leak) + 0.016;
+        trailPos[i * 3 + 1] = hAt(x, z, climb, leak) + 0.022;
       }
       for (let i = 0; i < TRAIL_PTS; i++) {
         const a = Math.max(0, i - 1), b = Math.min(TRAIL_PTS - 1, i + 1);
@@ -554,8 +565,10 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       } else if (mode === 'hero') {
         tgtP = 0.5;
         tgtLeak = 0.62;
-        tgtFill = still ? 0.9 : 0.5 + 0.42 * Math.sin(time * 0.28 - 1.2);
-        tgtPeak = 1;
+        // With no params the ridge breathes on its own. When the page passes fill/peak (the voice call state), those win
+        // and only a gentle swell rides on top.
+        tgtFill = still ? (ext.fill ?? 0.9) : ext.fill !== undefined ? clamp01(ext.fill + 0.08 * Math.sin(time * 0.28 - 1.2)) : 0.5 + 0.42 * Math.sin(time * 0.28 - 1.2);
+        tgtPeak = ext.peak ?? 1;
       }
       if (still && mode === 'story') { tgtP = 1; tgtFill = 1; tgtPeak = 1.12 * (ext.peak ?? 1); }
       const k = still ? 1 : 0.1;
@@ -572,8 +585,10 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       const lit = st.fillShown * 1.04;
       const beacon = smooth(0.86, 1.0, st.fillShown);
 
-      smoothX += (pointerX - smoothX) * 0.05;
-      smoothY += (pointerY - smoothY) * 0.05;
+      // The hero follows the cursor closely enough that visitors connect it to their hand.
+      const follow = mode === 'hero' ? 0.085 : 0.05;
+      smoothX += (pointerX - smoothX) * follow;
+      smoothY += (pointerY - smoothY) * follow;
 
       // ---- camera: five shots, one per beat of the story, each with its own height, side, lens and roll
       const aspect = W / H;
@@ -607,8 +622,10 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
         sweep = -1.7 + 3.4 * smooth(0, 0.6, beatPhase);
         sweepK = 1 - smooth(0.6, 0.8, beatPhase);
       } else {
-        const yaw = (still ? 0.5 : time * 0.05) + smoothX * 0.35;
-        const pitch = 0.5 - smoothY * 0.08;
+        // A held angle with a slow drift, steered by the pointer (hero), instead of an endless spin.
+        const hero = mode === 'hero';
+        const yaw = hero ? 0.5 + (still ? 0 : Math.sin(time * 0.08) * 0.12) + smoothX * 0.6 : (still ? 0.5 : time * 0.05) + smoothX * 0.35;
+        const pitch = hero ? 0.46 - smoothY * 0.16 : 0.5 - smoothY * 0.08;
         const base = mode === 'tile' ? 3.5 : 3.8;
         const dist = base * (1.28 - 0.28 * intro) + (still ? 0 : Math.sin(time * 0.17) * 0.18);
         eye[0] = Math.sin(yaw) * Math.cos(pitch) * dist;
@@ -619,7 +636,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       }
       upv[0] = Math.sin(roll); upv[1] = Math.cos(roll);
       perspective(proj, fov, aspect, 0.05, 30);
-      proj[8] = offsetX;
+      proj[8] = offsetRef.current;
       lookAt(view, eye, look, upv);
       mul(mvp, proj, view);
       const build = Math.min(1, 0.3 + st.fillShown * 0.7);
@@ -728,7 +745,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       gl.useProgram(fillProg);
       gl.uniformMatrix4fv(uFill.mvp, false, mvp);
       gl.uniform3f(uFill.eye, eye[0], eye[1], eye[2]);
-      gl.uniform3f(uFill.light, 0.45, 0.72, 0.52);
+      gl.uniform3f(uFill.light, 0.45 + (mode === 'hero' ? smoothX * 0.35 : 0), 0.72, 0.52 - (mode === 'hero' ? smoothY * 0.25 : 0));
       gl.uniform1f(uFill.sweep, sweep);
       gl.uniform1f(uFill.sweepK, sweepK);
       gl.bindBuffer(gl.ARRAY_BUFFER, terrainVbo);
@@ -748,10 +765,11 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       gl.uniform1f(uLine.time, time);
       gl.uniform1f(uLine.build, build);
       gl.uniform3f(uLine.eye, eye[0], eye[1], eye[2]);
-      setAttribs(2);
+      setAttribs(3);
       gl.bindBuffer(gl.ARRAY_BUFFER, terrainVbo);
       gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
-      gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 28, 24);
+      gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 12);
+      gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 28, 24);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lineIbo);
       gl.drawElements(gl.LINES, lineIdx.length, gl.UNSIGNED_SHORT, 0);
 
@@ -814,7 +832,7 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         gl.blendFunc(gl.ONE, gl.ONE);
         gl.bindTexture(gl.TEXTURE_2D, blurB.tex);
-        gl.uniform1f(uCopy.k, 1.15);
+        gl.uniform1f(uCopy.k, 1.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
       gl.depthMask(true);
@@ -877,12 +895,14 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
     const onVis = () => { tabVisible = !document.hidden; kick(); };
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      pointerX = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      pointerY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      pointerX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      pointerY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
     };
+    const onLeave = () => { pointerX = 0; pointerY = 0; };
     const onLost = (e: Event) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); onFail?.(); };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('mouseleave', onLeave);
     canvas.addEventListener('webglcontextlost', onLost);
     kick();
 
@@ -893,12 +913,13 @@ const SummitScene: React.FC<Props> = ({ mode, paramsRef, still, offsetX = 0, lab
       ro.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('mouseleave', onLeave);
       canvas.removeEventListener('webglcontextlost', onLost);
       dispose();
       releaseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, still, offsetX]);
+  }, [mode, still]);
 
   return (
     <>

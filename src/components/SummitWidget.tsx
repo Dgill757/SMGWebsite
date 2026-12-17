@@ -1,6 +1,12 @@
 ﻿import { useState, useEffect, useRef, useCallback, forwardRef } from "react";
 
-type OrbState = "idle" | "connecting" | "unavailable" | "listening" | "speaking";
+export type OrbState = "idle" | "connecting" | "unavailable" | "listening" | "speaking";
+
+// The site mono stack (matches tailwind font-mono). Plain "monospace" renders as Courier New on Windows.
+const MONO = "ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace";
+
+// The ring plane tilts against the pointer when a parent sets --mx / --my (-1..1). Without them it stays flat.
+const PLANE_TILT = "perspective(900px) rotateX(calc(var(--my, 0) * 6deg)) rotateY(calc(var(--mx, 0) * -8deg))";
 
 interface OrbitItem {
   id: string;
@@ -171,7 +177,7 @@ function StateIndicator({ state }: { state: OrbState }) {
         textAlign: "center",
         fontSize: 13,
         letterSpacing: "0.18em",
-        fontFamily: "monospace",
+        fontFamily: MONO,
         color,
         transition: "color 0.6s ease"}}
     >
@@ -300,7 +306,7 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
               fontSize: "11px",
               color: "#CBD5E1",
               whiteSpace: "nowrap",
-              fontFamily: "monospace",
+              fontFamily: MONO,
               letterSpacing: "0.06em",
               pointerEvents: "none",
               zIndex: 50}}
@@ -314,7 +320,16 @@ const OrbitIconStatic = forwardRef<HTMLDivElement, OrbitIconStaticProps>(
 );
 OrbitIconStatic.displayName = "OrbitIconStatic";
 
-export default function SummitWidget() {
+interface SummitWidgetProps {
+  /** Hides the "integrates with all your systems" badge cluster. The hero uses this: the orbiting logos already say it. */
+  compact?: boolean;
+  /** Adds a dark radial well behind the orb so the orbiting logos stay legible over a busy backdrop. */
+  well?: boolean;
+  /** Called whenever the orb state changes (and once on mount with "idle"). */
+  onStateChange?: (state: OrbState) => void;
+}
+
+export default function SummitWidget({ compact = false, well = false, onStateChange }: SummitWidgetProps = {}) {
   const [orbState, setOrbState] = useState<OrbState>("idle");
   const [scale, setScale] = useState(1);
   const isPausedRef = useRef(false);
@@ -325,14 +340,24 @@ export default function SummitWidget() {
 
   const iconRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const onStateChangeRef = useRef(onStateChange);
+  onStateChangeRef.current = onStateChange;
+  useEffect(() => {
+    onStateChangeRef.current?.(orbState);
+  }, [orbState]);
+
   useEffect(() => {
     const updateScale = () => {
       const vw = window.innerWidth;
-      if (vw < 400) setScale(0.58);
-      else if (vw < 480) setScale(0.65);
-      else if (vw < 600) setScale(0.75);
-      else if (vw < 768) setScale(0.85);
-      else setScale(1);
+      let widthScale = 1;
+      if (vw < 350) widthScale = 0.56;
+      else if (vw < 400) widthScale = 0.64;
+      else if (vw < 480) widthScale = 0.65;
+      else if (vw < 600) widthScale = 0.75;
+      else if (vw < 768) widthScale = 0.85;
+      // Short laptops (1366x768, 1280x720): shrink so the orb, status line and the rest of the hero fit one screen.
+      const heightScale = Math.min(1, Math.max(0.7, (window.innerHeight - 290) / 610));
+      setScale(Math.min(widthScale, heightScale));
     };
     updateScale();
     window.addEventListener("resize", updateScale);
@@ -507,10 +532,28 @@ export default function SummitWidget() {
           padding: 0,
           color: "inherit",
           borderRadius: "50%",
+          overflow: "visible",
           transform: "translateZ(0)"}}
       >
-        <OrbitRing radius={115 * scale} color="#06B6D4" />
-        <OrbitRing radius={190 * scale} color="#0066FF" />
+        {well && (
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              width: 500 * scale,
+              height: 500 * scale,
+              transform: "translate(-50%, -50%)",
+              borderRadius: "50%",
+              background: "radial-gradient(circle closest-side, rgba(7,13,26,0.78) 0, rgba(7,13,26,0.5) 46%, rgba(7,13,26,0) 100%)",
+              pointerEvents: "none"}}
+          />
+        )}
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, transform: PLANE_TILT, pointerEvents: "none" }}>
+          <OrbitRing radius={115 * scale} color="#06B6D4" />
+          <OrbitRing radius={190 * scale} color="#0066FF" />
+        </div>
 
         <div
           style={{
@@ -531,22 +574,24 @@ export default function SummitWidget() {
           }
         `}</style>
 
-        {orbits.map((item, i) => (
-          <OrbitIconStatic
-            key={item.id}
-            item={item}
-            ref={(el) => {
-              iconRefs.current[i] = el;
-            }}
-            onPause={() => {
-              isPausedRef.current = true;
-            }}
-            onResume={() => {
-              isPausedRef.current = false;
-              lastTimeRef.current = null;
-            }}
-          />
-        ))}
+        <div style={{ position: "absolute", inset: 0, zIndex: 10, transform: PLANE_TILT }}>
+          {orbits.map((item, i) => (
+            <OrbitIconStatic
+              key={item.id}
+              item={item}
+              ref={(el) => {
+                iconRefs.current[i] = el;
+              }}
+              onPause={() => {
+                isPausedRef.current = true;
+              }}
+              onResume={() => {
+                isPausedRef.current = false;
+                lastTimeRef.current = null;
+              }}
+            />
+          ))}
+        </div>
 
         <div style={{ position: "relative", zIndex: 20, pointerEvents: "none"}}>
           <SiriOrb state={orbState === "connecting" || orbState === "unavailable" ? "idle" : orbState} size={orbSize} />
@@ -593,61 +638,63 @@ export default function SummitWidget() {
         <StateIndicator state={orbState} />
       </div>
 
-      <div style={{ textAlign: "center", marginTop: 0, padding: "0 16px", maxWidth: "100%"}}>
-        <div
-          style={{
-            fontSize: Math.max(9, Math.round(11 * scale)),
-            color: "#00D9F5",
-            textShadow: 'none',
-            letterSpacing: "0.1em",
-            fontWeight: 700,
-            textTransform: "uppercase",
-            marginBottom: 10,
-            fontFamily: "monospace"}}
-        >
-          Integrates With All Your Systems
-        </div>
-        <div
-          style={{
-            display: "flex",
-            gap: 6,
-            justifyContent: "center",
-            flexWrap: "wrap",
-            maxWidth: Math.round(460 * scale),
-            margin: "0 auto"}}
-        >
-          {["ServiceTitan", "Jobber", "Roof Link", "HubSpot", "Zapier", "Make.com"].map((name) => (
+      {!compact && (
+        <div style={{ textAlign: "center", marginTop: 0, padding: "0 16px", maxWidth: "100%"}}>
+          <div
+            style={{
+              fontSize: Math.max(9, Math.round(11 * scale)),
+              color: "#00D9F5",
+              textShadow: 'none',
+              letterSpacing: "0.1em",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              marginBottom: 10,
+              fontFamily: MONO}}
+          >
+            Integrates With All Your Systems
+          </div>
+          <div
+            style={{
+              display: "flex",
+              gap: 6,
+              justifyContent: "center",
+              flexWrap: "wrap",
+              maxWidth: Math.round(460 * scale),
+              margin: "0 auto"}}
+          >
+            {["ServiceTitan", "Jobber", "Roof Link", "HubSpot", "Zapier", "Make.com"].map((name) => (
+              <span
+                key={name}
+                className="integration-badge"
+                data-tooltip={badgeTooltips[name]}
+                style={{
+                  fontSize: Math.max(9, Math.round(10 * scale)),
+                  padding: "3px 10px",
+                  borderRadius: 20,
+                  letterSpacing: "0.07em",
+                  fontFamily: MONO,
+                  whiteSpace: "nowrap"}}
+              >
+                {name}
+              </span>
+            ))}
             <span
-              key={name}
               className="integration-badge"
-              data-tooltip={badgeTooltips[name]}
+              data-tooltip="Ask us about your CRM"
               style={{
                 fontSize: Math.max(9, Math.round(10 * scale)),
-                padding: "3px 10px",
+                padding: "3px 12px",
                 borderRadius: 20,
                 letterSpacing: "0.07em",
-                fontFamily: "monospace",
+                fontFamily: MONO,
+                fontWeight: 600,
                 whiteSpace: "nowrap"}}
             >
-              {name}
+              + And More
             </span>
-          ))}
-          <span
-            className="integration-badge"
-            data-tooltip="Ask us about your CRM"
-            style={{
-              fontSize: Math.max(9, Math.round(10 * scale)),
-              padding: "3px 12px",
-              borderRadius: 20,
-              letterSpacing: "0.07em",
-              fontFamily: "monospace",
-              fontWeight: 600,
-              whiteSpace: "nowrap"}}
-          >
-            + And More
-          </span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -931,11 +931,12 @@ img, iframe, video, embed {
   --on-dark-body: #C2CCDD; --on-dark-muted: #8A97AD;
   --line-dark: rgba(255,255,255,0.08); --line-light: #DCE3EE;
 }
-.t-display { font: 800 var(--fs-display)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.035em; max-width: 600px; text-wrap: balance; }
-.t-h1      { font: 800 var(--fs-h1)/1.02 "Cabinet Grotesk", sans-serif; letter-spacing: -0.03em; max-width: 18ch; text-wrap: balance; }
-.t-h2      { font: 800 var(--fs-h2)/1.05 "Cabinet Grotesk", sans-serif; letter-spacing: -0.03em; max-width: 20ch; text-wrap: balance; }
+@layer components {
+.t-display { font: 800 var(--fs-display)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.022em; word-spacing: 0.06em; max-width: 600px; text-wrap: balance; }
+.t-h1      { font: 800 var(--fs-h1)/1.02 "Cabinet Grotesk", sans-serif; letter-spacing: -0.02em; word-spacing: 0.05em; max-width: 18ch; text-wrap: balance; }
+.t-h2      { font: 800 var(--fs-h2)/1.05 "Cabinet Grotesk", sans-serif; letter-spacing: -0.02em; word-spacing: 0.05em; max-width: 20ch; text-wrap: balance; }
 .t-h3      { font: 700 var(--fs-h3)/1.2 "Cabinet Grotesk", sans-serif; letter-spacing: -0.015em; }
-.t-stat    { font: 800 var(--fs-stat)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums lining-nums; }
+.t-stat    { font: 800 var(--fs-stat)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.025em; font-variant-numeric: tabular-nums lining-nums; }
 .t-lede    { font: 400 var(--fs-lede)/1.5 Switzer, sans-serif; letter-spacing: -0.005em; max-width: 52ch; text-wrap: pretty; }
 .t-body    { font: 400 var(--fs-body)/1.6 Switzer, sans-serif; max-width: 66ch; }
 .t-small   { font: 400 var(--fs-small)/1.45 Switzer, sans-serif; }
@@ -959,3 +960,4 @@ img, iframe, video, embed {
 .btn-2.on-light svg { color: #0066FF; }
 .btn-2.on-light:hover { border-color: #0066FF; }
 .btn-1:focus-visible, .btn-2:focus-visible { outline: 2px solid #00D9F5; outline-offset: 3px; }
+}
