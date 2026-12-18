@@ -16,7 +16,7 @@ const PolicyLayout: React.FC<PolicyLayoutProps> = ({ children, title, path, desc
   <main id="main" className="bg-background pb-20 pt-28 text-foreground">
     <SEO title={`${title} | Summit Voice AI`} description={description} canonical={path} />
     <div className="mx-auto max-w-3xl px-5">
-      <Link to="/" className="mb-6 inline-flex items-center gap-2 text-summit-blue hover:underline">
+      <Link to="/" className="mb-4 inline-flex min-h-[44px] items-center gap-2 text-summit-blue hover:underline">
         <ArrowLeft size={18} aria-hidden="true" />
         Back to home
       </Link>

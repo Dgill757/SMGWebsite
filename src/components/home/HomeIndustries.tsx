@@ -26,7 +26,7 @@ const HomeIndustries: React.FC = () => (
         tone="dark"
         eyebrow="Who it is built for"
         id="industries-home-heading"
-        title="Built first for roofers."
+        title="Built first |for roofers."
         lede="Proven wherever the phone is the business."
       />
       <div className="mt-[var(--header-gap)] grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

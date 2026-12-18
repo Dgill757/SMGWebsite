@@ -94,7 +94,7 @@ const RevenueSection: React.FC<CtaProps> = ({ cta = true, compact = false }) => 
 
     {compact && (
       <details className="group mt-6 rounded-2xl border border-summit-line bg-summit-platinum p-5 open:bg-white">
-        <summary className="cursor-pointer font-display text-[16px] font-bold text-summit-ink">More of what is included</summary>
+        <summary className="cursor-pointer py-2.5 font-display text-[16px] font-medium text-summit-ink">More of what is included</summary>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {FEATURES.filter((f) => !PRIMARY.has(f.title)).map((f) => (
             <FeatureCard key={f.title} {...f} />

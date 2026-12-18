@@ -409,7 +409,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
           </div>
 
           <details className="rounded-2xl border border-summit-line bg-white p-4">
-            <summary className="cursor-pointer font-display text-[15px] font-bold text-summit-ink">Email me my numbers</summary>
+            <summary className="cursor-pointer py-[11px] font-display text-[15px] font-medium text-summit-ink">Email me my numbers</summary>
             {emStatus === 'sent' ? (
               <p role="status" className="mt-3 text-[15px] text-summit-ink">Thanks. We got your numbers and will email you. You can also book a time above.</p>
             ) : (

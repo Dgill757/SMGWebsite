@@ -1,6 +1,8 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import React, { useEffect, Suspense, lazy } from "react";
+import ScrollManager from "./components/ScrollManager";
+import { pages, loaderFor } from "./routeChunks";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
@@ -9,52 +11,62 @@ import Navbar from "./components/Navbar";
 // per-industry data set) never ships in the bundle a homepage visitor loads.
 // The toast store is only used by one page, so its UI is not part of the first load.
 const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
-const Industries = lazy(() => import("./pages/Industries"));
-const IndustryPage = lazy(() => import("./pages/IndustryPage"));
-const ServicePage = lazy(() => import("./pages/ServicePage"));
-const Articles = lazy(() => import("./pages/Articles"));
-const ArticleDetail = lazy(() => import("./pages/ArticleDetail"));
-const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
-const ResultsPage = lazy(() => import("./pages/ResultsPage"));
-const VoiceDemosPage = lazy(() => import("./pages/VoiceDemosPage"));
-const WhatWeBuildPage = lazy(() => import("./pages/WhatWeBuildPage"));
-const CalculatorPage = lazy(() => import("./pages/CalculatorPage"));
-const TermsOfService = lazy(() => import("./pages/TermsOfService"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
-const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
-const GDPRCompliance = lazy(() => import("./pages/GDPRCompliance"));
+// Route pages are code-split in routeChunks.tsx: one loader each, shared by the router, the link prefetch below
+// and the first-paint preload in main.tsx, so a page is only ever fetched once.
+const Industries = pages.industries;
+const IndustryPage = pages.industry;
+const ServicePage = pages.service;
+const Articles = pages.articles;
+const ArticleDetail = pages.article;
+const HowItWorksPage = pages.how;
+const ResultsPage = pages.results;
+const VoiceDemosPage = pages.demos;
+const WhatWeBuildPage = pages.build;
+const CalculatorPage = pages.calculator;
+const TermsOfService = pages.terms;
+const PrivacyPolicy = pages.privacy;
+const CookiePolicy = pages.cookies;
+const GDPRCompliance = pages.gdpr;
+
+/**
+ * Starts fetching a page the moment a finger or pointer goes down on its link (or the pointer rests on it), so the
+ * page is usually ready by the time the click lands. Nothing is fetched on Save-Data connections.
+ */
+const RoutePrefetch = () => {
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const warm = (e: Event) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='/']") as HTMLAnchorElement | null;
+      if (!a) return;
+      loaderFor(a.pathname)?.().catch(() => { /* the click itself will surface a real failure */ });
+    };
+    document.addEventListener("pointerdown", warm, { passive: true });
+    document.addEventListener("pointerover", warm, { passive: true });
+    document.addEventListener("focusin", warm);
+    return () => {
+      document.removeEventListener("pointerdown", warm);
+      document.removeEventListener("pointerover", warm);
+      document.removeEventListener("focusin", warm);
+    };
+  }, []);
+  return null;
+};
+
+/**
+ * Shown only while a page's code is still on its way (a link whose page was not preloaded in time, on a slow
+ * connection). It holds the height so the footer does not jump into view, and a thin bar at the top of the
+ * screen appears after 150 ms so the tap visibly registered.
+ */
+const RouteFallback = () => (
+  <div style={{ minHeight: '220vh' }}>
+    <div className="route-progress" data-on="" aria-hidden="true" />
+  </div>
+);
+
 import Footer from "./components/Footer";
 import { FinalCTA } from "./components/FinalCTA";
 import StickyMobileBar from "./components/StickyMobileBar";
-
-// Scrolls to the top on route changes. Hash links on the home page are owned by the poller in pages/Index.tsx
-// (its sections load lazily, so the anchor may not exist yet). The hash is never stripped.
-const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-    if (pathname === '/') return;
-    // Other pages render quickly: look for the anchor for a couple of seconds (lazy routes).
-    let tries = 0;
-    const t = window.setInterval(() => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      tries += 1;
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        window.clearInterval(t);
-      } else if (tries > 12) {
-        window.clearInterval(t);
-      }
-    }, 150);
-    return () => window.clearInterval(t);
-  }, [pathname, hash]);
-
-  return null;
-};
 
 /**
  * Catches a failed lazy chunk (usually a visitor holding an old tab after a deploy).
@@ -121,7 +133,9 @@ const HomeFinalCTA = () => {
 const App = () => {
   return (
     <>
-        <BrowserRouter>
+        {/* v7_startTransition is left off on purpose: with it, Safari took over a second to act on a tap in some
+            states (measured 2026-12-18). Navigation commits at once; pages are preloaded so the fallback is rare. */}
+        <BrowserRouter future={{ v7_relativeSplatPath: true }}>
           <div className="min-h-screen overflow-x-clip bg-background text-foreground">
             <a
               href="#main"
@@ -129,10 +143,11 @@ const App = () => {
             >
               Skip to content
             </a>
-            <ScrollToTop />
+            <ScrollManager />
+            <RoutePrefetch />
             <Navbar />
             <RouteErrorBoundary>
-            <Suspense fallback={<div style={{ minHeight: '220vh' }} />}>
+            <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />

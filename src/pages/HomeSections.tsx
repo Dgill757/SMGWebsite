@@ -21,7 +21,7 @@ const HomeSections: React.FC = () => (
       tone="dark"
       calculatorAlias
       eyebrow="Step 2. Count the cost"
-      title="What are your missed calls costing you?"
+      title="What are your missed calls |costing you?"
       lede="Six quick questions. Watch your summit change as you answer, then see what we would fix first and what the missed calls cost you each year."
     />
     <HowWeHelp />

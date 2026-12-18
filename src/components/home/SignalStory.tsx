@@ -75,7 +75,7 @@ const SignalStory: React.FC = () => {
         tone="dark"
         eyebrow="The missed call, rewound"
         id="story-heading"
-        title="From missed call to booked inspection"
+        title="From missed call |to booked inspection"
         lede="Same phone call. Same roof. Same homeowner. Watch what changes when somebody picks up."
       />
 

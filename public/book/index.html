@@ -3,117 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Book a Revenue Leak Audit | Summit Systems</title>
-<meta name="description" content="30 minutes. You tell us where calls, leads and cash slip through. We show you what we would fix. No pitch deck.">
-<meta property="og:title" content="Book a Revenue Leak Audit | Summit Systems">
+<title>Book a call | Summit Voice AI</title>
+<meta name="description" content="Summit Voice AI, a division of Summit Systems. 30 minutes with Dan. You tell us where calls, leads and cash slip through. We show you what we would fix. No pitch deck.">
+<meta name="theme-color" content="#070D1A">
+<meta property="og:site_name" content="Summit Voice AI">
+<meta property="og:title" content="Book a call | Summit Voice AI">
 <meta property="og:description" content="We find where your company is losing time, money and customers, fix it, and build the system that keeps it fixed.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/fonts/cabinet-grotesk-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--mid:#0B1426;--blue:#0066FF;--cyan:#00D9F5;--ind:#1539E8;--plat:#F5F7FA;--ink:#1A2233}
-*{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.15;letter-spacing:-.01em}
-a{color:var(--blue)}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-header{background:var(--mid);padding:16px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between}
-header img{height:38px;display:block}
-header a.ph{color:#cfe3ff;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(180deg,var(--mid) 0%,#0e2347 100%);color:#fff;padding:56px 0 150px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:url(/book-assets/mountain-banner.png) center bottom/cover no-repeat;opacity:.22}
-.eyebrow{color:var(--cyan);font:600 13px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:760px}
-.hero h1 span{color:var(--cyan)}
-.hero p.lead{font-size:19px;color:#cfdcf2;max-width:640px;margin-top:18px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chips span{border:1px solid rgba(0,217,245,.4);color:#bfeeff;border-radius:99px;padding:6px 14px;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;margin-top:-110px;position:relative;z-index:2;align-items:start}
-.card{background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(11,20,38,.18);padding:30px}
-.card h2{font-size:22px;margin-bottom:6px}
-.sub{color:#5b667a;font-size:15px;margin-bottom:18px}
-.hero .wrap{position:relative;z-index:1}
-.get{padding:0}
-.get li{list-style:none;display:flex;gap:12px;padding:12px 0;border-top:1px solid #e8ecf3}
+@font-face{font-family:"Cabinet Grotesk";font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/cabinet-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Switzer";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/switzer-400.woff2) format("woff2")}
+@font-face{font-family:"Switzer";font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/switzer-500.woff2) format("woff2")}
+@font-face{font-family:"Switzer";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/switzer-600.woff2) format("woff2")}
+
+:root{
+  --bg:#070D1A;--band:#0B1426;--card:#101C33;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);
+  --head:#EEF2F9;--body:#B4BFD3;--muted:#8A97AD;
+  --blue:#0066FF;--cyan:#00D9F5;
+  --display:"Cabinet Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--body);font:400 1rem/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%}
+a{color:inherit}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.03em;word-spacing:.06em;line-height:1.08;color:var(--head);text-wrap:balance}
+h1{font-size:clamp(2.125rem,1.71rem + 1.71vw,3.25rem)}
+h2{font-size:clamp(1.75rem,1.47rem + 1.14vw,2.5rem)}
+h3{font-size:1.25rem;line-height:1.15}
+.label{font:500 12px/1.4 var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--blue);color:#fff;font:600 15px/1 var(--text);padding:14px 18px;border-radius:12px;text-decoration:none}
+.skip:focus{top:12px}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:640px){.wrap{padding:0 24px}}
+@media(min-width:1024px){.wrap{padding:0 32px}}
+
+/* buttons */
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;font:600 15.5px/1 var(--text);text-decoration:none;text-align:center;transition:background-color .15s ease,border-color .15s ease}
+.btn{background:var(--blue);color:#fff}
+.btn:hover{background:#1a75ff}
+.btn2{background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--head)}
+.btn2:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+@media(prefers-reduced-motion:reduce){.btn,.btn2{transition:none}}
+
+/* header */
+.hd{border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;flex:none;min-height:44px}
+.logo img{display:block;height:30px;width:auto}
+@media(min-width:640px){.logo img{height:36px}}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--head);font:500 14.5px/1 var(--text);text-decoration:none;white-space:nowrap}
+.call:hover{background:rgba(255,255,255,.1)}
+.call svg{width:16px;height:16px;flex:none;color:var(--cyan)}
+.call .short{display:none}
+.call .long{display:none}
+@media(min-width:960px){.call .long{display:inline}.call .tel{display:none}}
+@media(max-width:399px){.call .tel{display:none}.call .short{display:inline}}
+
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0}
+section.band{background:var(--band)}
+.head{margin-bottom:clamp(28px,4vw,40px);max-width:680px}
+.head p{margin-top:14px;font-size:1.0625rem}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,96px);background:radial-gradient(900px 420px at 85% -10%,rgba(0,102,255,.13),transparent 70%),var(--bg)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;grid-template-areas:"intro" "cal" "more"}
+.intro{grid-area:intro}
+.intro .label{margin-bottom:14px}
+.intro .lead{margin-top:16px;font-size:1.0625rem;max-width:36rem}
+.more{grid-area:more;display:grid;gap:20px;align-content:start}
+.calw{grid-area:cal}
+@media(min-width:960px){
+  .hgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:56px;row-gap:32px;grid-template-areas:"intro cal" "more cal";align-items:start}
+  .calw{position:sticky;top:20px}
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--body);border-radius:99px;padding:6px 14px;font-size:14px;line-height:1.4}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.card h2{font-size:clamp(1.375rem,1.2rem + .6vw,1.625rem);margin-bottom:8px}
+.card .sub{color:var(--body);font-size:1rem}
+.get{margin-top:12px}
+.get li{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .get li:first-child{border-top:0}
-.get b{display:block;font-family:Montserrat,sans-serif;font-size:16px}
-.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mid);color:var(--cyan);display:grid;place-items:center;font:700 14px Montserrat,sans-serif}
-.cal iframe{width:100%;border:0;min-height:760px;display:block}
-.tag{display:inline-block;background:#eaf2ff;color:var(--ind);font:600 12px Montserrat,sans-serif;letter-spacing:.06em;border-radius:99px;padding:4px 12px;margin-bottom:10px}
-section{padding:70px 0}
-section.alt{background:var(--plat)}
-section h2.big{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-bottom:10px}
-section p.intro{color:#4a566b;max-width:680px;font-size:17px;margin-bottom:30px}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--mid);color:#fff;border-radius:20px;padding:36px}
-.calc label{display:block;font-size:14px;color:#aebfdc;margin:14px 0 4px}
-.calc input[type=range]{width:100%;accent-color:var(--cyan)}
-.calc .v{font:700 20px Montserrat,sans-serif;color:#fff}
-.out{background:rgba(255,255,255,.06);border:1px solid rgba(0,217,245,.3);border-radius:16px;padding:26px;text-align:center}
-.out small{color:#aebfdc;display:block}
-.out .n{font:800 clamp(34px,5vw,50px) Montserrat,sans-serif;color:var(--cyan);margin:6px 0}
-.fine{font-size:12.5px;color:#8fa3c4;margin-top:12px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.three .card{padding:26px;box-shadow:0 6px 24px rgba(11,20,38,.08)}
-.three h3{font-size:18px;margin-bottom:8px}
-.three p{font-size:15px;color:#4a566b}
-.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.zones div{background:#fff;border:1px solid #e1e7f1;border-radius:12px;padding:16px 18px;font-size:15px}
-.zones b{font-family:Montserrat,sans-serif;display:block;margin-bottom:2px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.fit ul{padding-left:20px;font-size:15.5px;color:#3d495e}
-.fit li{margin:7px 0}
-details{border-bottom:1px solid #dde4ef;padding:16px 0}
-summary{cursor:pointer;font:600 17px Montserrat,sans-serif}
-details p{margin-top:10px;color:#4a566b;font-size:15.5px}
-.cta{background:linear-gradient(135deg,var(--ind),var(--blue));color:#fff;text-align:center;padding:64px 0}
-.cta h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
-.cta a.btn{display:inline-block;margin-top:22px;background:#fff;color:var(--ind);font:700 16px Montserrat,sans-serif;padding:14px 30px;border-radius:99px;text-decoration:none}
-footer{background:var(--mid);color:#9fb2d3;padding:36px 0;font-size:14px}
-footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
-footer b{color:#fff}
-@media(max-width:900px){.grid,.calc,.three,.fit{grid-template-columns:1fr}.zones{grid-template-columns:1fr 1fr}.hero{padding-bottom:130px}}
+.get b{display:block;font:600 1rem/1.4 var(--text);color:var(--head)}
+.get span{color:var(--body)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(0,217,245,.35);background:rgba(0,217,245,.07);color:var(--cyan);font:600 14px/1 var(--text)}
+
+/* calendar: light card because the embedded widget is light */
+/* The embed script keeps the iframe hidden until the calendar has loaded, so the card itself holds the space
+   (no jump when it appears) and says what is coming. */
+.cal{position:relative;box-sizing:border-box;min-height:719px;background:#F4F6FA;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:6px;overflow:hidden}
+.cal::before{content:"Loading available times";position:absolute;inset:0;display:grid;place-items:center;color:#5B6B85;font:500 15px/1 var(--text)}
+@media(min-width:640px){.cal{padding:10px;min-height:727px}}
+.cal iframe{position:relative;z-index:1;width:100%;border:0;min-height:705px;display:block;background:#F4F6FA}
+
+/* calculator */
+.calc{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
+@media(min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:18px 0 0;font-size:.9375rem;color:var(--body)}
+.calc label:first-child{margin-top:0}
+.calc .v{font:500 1.375rem/1 var(--display);letter-spacing:-.02em;color:var(--head);white-space:nowrap}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.calc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--blue);border:3px solid var(--head)}
+.calc input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
+.calc input[type=range]::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--blue);border:3px solid var(--head)}
+.calc input[type=range]:focus-visible{outline:none}
+.calc input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,217,245,.45)}
+.calc input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(0,217,245,.45)}
+.out{background:var(--band);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,32px);text-align:center}
+.out::before{content:"";display:block;width:40px;height:2px;border-radius:2px;background:var(--cyan);margin:0 auto 18px}
+.out small{display:block;color:var(--muted);font-size:.9375rem}
+.out .n{font:500 clamp(2.5rem,1.9rem + 2.6vw,3.75rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--head);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.fine{font-size:13px;line-height:1.5;color:var(--muted);margin-top:14px}
+
+/* three steps / zones / fit */
+.three{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.three .card .num{margin-bottom:16px}
+.three h3{margin-bottom:10px}
+.zones{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.zones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zones>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.zones b{display:block;margin-bottom:4px;font:500 1.25rem/1.15 var(--display);letter-spacing:-.03em;color:var(--head)}
+.fit{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.fit{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.fit h3{margin-bottom:14px}
+.fit li{position:relative;padding:7px 0 7px 26px}
+.fit li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:2px;border-radius:2px;background:var(--cyan)}
+.fit .no li::before{background:var(--muted)}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq h2{margin-bottom:20px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;font:500 1.0625rem/1.4 var(--text);color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--cyan),var(--cyan)) center/100% 2px no-repeat,linear-gradient(var(--cyan),var(--cyan)) center/2px 100% no-repeat}
+details[open] summary::after{background:linear-gradient(var(--cyan),var(--cyan)) center/100% 2px no-repeat}
+details p{padding:0 0 20px;max-width:46rem}
+
+/* closing CTA */
+.cta{text-align:center}
+.ctacard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(32px,6vw,64px) 20px}
+.ctacard p{margin-top:10px;font-size:1.0625rem}
+.ctacard .btn{margin-top:26px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:.9375rem;color:var(--muted)}
+footer .row{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between}
+footer b{font:600 1rem/1.4 var(--text);color:var(--head)}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--body);text-decoration:none}
+footer a:hover{color:var(--head);text-decoration:underline}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="/"><img src="/book-assets/lockup-dark.png" alt="Summit Systems"></a><a class="ph" href="tel:+12404740668">Hear it answer: (240) 474-0668</a></div></header>
+<a class="skip" href="#main">Skip to main content</a>
 
-<div class="hero"><div class="wrap">
-  <div class="eyebrow">Revenue Leak Audit</div>
-  <h1>Find where your company is <span>losing calls, leads and cash.</span></h1>
-  <p class="lead">Missed leads. Slow cash. Work that stalls the moment you step away. In 30 minutes we show you where it is leaking and what we would fix first.</p>
-  <div class="chips"><span>30 minutes</span><span>No pitch deck</span><span>Built for owner-run roofing and home service companies</span></div>
-</div></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="/" aria-label="Summit Voice AI home"><img src="/assets/summitvoiceai-logo.png" alt="Summit Voice AI" width="174" height="40"></a>
+  <a class="call" href="tel:+12404740668" aria-label="Call Summit Voice AI at (240) 474-0668"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="long">Hear it answer: (240) 474-0668</span><span class="tel">(240) 474-0668</span><span class="short">Call</span></a>
+</div></header>
 
-<div class="wrap grid">
-  <div class="card">
-    <span class="tag">WHAT YOU WALK AWAY WITH</span>
-    <h2>A clear picture, not a sales pitch.</h2>
-    <p class="sub">You tell us how calls, leads and estimates move through your company today. We trace it.</p>
-    <ul class="get">
-      <li><div class="num">1</div><div><b>Your leak map</b><span>The exact points where calls, leads and estimates slip away.</span></div></li>
-      <li><div class="num">2</div><div><b>A ranked fix list</b><span>What to fix first, what can wait, and what it is worth to you.</span></div></li>
-      <li><div class="num">3</div><div><b>The system that keeps it fixed</b><span>How we would build it around the way your crew actually works.</span></div></li>
-    </ul>
+<main id="main">
+<section class="hero" aria-labelledby="top">
+<div class="wrap hgrid">
+  <div class="intro">
+    <p class="label">Revenue Leak Audit</p>
+    <h1 id="top">Find where your company is losing calls, leads and cash.</h1>
+    <p class="lead">Missed leads. Slow cash. Work that stalls the moment you step away. In 30 minutes we show you where it is leaking and what we would fix first.</p>
   </div>
-  <div class="card cal">
-    <span class="tag">PICK A TIME</span>
-    <h2 style="margin-bottom:12px">Choose a time that works</h2>
-    <iframe src="https://link.dlgsolution.com/widget/bookings/summitvoiceai" id="summitvoiceai_cal" scrolling="no" title="Book a 30 minute call with Dan"></iframe>
-    <script src="https://link.dlgsolution.com/js/form_embed.js" type="text/javascript"></script>
+
+  <div class="calw" id="pick">
+    <h2 class="sr">Pick a time</h2>
+    <div class="cal">
+      <iframe src="https://link.dlgsolution.com/widget/bookings/summitvoiceai" id="summitvoiceai_cal" scrolling="no" title="Book a 30 minute call with Dan"></iframe>
+      <script src="https://link.dlgsolution.com/js/form_embed.js" type="text/javascript"></script>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="chips"><span>30 minutes</span><span>No pitch deck</span><span>Built for owner-run roofing and home service companies</span></div>
+    <div class="card">
+      <h2>A clear picture, not a sales pitch.</h2>
+      <p class="sub">You tell us how calls, leads and estimates move through your company today. We trace it.</p>
+      <ul class="get">
+        <li><div class="num" aria-hidden="true">1</div><div><b>Your leak map</b><span>The exact points where calls, leads and estimates slip away.</span></div></li>
+        <li><div class="num" aria-hidden="true">2</div><div><b>A ranked fix list</b><span>What to fix first, what can wait, and what it is worth to you.</span></div></li>
+        <li><div class="num" aria-hidden="true">3</div><div><b>The system that keeps it fixed</b><span>How we would build it around the way your crew actually works.</span></div></li>
+      </ul>
+    </div>
   </div>
 </div>
+</section>
 
-<section>
+<section class="band" aria-labelledby="calc-h">
 <div class="wrap">
-  <h2 class="big">What is one missed call worth to you?</h2>
-  <p class="intro">Most calls to small businesses go unanswered, and the caller phones the next company on the list. Move the sliders to your own numbers. This is an estimate, not a promise.</p>
+  <div class="head">
+    <h2 id="calc-h">What is one missed call worth to you?</h2>
+    <p>Most calls to small businesses go unanswered, and the caller phones the next company on the list. Move the sliders to your own numbers. This is an estimate, not a promise.</p>
+  </div>
   <div class="calc">
     <div>
-      <label>Calls you miss in a typical week <span class="v" id="vm">5</span></label>
+      <label for="m">Calls you miss in a typical week <span class="v" id="vm">5</span></label>
       <input type="range" id="m" min="1" max="40" value="5">
-      <label>Average job value <span class="v" id="vj">$9,500</span></label>
+      <label for="j">Average job value <span class="v" id="vj">$9,500</span></label>
       <input type="range" id="j" min="1000" max="30000" step="500" value="9500">
-      <label>Share of those callers who would have booked <span class="v" id="vc">15%</span></label>
+      <label for="c">Share of those callers who would have booked <span class="v" id="vc">15%</span></label>
       <input type="range" id="c" min="5" max="50" value="15">
     </div>
     <div class="out"><small>Revenue that may be walking out the door each year</small><div class="n" id="out">$0</div><small id="outm"></small><div class="fine">Estimate: missed calls x 52 weeks x share who book x average job. The audit replaces these guesses with your real numbers.</div></div>
@@ -121,22 +235,26 @@ footer b{color:#fff}
 </div>
 </section>
 
-<section class="alt">
+<section aria-labelledby="how-h">
 <div class="wrap">
-  <h2 class="big">How the 30 minutes goes</h2>
-  <p class="intro">Audit. Build. Optimize. The call is the first step of the audit, and it is useful even if we never work together.</p>
+  <div class="head">
+    <h2 id="how-h">How the 30 minutes goes</h2>
+    <p>Audit. Build. Optimize. The call is the first step of the audit, and it is useful even if we never work together.</p>
+  </div>
   <div class="three">
-    <div class="card"><div class="num" style="margin-bottom:12px">1</div><h3>You tell us what happens</h3><p>When the phone rings on a job site. Who follows up. What happens to an estimate after it goes out. No prep needed.</p></div>
-    <div class="card"><div class="num" style="margin-bottom:12px">2</div><h3>We trace the leak</h3><p>We follow a lead from first call to paid invoice and mark every place it can stall or disappear.</p></div>
-    <div class="card"><div class="num" style="margin-bottom:12px">3</div><h3>You leave with a plan</h3><p>A short, ranked list of fixes. Some you can do yourself this week. Some are systems we build.</p></div>
+    <div class="card"><div class="num" aria-hidden="true">1</div><h3>You tell us what happens</h3><p>When the phone rings on a job site. Who follows up. What happens to an estimate after it goes out. No prep needed.</p></div>
+    <div class="card"><div class="num" aria-hidden="true">2</div><h3>We trace the leak</h3><p>We follow a lead from first call to paid invoice and mark every place it can stall or disappear.</p></div>
+    <div class="card"><div class="num" aria-hidden="true">3</div><h3>You leave with a plan</h3><p>A short, ranked list of fixes. Some you can do yourself this week. Some are systems we build.</p></div>
   </div>
 </div>
 </section>
 
-<section>
+<section class="band" aria-labelledby="where-h">
 <div class="wrap">
-  <h2 class="big">Where we look</h2>
-  <p class="intro">Six places revenue quietly leaks in an owner-run company.</p>
+  <div class="head">
+    <h2 id="where-h">Where we look</h2>
+    <p>Six places revenue quietly leaks in an owner-run company.</p>
+  </div>
   <div class="zones">
     <div><b>Calls</b>After hours, on a roof, in a meeting. Who answers and what happens next.</div>
     <div><b>Follow-up</b>How fast a new lead hears back, and how long the follow-up lasts.</div>
@@ -148,15 +266,15 @@ footer b{color:#fff}
 </div>
 </section>
 
-<section class="alt">
+<section aria-label="Who this is for">
 <div class="wrap">
   <div class="fit">
-    <div class="card"><h3 style="margin-bottom:10px">This is a fit if</h3><ul>
+    <div class="card"><h3>This is a fit if</h3><ul>
       <li>You own or run a roofing or home service company</li>
       <li>Calls get missed while the crew is working</li>
       <li>Leads and estimates depend on you remembering</li>
       <li>You want a system, not another tool to babysit</li></ul></div>
-    <div class="card"><h3 style="margin-bottom:10px">This is not a fit if</h3><ul>
+    <div class="card no"><h3>This is not a fit if</h3><ul>
       <li>You want a one-time marketing gimmick</li>
       <li>You are not ready to change how calls and leads are handled</li>
       <li>You only want a price list before talking</li></ul></div>
@@ -164,9 +282,9 @@ footer b{color:#fff}
 </div>
 </section>
 
-<section>
-<div class="wrap" style="max-width:820px">
-  <h2 class="big">Questions</h2>
+<section class="band" aria-labelledby="faq-h">
+<div class="wrap faq">
+  <h2 id="faq-h">Questions</h2>
   <details><summary>Is this a sales call?</summary><p>It is an audit conversation. You will hear what we would fix and how. If it is a fit, we say so. If it is not, you still leave with the leak map.</p></details>
   <details><summary>Do I need to prepare anything?</summary><p>No. If you have two minutes, think about how many calls you missed last week and what an average job is worth. Rough numbers are fine.</p></details>
   <details><summary>What do you build?</summary><p>Voice AI that answers and books, automated follow-up for leads and estimates, CRM and pipelines, review requests, and websites that turn visitors into booked calls. We build what the audit says you need, not a package.</p></details>
@@ -175,11 +293,20 @@ footer b{color:#fff}
 </div>
 </section>
 
-<div class="cta"><div class="wrap"><h2>Your best lead of the week may call tonight.</h2><p style="margin-top:8px;color:#dbe6ff">Find out who answers.</p><a class="btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Pick a time</a></div></div>
+<section class="cta" aria-labelledby="cta-h">
+<div class="wrap">
+  <div class="ctacard">
+    <h2 id="cta-h">Your best lead of the week may call tonight.</h2>
+    <p>Find out who answers.</p>
+    <a class="btn" href="#pick">Pick a time</a>
+  </div>
+</div>
+</section>
+</main>
 
 <footer><div class="wrap"><div class="row">
-  <div><b>Summit Systems</b><br>Intelligent Systems. Exceptional Growth.<br>Summit Voice AI · Summit Marketing Group · Summit Estimates</div>
-  <div>12410 Milestone Center Drive #600<br>Germantown, MD 20876<br>dan@summitmktggroup.com · (240) 474-0668</div>
+  <div><b>Summit Systems</b><br>Intelligent Systems. Exceptional Growth.<br>Summit Voice AI &middot; Summit Marketing Group &middot; Summit Estimates</div>
+  <div>12410 Milestone Center Drive, Suite 600<br>Germantown, MD 20876<br><a href="mailto:dan@summitmktggroup.com">dan@summitmktggroup.com</a> &middot; <a href="tel:+12404740668">(240) 474-0668</a></div>
 </div></div></footer>
 
 <script>

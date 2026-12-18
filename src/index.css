@@ -1,3 +1,4 @@
+@font-face { font-family: 'Cabinet Grotesk'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/cabinet-grotesk-500.woff2') format('woff2'); }
 @font-face { font-family: 'Cabinet Grotesk'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/cabinet-grotesk-700.woff2') format('woff2'); }
 @font-face { font-family: 'Cabinet Grotesk'; font-weight: 800; font-style: normal; font-display: swap; src: url('/fonts/cabinet-grotesk-800.woff2') format('woff2'); }
 @font-face { font-family: 'Switzer'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/switzer-400.woff2') format('woff2'); }
@@ -923,33 +924,36 @@ img, iframe, video, embed {
 
 /* ─── Summit type scale, surfaces and buttons (2026-12-17) ───────────────────── */
 :root {
-  --fs-display: clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem);
-  --fs-h1:      clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);
-  --fs-h2:      clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
-  --fs-h3:      clamp(1.25rem, 1.111rem + 0.571vw, 1.625rem);
-  --fs-stat:    clamp(2rem, 1.536rem + 1.905vw, 3.25rem);
-  --fs-lede:    clamp(1.125rem, 1.055rem + 0.286vw, 1.3125rem);
+  --fs-display: clamp(2.375rem, 1.77rem + 2.48vw, 4rem);
+  --fs-h1:      clamp(2.125rem, 1.71rem + 1.71vw, 3.25rem);
+  --fs-h2:      clamp(1.75rem, 1.47rem + 1.14vw, 2.5rem);
+  --fs-h3:      clamp(1.1875rem, 1.12rem + 0.29vw, 1.375rem);
+  --fs-stat:    clamp(1.875rem, 1.5rem + 1.52vw, 2.875rem);
+  --fs-lede:    clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem);
   --fs-body:    clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
   --fs-small:   clamp(0.8125rem, 0.789rem + 0.095vw, 0.875rem);
-  --fs-eyebrow: clamp(0.75rem, 0.727rem + 0.095vw, 0.8125rem);
+  --fs-eyebrow: 0.75rem;
   --section-y:  clamp(3.5rem, 2.571rem + 3.81vw, 6rem);
   --header-gap: clamp(2rem, 1.629rem + 1.524vw, 3rem);
   --s-abyss: #070D1A; --s-midnight: #0B1426; --s-navy: #101C33; --s-platinum: #F5F7FA;
-  --on-dark-body: #C2CCDD; --on-dark-muted: #8A97AD;
+  --on-dark-head: #EEF2F9; --on-dark-body: #B4BFD3; --on-dark-muted: #8A97AD;
   --line-dark: rgba(255,255,255,0.08); --line-light: #DCE3EE;
 }
 @layer components {
-.t-display { font: 800 var(--fs-display)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.022em; word-spacing: 0.06em; max-width: 600px; text-wrap: balance; }
-.t-h1      { font: 800 var(--fs-h1)/1.02 "Cabinet Grotesk", sans-serif; letter-spacing: -0.02em; word-spacing: 0.05em; max-width: 18ch; text-wrap: balance; }
-.t-h2      { font: 800 var(--fs-h2)/1.05 "Cabinet Grotesk", sans-serif; letter-spacing: -0.02em; word-spacing: 0.05em; max-width: 20ch; text-wrap: balance; }
-.t-h3      { font: 700 var(--fs-h3)/1.2 "Cabinet Grotesk", sans-serif; letter-spacing: -0.015em; }
-.t-stat    { font: 800 var(--fs-stat)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.025em; font-variant-numeric: tabular-nums lining-nums; }
-.t-lede    { font: 400 var(--fs-lede)/1.5 Switzer, sans-serif; letter-spacing: -0.005em; max-width: 52ch; text-wrap: pretty; }
+/* Headings are medium weight, tightly tracked and a touch off white. Emphasis comes from tone (.t-dim), not from weight. */
+.t-display { font: 500 var(--fs-display)/1.04 "Cabinet Grotesk", sans-serif; letter-spacing: -0.032em; max-width: 620px; text-wrap: balance; }
+.t-h1      { font: 500 var(--fs-h1)/1.06 "Cabinet Grotesk", sans-serif; letter-spacing: -0.03em; max-width: 20ch; text-wrap: balance; }
+.t-h2      { font: 500 var(--fs-h2)/1.1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.028em; max-width: 22ch; text-wrap: balance; }
+.t-h3      { font: 500 var(--fs-h3)/1.25 "Cabinet Grotesk", sans-serif; letter-spacing: -0.018em; }
+.t-stat    { font: 500 var(--fs-stat)/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; }
+.t-lede    { font: 400 var(--fs-lede)/1.55 Switzer, sans-serif; letter-spacing: -0.006em; max-width: 50ch; text-wrap: pretty; }
 .t-body    { font: 400 var(--fs-body)/1.6 Switzer, sans-serif; max-width: 66ch; }
 .t-small   { font: 400 var(--fs-small)/1.45 Switzer, sans-serif; }
-.t-eyebrow { font: 600 var(--fs-eyebrow)/1.2 Switzer, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; }
-.t-eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: 0.8; }
-@media (max-width: 639px) { .t-display { line-height: 1.02; } .t-h2 { line-height: 1.08; } }
+.t-eyebrow { font: 500 var(--fs-eyebrow)/1.2 Switzer, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; }
+.t-eyebrow::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: 0.55; }
+/* The quieter half of a two tone headline. Works on dark and light bands. */
+.t-dim { color: color-mix(in srgb, currentColor 58%, transparent); }
+:is(.t-display, .t-h1, .t-h2, .t-h3, .t-stat).text-white { color: var(--on-dark-head); }
 
 .card-dark { background: #101C33; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 48px -28px rgba(0,0,0,0.7); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s; }
 .card-dark:hover { border-color: rgba(0,217,245,0.35); transform: translateY(-2px); }
@@ -957,7 +961,7 @@ img, iframe, video, embed {
 .card-light { background: #fff; border: 1px solid #DCE3EE; border-radius: 20px; box-shadow: 0 1px 2px rgba(11,20,38,0.04), 0 12px 32px -12px rgba(11,30,74,0.14); transition: border-color .25s; }
 .card-light:hover { border-color: rgba(0,102,255,0.4); }
 
-.btn-1, .btn-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 12px; font: 700 16px/1 "Cabinet Grotesk", sans-serif; letter-spacing: -0.01em; transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s; text-decoration: none; }
+.btn-1, .btn-2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 26px; border-radius: 12px; font: 600 15.5px/1 Switzer, sans-serif; letter-spacing: -0.005em; transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s, border-color .25s; text-decoration: none; }
 .btn-1 { color: #fff; background: #0066FF; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 10px 24px -8px rgba(0,102,255,0.6); }
 .btn-1:hover { background: #0058DD; transform: translateY(-1px); }
 .btn-2 { color: #fff; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); }
@@ -972,4 +976,35 @@ img, iframe, video, embed {
 /* Phones and touch: no backdrop blur on glass cards, the fill is enough. */
 @media (max-width: 767px), (pointer: coarse) {
   .card-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(16,28,51,0.72); }
+}
+
+/* Weight discipline (2026-12-18): no extra bold anywhere. Older pages set weight with utilities, so they are
+   brought down here in one place. Headings read as medium, display numerals as medium, labels stay semibold. */
+h1, h2, h3, h4 { font-weight: 500; }
+:is(h1, h2, h3, h4):is(.font-extrabold, .font-bold, .font-black, .font-semibold) { font-weight: 500; letter-spacing: -0.026em; }
+.font-display.font-extrabold, .font-display.font-black { font-weight: 500; letter-spacing: -0.03em; }
+.heading-display, .heading-lg, .heading-md { font-weight: 500 !important; letter-spacing: -0.03em; }
+/* White headings on dark bands are a touch off white so they stop shouting. */
+:is(h1, h2, h3).text-white { color: var(--on-dark-head); }
+/* Anchor targets clear the fixed header unless a section sets its own offset. */
+:where([id]) { scroll-margin-top: 84px; }
+
+/* Rendered by the route fallback: visible only when a page takes longer than 150 ms to arrive. */
+.route-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: 2px;
+  background: linear-gradient(90deg, #0066FF, #00D9F5);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.route-progress[data-on] {
+  animation: route-progress 4s cubic-bezier(0.1, 0.7, 0.2, 1) 150ms forwards;
+}
+@keyframes route-progress {
+  0% { opacity: 1; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(0.9); }
 }

@@ -243,6 +243,7 @@ export function renderStaticPage(body, c) {
     : '';
   const footer = `<footer>
 <p>${esc(c.COMPANY.divisionLine)}. ${esc(c.COMPANY.address.line)}. Phone ${link(c.COMPANY.phoneHref, c.COMPANY.phone)}. Email ${link(c.COMPANY.emailHref, c.COMPANY.email)}. Serving contractors nationwide, with local coverage in Frederick, Germantown, Maryland, Washington DC and Baltimore.</p>
+<p>Pages: ${NAV.map(([n, h]) => link(h, n)).join(' | ')}</p>
 <p>Services: ${c.SERVICES.map((s) => link(`/services/${s.slug}`, s.title)).join(' | ')}</p>
 <p>${LEGAL.map(([n, h]) => link(h, n)).join(' | ')}</p>
 <p>${c.SAME_AS.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(u.replace('https://www.', '').replace(/\/$/, ''))}</a>`).join(' | ')}</p>
@@ -250,6 +251,30 @@ export function renderStaticPage(body, c) {
   return `<div class="seo-static" data-prerendered="true"><header><p><a href="/">Summit Voice AI</a> <span>a division of Summit Systems</span></p><nav aria-label="Primary">${NAV.map(([n, h]) => link(h, n)).join(' | ')}</nav></header><main>${crumbHtml}<h1>${esc(body.h1)}</h1><p class="lead">${esc(body.lead)}</p>${body.html}</main>${footer}</div>`;
 }
 
-export const STATIC_CSS = `.seo-static{background:#0B1426;color:#dbe6fb;font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:20px 20px 56px}.seo-static>header,.seo-static>main,.seo-static>footer{max-width:900px;margin:0 auto}.seo-static a{color:#00D9F5}.seo-static h1,.seo-static h2,.seo-static h3{font-family:Montserrat,Inter,system-ui,sans-serif;color:#fff;line-height:1.2}.seo-static h1{font-size:clamp(28px,5vw,44px);margin:20px 0 12px}.seo-static h2{font-size:24px;margin:32px 0 10px}.seo-static h3{font-size:18px;margin:20px 0 6px}.seo-static .lead{font-size:18px;color:#fff}.seo-static nav{font-size:14px;margin:8px 0}.seo-static table{border-collapse:collapse;width:100%}.seo-static th,.seo-static td{border:1px solid #2a3a5c;padding:6px 8px;text-align:left}.seo-static footer{margin-top:48px;border-top:1px solid #2a3a5c;font-size:14px}`;
+export const STATIC_CSS = [
+  // What a visitor sees for the moment before the app's code arrives (and all a crawler or a no-JS browser ever
+  // sees), so it is dressed as the site's first screen: same surface, same type, brand at the top left.
+  '.seo-static{background:#070D1A;color:#B4BFD3;font:400 16px/1.65 Switzer,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:0 20px 72px;-webkit-font-smoothing:antialiased}',
+  '.seo-static>header,.seo-static>main,.seo-static>footer{max-width:1136px;margin:0 auto}',
+  '.seo-static>header{display:flex;align-items:center;min-height:72px}',
+  '.seo-static>header p{margin:0;white-space:nowrap;font:500 19px/1 "Cabinet Grotesk",system-ui,sans-serif;letter-spacing:-.02em}',
+  '.seo-static>header p a{color:#EEF2F9;text-decoration:none}',
+  '.seo-static>header p span{display:none}',
+  '.seo-static>header nav{display:none;margin:0 0 0 auto;font-size:0;white-space:nowrap}',
+  '.seo-static>header nav a{margin-left:26px;font:500 15px/1 Switzer,system-ui,sans-serif;color:#C9D3E4;text-decoration:none}',
+  '@media(min-width:1024px){.seo-static{padding:0 32px 96px}.seo-static>header nav{display:block}}',
+  '.seo-static a{color:#7FD8EE;text-underline-offset:3px}',
+  '.seo-static>main{padding-top:clamp(54px,13vh,140px)}',
+  '.seo-static h1,.seo-static h2,.seo-static h3{font-family:"Cabinet Grotesk",system-ui,sans-serif;font-weight:500;color:#EEF2F9}',
+  '.seo-static h1{font-size:clamp(2.375rem,1.77rem + 2.48vw,4rem);line-height:1.04;letter-spacing:-.032em;max-width:17ch;margin:0 0 20px;text-wrap:balance}',
+  '.seo-static .lead{font-size:clamp(1.0625rem,1.02rem + .19vw,1.1875rem);line-height:1.6;max-width:52ch;margin:0 0 44px}',
+  '.seo-static h2{font-size:clamp(1.5rem,1.3rem + .9vw,2rem);line-height:1.12;letter-spacing:-.028em;margin:56px 0 12px}',
+  '.seo-static h3{font-size:1.1875rem;line-height:1.25;letter-spacing:-.018em;margin:28px 0 6px}',
+  '.seo-static main p,.seo-static main li{max-width:68ch}',
+  '.seo-static main nav{font-size:13px;color:#8A97AD;margin:0 0 18px}',
+  '.seo-static table{border-collapse:collapse;width:100%}',
+  '.seo-static th,.seo-static td{border:1px solid rgba(255,255,255,.1);padding:8px 10px;text-align:left}',
+  '.seo-static footer{margin-top:72px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:#8A97AD}',
+].join('');
 
 export { textOf };

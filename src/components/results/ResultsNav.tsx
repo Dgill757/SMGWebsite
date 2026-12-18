@@ -96,7 +96,7 @@ export const ResultsNav: React.FC<{ items: ResultsNavItem[] }> = ({ items }) => 
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
                 aria-current={on ? 'true' : undefined}
-                className={`inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border px-4 font-display text-[13px] font-bold transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+                className={`inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 font-display text-[13.5px] font-medium transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
                   on
                     ? 'border-summit-ink bg-summit-ink text-white'
                     : 'border-summit-line bg-white text-summit-ink hover:border-summit-blue hover:text-summit-blue'

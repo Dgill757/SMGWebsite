@@ -1,0 +1,107 @@
+/* Hero summit: one photographed mountain, three depth layers. Everything that moves is transform or opacity. */
+
+.hero { --mx: 0; --my: 0; --lit: 0.35; }
+
+/* Desktop. The art is anchored to the orb column, not to the viewport: the peak (71.4% across the picture)
+   always stands on the orb's axis. Orb axis = right edge of the 1240 container, minus gutter, minus half the
+   520px stage. */
+.hero-art {
+  position: absolute;
+  z-index: -10;
+  top: -3%;
+  height: 110%;
+  aspect-ratio: 2720 / 1536;
+  left: min(calc(50% + 328px), calc(100% - 292px));
+  transform: translate3d(calc(-71.4% + var(--mx) * -16px), calc(var(--my) * -9px), 0);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+}
+.hero-art__push { position: absolute; inset: 0; transform-origin: 71.4% 30%; }
+.hero-art__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* The beacon on the peak. It burns brighter while a call is live (--lit comes from the orb's state). */
+.hero-art__beacon {
+  position: absolute;
+  left: 71.4%;
+  top: 19.6%;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 235, 255, 0.55) 0, rgba(0, 190, 245, 0.22) 22%, rgba(0, 102, 255, 0.08) 46%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: calc(0.25 + var(--lit) * 0.75);
+  transition: opacity 0.7s ease;
+  animation: hero-beacon 5s ease-in-out infinite;
+}
+@keyframes hero-beacon {
+  0%, 100% { transform: scale(0.88); }
+  50% { transform: scale(1.08); }
+}
+
+/* Low mist in front of the mountain. It answers the pointer a little more than the mountain does. */
+.hero-mist {
+  position: absolute;
+  z-index: -8;
+  left: -6%;
+  right: -6%;
+  bottom: 0;
+  height: 52%;
+  pointer-events: none;
+  transform: translate3d(calc(var(--mx) * -30px), calc(var(--my) * -6px), 0);
+}
+.hero-mist::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 58% at 58% 100%, rgba(132, 170, 235, 0.17), transparent 70%),
+    radial-gradient(ellipse 30% 46% at 88% 96%, rgba(132, 170, 235, 0.13), transparent 70%),
+    radial-gradient(ellipse 26% 40% at 38% 104%, rgba(90, 130, 210, 0.10), transparent 70%);
+  animation: hero-mist 26s ease-in-out infinite alternate;
+}
+@keyframes hero-mist {
+  from { transform: translate3d(-2.5%, 0, 0); }
+  to { transform: translate3d(2.5%, -3%, 0); }
+}
+
+/* The orb drifts against the mountain, which is what reads as depth. */
+.hero-orb { transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px), 0); will-change: transform; }
+
+/* A slow push in on the summit as the hero scrolls away. Browsers without scroll timelines skip it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+    .hero-art__push {
+      animation: hero-push linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes hero-push {
+      to { transform: scale(1.1) translate3d(0, -2.5%, 0); }
+    }
+  }
+}
+
+/* Phones and tablets: the peak crop sits behind the orb, peak on the orb's axis. Still picture, no pointer work. */
+.hero-art-m {
+  position: absolute;
+  z-index: -10;
+  left: 50%;
+  top: -64px;
+  width: min(128%, 620px);
+  aspect-ratio: 860 / 1000;
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 62% 56% at 50% 44%, #000 46%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 56% at 50% 44%, #000 46%, transparent 100%);
+}
+.hero-art-m__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-art-m .hero-art__beacon { left: 50%; top: 19.6%; width: 180px; height: 180px; margin: -90px 0 0 -90px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__beacon, .hero-mist::before { animation: none; }
+}
+@media (pointer: coarse) {
+  .hero-mist::before { animation: none; }
+}

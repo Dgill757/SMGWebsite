@@ -24,7 +24,7 @@ const HomeResults: React.FC = () => {
           tone="dark"
           eyebrow="Step 4. Check the proof"
           id="results-heading"
-          title="582 appointments booked in 12 months."
+          title="582 appointments |booked in 12 months."
           lede="Teo Roofing let the system answer every call. Here is what that looked like."
         />
         <div className="mt-[var(--header-gap)]">
@@ -43,7 +43,7 @@ const HomeResults: React.FC = () => {
           <CTARow tone="dark" />
           <Link
             to="/results"
-            className="inline-flex items-center gap-2 font-display text-[15px] font-bold text-white underline-offset-4 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 font-display text-[15px] font-medium text-white underline-offset-4 hover:underline"
           >
             See every case study and client result <ArrowRight size={16} aria-hidden="true" />
           </Link>

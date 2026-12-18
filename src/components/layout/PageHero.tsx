@@ -1,5 +1,5 @@
 import React from 'react';
-import { CTARow } from './Section';
+import { CTARow, twoTone } from './Section';
 
 interface Props {
   eyebrow: string;
@@ -20,11 +20,11 @@ const PageHero: React.FC<Props> = ({ eyebrow, title, lede, children, id = 'page-
     }}
   >
     <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
-      <p className="t-eyebrow text-summit-cyan">{eyebrow}</p>
+      <p className="t-eyebrow text-[color:var(--on-dark-muted)]">{eyebrow}</p>
       <h1 id={id} className="t-h1 mt-3 text-white" style={{ maxWidth: 'min(100%, 820px)' }}>
-        {title}
+        {twoTone(title)}
       </h1>
-      <p className="t-lede mt-5 text-[#C2CCDD]">{lede}</p>
+      <p className="t-lede mt-5 text-[color:var(--on-dark-body)]">{lede}</p>
       <CTARow tone="dark" className="mt-8" />
       {children}
     </div>

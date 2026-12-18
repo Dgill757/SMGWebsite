@@ -57,6 +57,43 @@ function renderJsonLd(route, c) {
   return `<!--seo:jsonld-start-->\n    ${out.join('\n    ')}\n    <!--seo:jsonld-end-->`;
 }
 
+// Which code-split page a route needs (mirrors loaderFor in src/routeChunks.tsx). The home page is not split.
+function pageChunkName(p) {
+  if (p === '/industries') return 'Industries';
+  if (p.startsWith('/industries/')) return 'IndustryPage';
+  if (p.startsWith('/services/')) return 'ServicePage';
+  if (p === '/articles') return 'Articles';
+  if (p.startsWith('/articles/')) return 'ArticleDetail';
+  return { '/how-it-works': 'HowItWorksPage', '/results': 'ResultsPage', '/voice-demos': 'VoiceDemosPage', '/what-we-build': 'WhatWeBuildPage', '/calculator': 'CalculatorPage', '/terms-of-service': 'TermsOfService', '/privacy-policy': 'PrivacyPolicy', '/cookie-policy': 'CookiePolicy', '/gdpr-compliance': 'GDPRCompliance' }[p];
+}
+
+// <link rel="modulepreload"> for the route's page code and the files it imports, so the browser downloads them
+// alongside the main bundle instead of discovering them only after the main bundle has run.
+function makePreloader() {
+  const dir = path.join(dist, 'assets');
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  const cache = new Map();
+  return (routePath) => {
+    const name = pageChunkName(routePath);
+    if (!name) return '';
+    if (!cache.has(name)) {
+      const entry = files.find((f) => f.startsWith(`${name}-`) && f.endsWith('.js'));
+      const out = [];
+      if (entry) {
+        out.push(entry);
+        const src = fs.readFileSync(path.join(dir, entry), 'utf8');
+        for (const m of src.matchAll(/(?:from|import)\s*"\.\/([\w.-]+\.js)"/g)) {
+          if (!m[1].startsWith('index-') && files.includes(m[1]) && !out.includes(m[1])) out.push(m[1]);
+        }
+      } else {
+        console.warn(`[prerender] warning: no built chunk found for ${name}, skipping its preload`);
+      }
+      cache.set(name, out.map((f) => `<link rel="modulepreload" crossorigin href="/assets/${f}" />`).join('\n    '));
+    }
+    return cache.get(name);
+  };
+}
+
 async function main() {
   const shellPath = path.join(dist, 'index.html');
   if (!fs.existsSync(shellPath)) throw new Error('dist/index.html not found. Run vite build first.');
@@ -70,13 +107,16 @@ async function main() {
   const { routes, warnings } = buildRoutes(c, industries);
   warnings.forEach((w) => console.warn(`[prerender] warning: ${w}`));
 
+  const preloadsFor = makePreloader();
+
   // Render everything in memory first so a failure cannot leave dist half-written.
   const pages = routes.map((route) => {
     const body = renderStaticPage(buildBody(route, c), c);
     const html = shell
       .replace(/<!--seo:head-start[\s\S]*?<!--seo:head-end-->/, () => renderHead(route, c))
       .replace(/<!--seo:jsonld-start-->[\s\S]*?<!--seo:jsonld-end-->/, () => renderJsonLd(route, c))
-      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+      .replace('</head>', () => { const links = preloadsFor(route.path); return links ? `  ${links}\n  </head>` : '</head>'; });
     return { route, html };
   });
 

@@ -347,9 +347,27 @@ interface SummitWidgetProps {
   onStateChange?: (state: OrbState) => void;
 }
 
+/**
+ * Widget size for the current viewport. Read once before the first paint (the app renders on the client only),
+ * so the orb never draws at full size and then shrinks on a phone, which used to shift the whole hero.
+ */
+function scaleForViewport(): number {
+  if (typeof window === "undefined") return 1;
+  const vw = window.innerWidth;
+  let widthScale = 1;
+  if (vw < 350) widthScale = 0.56;
+  else if (vw < 400) widthScale = 0.64;
+  else if (vw < 480) widthScale = 0.65;
+  else if (vw < 600) widthScale = 0.75;
+  else if (vw < 768) widthScale = 0.85;
+  // Short laptops (1366x768, 1280x720): shrink so the orb, status line and the rest of the hero fit one screen.
+  const heightScale = Math.min(1, Math.max(0.7, (window.innerHeight - 290) / 610));
+  return Math.min(widthScale, heightScale);
+}
+
 export default function SummitWidget({ compact = false, well = false, onStateChange }: SummitWidgetProps = {}) {
   const [orbState, setOrbState] = useState<OrbState>("idle");
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(scaleForViewport);
   const [orbitsPaused, setOrbitsPaused] = useState(false);
   const isWidgetActiveRef = useRef(false);
 
@@ -360,18 +378,7 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
   }, [orbState]);
 
   useEffect(() => {
-    const updateScale = () => {
-      const vw = window.innerWidth;
-      let widthScale = 1;
-      if (vw < 350) widthScale = 0.56;
-      else if (vw < 400) widthScale = 0.64;
-      else if (vw < 480) widthScale = 0.65;
-      else if (vw < 600) widthScale = 0.75;
-      else if (vw < 768) widthScale = 0.85;
-      // Short laptops (1366x768, 1280x720): shrink so the orb, status line and the rest of the hero fit one screen.
-      const heightScale = Math.min(1, Math.max(0.7, (window.innerHeight - 290) / 610));
-      setScale(Math.min(widthScale, heightScale));
-    };
+    const updateScale = () => setScale(scaleForViewport());
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);

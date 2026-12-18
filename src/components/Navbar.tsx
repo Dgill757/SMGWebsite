@@ -103,8 +103,7 @@ const Navbar: React.FC = () => {
       <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
         <Link
           to="/"
-          onClick={() => window.scrollTo(0, 0)}
-          className="flex shrink-0 items-center"
+          className="flex min-h-[44px] shrink-0 items-center"
           aria-label="Summit Voice AI, a division of Summit Systems. Home"
         >
           <img src="/assets/summitvoiceai-logo.png" alt="Summit Voice AI" width={174} height={40} className="h-[30px] w-auto sm:h-[36px]" />

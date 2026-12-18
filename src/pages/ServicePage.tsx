@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Check, Phone } from 'lucide-react';
 import { SEO, getBreadcrumbSchema, getFAQSchema, getSystemsServiceSchema } from '@/lib/seo';
@@ -9,10 +9,6 @@ import NotFound from '@/pages/NotFound';
 const ServicePage: React.FC = () => {
   const { slug } = useParams();
   const service = getService(slug);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
 
   if (!service) return <NotFound />;
   const related = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
@@ -38,11 +34,11 @@ const ServicePage: React.FC = () => {
         <section className="bg-summit-midnight pb-16 pt-[120px] text-white sm:pb-20 sm:pt-[144px]">
           <div className="mx-auto max-w-[1000px] px-5">
             <nav aria-label="Breadcrumb" className="text-sm text-white/60">
-              <Link to="/" className="hover:text-white">Home</Link>
+              <Link to="/" className="inline-flex min-h-[44px] items-center hover:text-white">Home</Link>
               <span aria-hidden="true"> / </span>
-              <Link to="/what-we-build" className="hover:text-white">Services</Link>
+              <Link to="/what-we-build" className="inline-flex min-h-[44px] items-center hover:text-white">Services</Link>
             </nav>
-            <p className="mt-6 font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">{service.division}</p>
+            <p className="mt-3 font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">{service.division}</p>
             <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{service.title}</h1>
             <p className="mt-5 max-w-[720px] text-lg leading-relaxed text-white/80">{service.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

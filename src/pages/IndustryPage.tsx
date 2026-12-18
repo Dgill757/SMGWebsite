@@ -1934,7 +1934,7 @@ const IndustryPage = () => {
   const scrollToCalculator = () => {
     const calculatorElement = document.getElementById('roi-calculator');
     if (calculatorElement) {
-      calculatorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      calculatorElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -1976,10 +1976,10 @@ const IndustryPage = () => {
                   <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.1em]">Industry Solution</span>
                 </div>
 
-                <h1 id="industry-hero-heading" className="t-h1 !max-w-[24ch] text-white">
+                <h1 id="industry-hero-heading" className="t-h1 !max-w-[24ch] text-white max-[359px]:!text-[1.625rem]">
                   {titleTail ? (
                     <>
-                      {titleLead}: <span className="bg-gradient-to-r from-summit-cyan to-[#5BA0FF] bg-clip-text text-transparent">{titleTail}</span>
+                      {titleLead}: <span className="t-dim">{titleTail}</span>
                     </>
                   ) : (
                     titleText
@@ -2018,7 +2018,7 @@ const IndustryPage = () => {
                     problemsSection.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="flex items-center gap-2 text-white/70 transition-colors hover:text-white"
+                className="flex min-h-[44px] items-center gap-2 px-3 text-white/70 transition-colors hover:text-white"
               >
                 Learn More <ChevronDown className="h-4 w-4" />
               </button>

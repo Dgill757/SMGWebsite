@@ -47,15 +47,22 @@ interface HeaderProps {
   as?: 'h1' | 'h2';
 }
 
+/** A string title may mark its quieter half with a bar: "582 appointments |booked in 12 months." */
+export function twoTone(title: React.ReactNode): React.ReactNode {
+  if (typeof title !== 'string' || !title.includes('|')) return title;
+  const [lead, rest] = title.split('|');
+  return <>{lead}<span className="t-dim">{rest}</span></>;
+}
+
 export const SectionHeader: React.FC<HeaderProps> = ({ eyebrow, title, lede, id, tone = 'light', align = 'left', as: H = 'h2' }) => {
   const dark = tone === 'dark';
   return (
     <header className={`${align === 'center' ? 'mx-auto text-center' : ''} max-w-[760px]`}>
-      <p className={`t-eyebrow ${dark ? 'text-summit-cyan' : 'text-[#1539E8]'}`}>{eyebrow}</p>
+      <p className={`t-eyebrow ${dark ? 'text-[color:var(--on-dark-muted)]' : 'text-summit-slate'}`}>{eyebrow}</p>
       <H id={id} className={`t-h2 mt-3 ${align === 'center' ? 'mx-auto' : ''} ${dark ? 'text-white' : 'text-summit-ink'}`}>
-        {title}
+        {twoTone(title)}
       </H>
-      {lede && <p className={`t-lede mt-5 ${align === 'center' ? 'mx-auto' : ''} ${dark ? 'text-white/75' : 'text-summit-slate'}`}>{lede}</p>}
+      {lede && <p className={`t-lede mt-4 ${align === 'center' ? 'mx-auto' : ''} ${dark ? 'text-[color:var(--on-dark-body)]' : 'text-summit-slate'}`}>{lede}</p>}
     </header>
   );
 };
@@ -95,7 +102,7 @@ export const PageCTA: React.FC<PageCTAProps> = ({
 }) => (
   <Section tone="dark" labelledBy="page-cta-heading" width="narrow">
     <div className="text-center">
-      <h2 id="page-cta-heading" className="t-h2 mx-auto">
+      <h2 id="page-cta-heading" className="t-h2 mx-auto text-white">
         {title}
       </h2>
       <p className="mx-auto mt-4 max-w-[600px] text-[17px] leading-relaxed text-white/75">{lede}</p>
