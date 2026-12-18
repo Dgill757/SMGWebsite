@@ -1,5 +1,6 @@
 import React from 'react';
 import JourneyRail from '@/components/home/JourneyRail';
+import SignalStory from '@/components/home/SignalStory';
 import HowWeHelp from '@/components/home/HowWeHelp';
 import HomeResults from '@/components/home/HomeResults';
 import HomeIndustries from '@/components/home/HomeIndustries';
@@ -15,6 +16,7 @@ import FAQSection from '@/components/FAQSection';
 const HomeSections: React.FC = () => (
   <>
     <JourneyRail />
+    <SignalStory />
     <GuidedJourney
       tone="dark"
       calculatorAlias
