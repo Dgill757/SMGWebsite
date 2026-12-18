@@ -350,13 +350,8 @@ interface SummitWidgetProps {
 export default function SummitWidget({ compact = false, well = false, onStateChange }: SummitWidgetProps = {}) {
   const [orbState, setOrbState] = useState<OrbState>("idle");
   const [scale, setScale] = useState(1);
-  const isPausedRef = useRef(false);
+  const [orbitsPaused, setOrbitsPaused] = useState(false);
   const isWidgetActiveRef = useRef(false);
-  const timeRef = useRef(0);
-  const rafRef = useRef<number | null>(null);
-  const lastTimeRef = useRef<number | null>(null);
-
-  const iconRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const onStateChangeRef = useRef(onStateChange);
   onStateChangeRef.current = onStateChange;
@@ -380,55 +375,6 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
-  }, []);
-
-  const orbitsRef = useRef(getOrbits(1));
-  useEffect(() => {
-    orbitsRef.current = getOrbits(scale);
-  }, [scale]);
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visible = true;
-    const loop = (now: number) => {
-      rafRef.current = null;
-      if (!isPausedRef.current) {
-        if (lastTimeRef.current !== null) {
-          timeRef.current += (now - lastTimeRef.current) / 1000;
-        }
-        lastTimeRef.current = now;
-
-        orbitsRef.current.forEach((item, i) => {
-          const el = iconRefs.current[i];
-          if (!el) return;
-          const angle = timeRef.current * item.speed + item.phase;
-          const x = Math.cos(angle) * item.orbitR;
-          const y = Math.sin(angle) * item.orbitR;
-          el.style.transform = `translate(calc(${x}px - 50%), calc(${y}px - 50%)) translateZ(0)`;
-        });
-      } else {
-        lastTimeRef.current = null;
-      }
-      // Reduced motion: place the logos once and stop. Off screen: stop until it scrolls back into view.
-      if (!reduced && visible) rafRef.current = requestAnimationFrame(loop);
-    };
-    rafRef.current = requestAnimationFrame(loop);
-    const stage = iconRefs.current.find(Boolean)?.parentElement ?? null;
-    const io = stage && 'IntersectionObserver' in window
-      ? new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
-          if (visible && !reduced && rafRef.current === null) {
-            lastTimeRef.current = null;
-            rafRef.current = requestAnimationFrame(loop);
-          }
-        }, { rootMargin: '120px' })
-      : null;
-    if (stage && io) io.observe(stage);
-    return () => {
-      io?.disconnect();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    };
   }, []);
 
   const pollRef = useRef<number | undefined>(undefined);
@@ -602,6 +548,22 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
             transform: "translateZ(0)"}}
         />
         <style>{`
+          @keyframes summit-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          .summit-arm, .summit-slot { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
+          .summit-arm {
+            transform: rotate(var(--ph));
+            animation: summit-turn var(--p) linear var(--d) infinite var(--dir);
+            animation-play-state: var(--paused);
+            will-change: transform;
+          }
+          .summit-slot {
+            top: 0;
+            transform: rotate(calc(var(--ph) * -1));
+            animation: summit-turn var(--p) linear var(--d) infinite var(--rdir);
+            animation-play-state: var(--paused);
+            will-change: transform;
+          }
+          @media (prefers-reduced-motion: reduce) { .summit-arm, .summit-slot { animation: none; } }
           @keyframes summit-ambient-glow {
             0%,100% { opacity: 0.5; transform: translateZ(0) scale(1); }
             50%      { opacity: 1;   transform: translateZ(0) scale(1.15); }
@@ -609,22 +571,31 @@ export default function SummitWidget({ compact = false, well = false, onStateCha
         `}</style>
 
         <div style={{ position: "absolute", inset: 0, zIndex: 10, transform: PLANE_TILT }}>
-          {orbits.map((item, i) => (
-            <OrbitIconStatic
-              key={item.id}
-              item={item}
-              ref={(el) => {
-                iconRefs.current[i] = el;
-              }}
-              onPause={() => {
-                isPausedRef.current = true;
-              }}
-              onResume={() => {
-                isPausedRef.current = false;
-                lastTimeRef.current = null;
-              }}
-            />
-          ))}
+          {orbits.map((item) => {
+            // Pure CSS orbit: the arm turns, the slot turns back, so the logo stays upright. No JavaScript per frame.
+            const period = (Math.PI * 2) / Math.abs(item.speed);
+            const turns = (((item.phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI * 2);
+            const delay = -(item.speed > 0 ? turns : 1 - turns) * period;
+            const armStyle = {
+              "--p": `${period.toFixed(2)}s`,
+              "--d": `${delay.toFixed(2)}s`,
+              "--ph": `${(turns * 360).toFixed(1)}deg`,
+              "--dir": item.speed > 0 ? "normal" : "reverse",
+              "--rdir": item.speed > 0 ? "reverse" : "normal",
+              "--paused": orbitsPaused ? "paused" : "running",
+            } as CSSProperties;
+            return (
+              <div key={item.id} className="summit-arm" style={armStyle}>
+                <div className="summit-slot" style={{ left: item.orbitR }}>
+                  <OrbitIconStatic
+                    item={item}
+                    onPause={() => setOrbitsPaused(true)}
+                    onResume={() => setOrbitsPaused(false)}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div style={{ position: "relative", zIndex: 20, pointerEvents: "none"}}>
