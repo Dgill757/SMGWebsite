@@ -259,7 +259,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
           {step === 1 && (
             <>
               <h3 ref={headRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">Step 2. Tell us about your jobs.</h3>
-              <p className="mb-5 mt-1 text-[15px] text-summit-slate">The roofing average is about $9,500 a job. Set your own.</p>
+              <p className="mb-5 mt-1 text-[15px] text-summit-slate">The average roof replacement is about $9,500 (Angi, 2026). Set your own.</p>
               <Slider label="Average job value" value={avgJobValue} min={500} max={30000} step={250} format={fmt$} onChange={setAvgJobValue} hint="Roofing average: $9,500" />
               <Slider label="Lead-to-client close rate" value={closeRate} min={5} max={80} step={5} format={fmtPct} onChange={setCloseRate} />
               <Slider label="Monthly receptionist or office staff cost" value={staffCost} min={0} max={15000} step={250} format={fmt$} onChange={setStaffCost} hint="Optional" />
@@ -459,7 +459,7 @@ const MissedCallCalculator: React.FC<{ id?: string; headingLevel?: 'h1' | 'h2'; 
 
       {!compact && (
         <p className="mt-6 max-w-[760px] text-xs leading-relaxed text-summit-slate">
-          This is arithmetic from the numbers you enter, not a promise. The 67% figure and the $9,500 average job are industry averages. Results depend on your call volume, your offer and how quickly your team follows up.
+          This is arithmetic from the numbers you enter, not a promise. The $9,500 starting point is Angi's 2026 national average roof replacement ($9,613), rounded. Results depend on your call volume, your offer and how quickly your team follows up.
         </p>
       )}
     </div>

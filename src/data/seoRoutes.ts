@@ -3,7 +3,7 @@
 //
 // What lives here:
 //   - STATIC_ROUTES   the fixed pages (sitemap priority, changefreq, lastmod)
-//   - INDUSTRY_SLUGS  the /industries/:slug pages (their copy lives in src/pages/IndustryPage.tsx)
+//   - INDUSTRY_SLUGS  the /industries/:slug pages (their copy lives in src/data/industries/<slug>.tsx)
 //   - ROUTE_META      the title (<= 60 chars) and meta description (<= 155 chars) for every route
 // Service and article routes are enumerated from src/data/services.ts and src/data/articles.ts
 // at build time, so adding an article or service adds it to the sitemap and the prerender.
@@ -143,7 +143,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/services/missed-call-recovery': {
     title: 'Missed Call Recovery for Roofers | Summit Voice AI',
     description:
-      'Missed call recovery for roofing and home service companies. 67% of calls to small businesses go unanswered. We answer them, text back and book the job.',
+      'Missed call recovery for roofers and home service companies. About 48% of home service calls never reach a person. We answer, text back and book the job.',
   },
   '/services/crm-follow-up-automation': {
     title: 'CRM and Follow-Up Automation | Summit Voice AI',

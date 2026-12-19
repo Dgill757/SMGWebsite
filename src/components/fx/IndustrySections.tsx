@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { CheckCircle, XCircle, Check, Phone, Star } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { BOOKING_LINKS, COMPANY } from '@/data/company';
 import Band from './Band';
+import { useSeen } from '@/components/layout/useSeen';
 
 /**
  * Dark, tech-styled versions of the industry page sections.
@@ -58,19 +58,17 @@ export const DarkStats: React.FC<{ stats: StatItem[]; industryName: string; keyw
     />
     <div className="mt-[var(--header-gap)] grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {stats.map((stat, index) => (
-        <motion.div
+        <div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.1 }}
-          className="card-dark relative flex flex-col overflow-hidden p-6"
+          style={{ animationDelay: `${index * 0.1}s` }}
+          className="ind-rise card-dark relative flex flex-col overflow-hidden p-6"
         >
           <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-summit-cyan/60 to-transparent" aria-hidden="true" />
           <h3 className="font-display text-base font-bold text-white">{stat.metric}</h3>
           <div className="mt-2 font-display text-[clamp(1.5rem,1.25rem+0.9vw,2rem)] font-extrabold leading-[1.1] tracking-tight text-summit-cyan">{stat.value}</div>
           <p className="t-body mt-3 text-[#C2CCDD]">{stat.benefit}</p>
           <div className="t-small mt-auto pt-4 font-mono text-[#8A97AD]">Source: {stat.source}</div>
-        </motion.div>
+        </div>
       ))}
     </div>
     <div className="t-small mx-auto mt-10 max-w-[900px] text-center text-[#8A97AD]">
@@ -293,7 +291,11 @@ export const DarkCost: React.FC<{ costs: CostComparisonData }> = ({ costs }) => 
 interface UseCaseStep { type: 'ai' | 'human'; text: string }
 interface UseCase { title: string; description: string; steps: UseCaseStep[]; outcome: string }
 
-const ConversationFlow: React.FC<{ useCase: UseCase }> = ({ useCase }) => (
+/* The messages rise in one after another the first time the conversation scrolls into view. Plain CSS (see
+   .ind-steps in index.css): the animation library this used to pull in was 100 KB of code for two fades. */
+const ConversationFlow: React.FC<{ useCase: UseCase }> = ({ useCase }) => {
+  const [stepsRef, seen] = useSeen<HTMLDivElement>(0.1);
+  return (
   <div className="card-dark overflow-hidden">
     <div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.03] px-5 py-3">
       <span className="flex gap-1.5" aria-hidden="true">
@@ -303,15 +305,12 @@ const ConversationFlow: React.FC<{ useCase: UseCase }> = ({ useCase }) => (
       </span>
       <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#C2CCDD]">Conversation Flow</span>
     </div>
-    <div className="space-y-4 p-5 sm:p-6">
+    <div ref={stepsRef} data-seen={seen} className="ind-steps space-y-4 p-5 sm:p-6">
       {useCase.steps.map((step, idx) => (
-        <motion.div
+        <div
           key={idx}
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: idx * 0.12 }}
-          viewport={{ once: true }}
-          className={`flex gap-3 ${step.type === 'ai' ? 'justify-start' : 'justify-end'}`}
+          style={{ transitionDelay: `${idx * 0.12}s` }}
+          className={`ind-step flex gap-3 ${step.type === 'ai' ? 'justify-start' : 'justify-end'}`}
         >
           <div
             className={`max-w-[88%] rounded-xl p-3.5 sm:max-w-[80%] ${step.type === 'ai' ? 'rounded-bl-none text-white' : 'rounded-br-none border border-white/10 text-white'}`}
@@ -320,11 +319,12 @@ const ConversationFlow: React.FC<{ useCase: UseCase }> = ({ useCase }) => (
             <div className="mb-1 font-mono text-[11px] uppercase tracking-[0.1em] text-white/75">{step.type === 'ai' ? 'VoiceAI Assistant' : 'Customer'}</div>
             <p className="text-[15px] font-medium leading-snug">{step.text}</p>
           </div>
-        </motion.div>
+        </div>
       ))}
     </div>
   </div>
-);
+  );
+};
 
 const UseCaseInfo: React.FC<{ useCase: UseCase }> = ({ useCase }) => (
   <div>

@@ -281,7 +281,7 @@ export const SECONDARY_FACTS = [
   { value: '100%', label: 'Call answer rate, 24/7/365' },
   { value: '<1 sec', label: 'Answer time' },
   { value: '48 to 72 hrs', label: 'Typical time to go live after onboarding' },
-  { value: '67%', label: 'Of calls to small businesses go unanswered' },
+  { value: '48%', label: 'Of home service calls are not answered by a person (Invoca, 2026)' },
 ];
 
 export interface CaseStudy {

@@ -1050,3 +1050,12 @@ h1, h2, h3, h4 { font-weight: 500; }
 [data-anim-offscreen='true'] *,
 [data-anim-offscreen='true'] *::before,
 [data-anim-offscreen='true'] *::after { animation-play-state: paused !important; }
+
+/* Industry pages (fx/IndustrySections.tsx): stat cards rise in on load, conversation messages the first time
+   they scroll into view. Reduced motion gets the finished state with no movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .ind-rise { animation: ind-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .ind-step { transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ind-steps[data-seen='false'] .ind-step { opacity: 0; transform: translateY(10px); }
+}
+@keyframes ind-rise { from { opacity: 0; transform: translateY(20px); } }

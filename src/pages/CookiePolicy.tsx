@@ -1,6 +1,7 @@
 import React from 'react';
 import PolicyLayout from '@/components/PolicyLayout';
 import { COMPANY } from '@/data/company';
+import { TRACKING } from '@/data/tracking';
 
 const CookiePolicy: React.FC = () => (
   <PolicyLayout
@@ -23,6 +24,15 @@ const CookiePolicy: React.FC = () => (
       <li>To make the site and its interactive features work, including the browser voice demo.</li>
       <li>To keep the booking and contact tools working.</li>
       <li>To understand, in general terms, how the site is used so we can improve it.</li>
+      {TRACKING.ga4 && (
+        <li>
+          For that measurement we use Google Analytics, which sets cookies and collects usage data such as pages
+          viewed and buttons clicked. Google explains how it handles this data at{' '}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>,
+          and offers an opt-out browser add-on at{' '}
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">tools.google.com/dlpage/gaoptout</a>.
+        </li>
+      )}
     </ul>
 
     <h2>3. Third parties</h2>

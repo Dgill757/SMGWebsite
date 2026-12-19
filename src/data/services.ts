@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
     short: 'Turn calls that go to voicemail into booked jobs.',
     metaTitle: 'Missed Call Recovery for Roofers and Contractors | Summit Voice AI',
     metaDescription:
-      'Missed call recovery for roofing and home service companies. 67% of calls to small businesses go unanswered. We answer them, text back and book the job. Summit Voice AI, nationwide.',
+      'Missed call recovery for roofers and home service companies. About 48% of home service calls never reach a person. We answer, text back and book the job. Summit Voice AI, nationwide.',
     keywords: ['missed call recovery', 'missed call text back', 'roofing missed calls', 'voice AI for contractors', 'after hours call answering'],
     lead: 'At a $9,500 average job, one missed call is a real number. Missing three to five a day adds up fast.',
     body: [
@@ -95,9 +95,9 @@ export const SERVICES: ServiceItem[] = [
     ],
     faqs: [
       { question: 'What is missed call recovery?', answer: 'Missed call recovery is a system that makes sure a caller who does not reach a person still gets handled. A voice AI receptionist answers the call the first time, at any hour. If a call is still missed, the caller gets an automatic text and follow-up until they book or say no.' },
-      { question: 'How many calls do contractors really miss?', answer: 'Industry data says 67% of calls to small businesses go unanswered. Many roofers miss several calls a day while they are on a roof or running a crew.' },
+      { question: 'How many calls do contractors really miss?', answer: 'Invoca\'s 2026 home services benchmark report found that only 52% of calls to home service businesses are answered by a person, so about 48% are not. Many roofers miss several calls a day while they are on a roof or running a crew.' },
       { question: 'What happens when a homeowner calls after hours?', answer: 'The voice AI receptionist answers in under a second, 24/7. It asks what is going on, takes the name and address, books the inspection or estimate on your calendar, texts a confirmation and logs the lead in your CRM. The booked job is waiting for you the next morning.' },
-      { question: 'How much does a missed call cost a roofing company?', answer: 'It depends on your job size and how many calls you miss. At an average roofing job of about $9,500, missing three calls a day is 1,095 missed calls a year. The free missed call calculator on this site runs the math with your own call volume and job value.' },
+      { question: 'How much does a missed call cost a roofing company?', answer: 'It depends on your job size and how many calls you miss. At an average roofing job of about $9,500 (Angi puts the 2026 national average roof replacement at $9,613), missing three calls a day is 1,095 missed calls a year. The free missed call calculator on this site runs the math with your own call volume and job value.' },
       { question: 'How fast can missed call recovery go live?', answer: 'Setup is remote, so there is no on-site visit. Most clients are onboarded and live within 48 to 72 hours, and you get a go-live date before you start. It connects to the CRM and calendar you already use, and every integration is confirmed in writing before you sign.' },
     ],
     division: 'Summit Voice AI',

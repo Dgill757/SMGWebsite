@@ -4,8 +4,8 @@ import { PROOF } from '@/data/company';
 const STATS = [
   { value: PROOF.companies, label: 'roofing and service companies we have worked with' },
   { value: PROOF.revenueRecovered, label: 'in client revenue recovered annually' },
-  { value: PROOF.unanswered, label: 'of calls to small businesses go unanswered' },
-  { value: PROOF.averageJob, label: 'average roofing job, per call you miss' },
+  { value: PROOF.unanswered, label: PROOF.unansweredLabel },
+  { value: PROOF.averageJob, label: 'average roof replacement, per call you miss' },
 ];
 
 const NumbersSection: React.FC = () => (
@@ -26,7 +26,7 @@ const NumbersSection: React.FC = () => (
       </dl>
 
       <p className="mt-6 max-w-[760px] text-sm leading-relaxed text-summit-slate">
-        {PROOF.basis} The 67% and $9,500 figures are industry averages. Your results depend on your
+        {PROOF.basis} The 48% figure is from Invoca's 2026 home services benchmark report. $9,500 is Angi's 2026 national average roof replacement, rounded. Your results depend on your
         call volume, your offer and how quickly your team follows up.
       </p>
     </div>

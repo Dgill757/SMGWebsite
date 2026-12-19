@@ -62,7 +62,7 @@ const ProblemMath: React.FC = () => {
 
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-summit-line bg-white p-5">
-              <dt className="text-sm font-semibold text-summit-slate">Calls to small businesses that go unanswered</dt>
+              <dt className="text-sm font-semibold text-summit-slate">Calls to home service businesses not answered by a person</dt>
               <dd className="mt-1 font-display text-4xl font-extrabold text-summit-ink">{PROOF.unanswered}</dd>
             </div>
             <div className="rounded-xl border border-summit-line bg-white p-5">

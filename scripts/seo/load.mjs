@@ -37,96 +37,35 @@ export async function loadData(root = process.cwd()) {
   return { ...data, FAQS };
 }
 
-const stripTags = (s) => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-const unescapeJs = (s) => s.replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\n/g, ' ');
+const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
-// The industry copy lives inside src/pages/IndustryPage.tsx next to JSX icons, so it cannot be imported.
-// Read the plain string fields straight from the source. If the file is restructured this returns
-// fewer fields and the prerender falls back to the route table.
-export function loadIndustries(root, slugs) {
-  const file = path.join(root, 'src', 'pages', 'IndustryPage.tsx');
+// The copy for each industry page lives in src/data/industries/<slug>.tsx. It is bundled and imported like the
+// rest of the site data, so the prerendered HTML is built from exactly what the page renders.
+// A slug with no file, or a file missing a section, fails the build: a money page must not ship thin.
+export async function loadIndustries(root, slugs) {
+  const { loadAllIndustries } = await bundleAndImport(root, 'scripts/seo-entry-industries.ts', 'industries');
+  const all = await loadAllIndustries();
   const out = {};
-  let src = '';
-  try {
-    src = fs.readFileSync(file, 'utf8');
-  } catch {
-    return out;
-  }
-  const lines = src.split(/\r?\n/);
-
-  // Entry starts. Most industries are keys of one object (fields indented 4 spaces). Roofing is its
-  // own top-level const (fields indented 2 spaces).
-  const starts = [];
-  lines.forEach((line, i) => {
-    const keyed = line.match(/^ {2}'([a-z-]+)': \{\s*$/);
-    if (keyed && slugs.includes(keyed[1])) starts.push({ slug: keyed[1], from: i, indent: 4 });
-    const own = line.match(/^const ([a-z]+)Industry = \{\s*$/);
-    if (own && slugs.includes(own[1])) starts.push({ slug: own[1], from: i, indent: 2 });
-  });
-
-  const str = (l, key) => {
-    const m = l.match(new RegExp(`^\\s*${key}: "((?:[^"\\\\]|\\\\.)*)",?\\s*$`));
-    return m ? stripTags(unescapeJs(m[1])) : null;
-  };
-
-  starts.forEach(({ slug, from, indent }, idx) => {
-    const pad = ' '.repeat(indent);
-    let to = idx + 1 < starts.length ? starts[idx + 1].from : lines.length;
-    // A top-level const ends at its own closing brace.
-    if (indent === 2) {
-      const end = lines.findIndex((l, i) => i > from && /^\};\s*$/.test(l));
-      if (end !== -1) to = Math.min(to, end);
+  const problems = [];
+  for (const slug of slugs) {
+    const d = all[slug];
+    if (!d) {
+      problems.push(`${slug}: no file in src/data/industries`);
+      continue;
     }
-    const block = lines.slice(from, to);
-
-    const field = (key) => {
-      for (const l of block) {
-        if (!l.startsWith(`${pad}${key}:`)) continue;
-        const v = str(l, key);
-        if (v !== null) return v;
-      }
-      return '';
+    const entry = {
+      title: stripTags(d.title),
+      subheading: stripTags(d.subheading),
+      description: stripTags(d.description),
+      problems: (d.problems || []).map((x) => ({ title: stripTags(x.title), description: stripTags(x.description) })).filter((x) => x.title && x.description),
+      benefits: (d.benefits || []).map(stripTags).filter(Boolean),
+      useCases: (d.useCases || []).map((x) => ({ title: stripTags(x.title), description: stripTags(x.description), outcome: stripTags(x.outcome) })).filter((x) => x.title && x.description && x.outcome),
+      faqs: (d.faqs || []).map((x) => ({ question: stripTags(x.question), answer: stripTags(x.answer) })).filter((x) => x.question && x.answer),
     };
-    // The lines of one array field: from "key: [" to the "]" at the same indent.
-    const list = (key) => {
-      const a = block.findIndex((l) => l.startsWith(`${pad}${key}: [`));
-      if (a === -1) return [];
-      const b = block.findIndex((l, i) => i > a && new RegExp(`^${pad}\\],?\\s*$`).test(l));
-      return block.slice(a + 1, b === -1 ? block.length : b);
-    };
-    // Objects in an array, read as records of the named string keys. A record is complete once its first key repeats.
-    const records = (key, keys) => {
-      const rows = [];
-      let cur = null;
-      for (const l of list(key)) {
-        for (const k of keys) {
-          const v = str(l, k);
-          if (v === null) continue;
-          if (k === keys[0]) {
-            if (cur) rows.push(cur);
-            cur = {};
-          }
-          if (cur) cur[k] = v;
-        }
-      }
-      if (cur) rows.push(cur);
-      return rows.filter((r) => keys.every((k) => r[k]));
-    };
-    const strings = (key) =>
-      list(key)
-        .map((l) => l.match(/^\s*"((?:[^"\\]|\\.)*)",?\s*$/))
-        .filter(Boolean)
-        .map((m) => stripTags(unescapeJs(m[1])));
-
-    out[slug] = {
-      title: field('title'),
-      subheading: field('subheading'),
-      description: field('description'),
-      problems: records('problems', ['title', 'description']),
-      benefits: strings('benefits'),
-      useCases: records('useCases', ['title', 'description', 'outcome']),
-      faqs: records('faqs', ['question', 'answer']),
-    };
-  });
+    for (const key of ['title', 'subheading', 'description']) if (!entry[key]) problems.push(`${slug}: ${key} is empty`);
+    for (const key of ['problems', 'benefits', 'useCases', 'faqs']) if (!entry[key].length) problems.push(`${slug}: ${key} is empty`);
+    out[slug] = entry;
+  }
+  if (problems.length) throw new Error(`[seo] industry copy is incomplete:\n  ${problems.join('\n  ')}`);
   return out;
 }

@@ -284,6 +284,8 @@ export const getFounderSchema = () => ({
   '@id': ID.founder,
   name: COMPANY.founder,
   jobTitle: 'Founder',
+  url: COMPANY.founderLinkedIn,
+  sameAs: [COMPANY.founderLinkedIn],
   worksFor: { '@id': ID.parent },
 });
 
@@ -409,7 +411,7 @@ export const getArticleSchema = (a: {
   inLanguage: 'en-US',
   mainEntityOfPage: `${siteUrl}/articles/${a.slug}`,
   image: absolute(a.thumbnail || defaultOgImage),
-  author: { '@type': 'Person', '@id': ID.founder, name: COMPANY.founder, jobTitle: COMPANY.founderTitle, worksFor: { '@id': ID.parent } },
+  author: { '@type': 'Person', '@id': ID.founder, name: COMPANY.founder, jobTitle: COMPANY.founderTitle, url: COMPANY.founderLinkedIn, sameAs: [COMPANY.founderLinkedIn], worksFor: { '@id': ID.parent } },
   publisher: { '@id': ID.org },
   isPartOf: { '@id': ID.website },
   articleSection: a.category || a.tags[0],

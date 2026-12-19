@@ -47,7 +47,7 @@ export const seoArticlesB: Article[] = [
 
 <h2>Calls: points 1 to 3</h2>
 <ol>
-<li><strong>Missed calls.</strong> Pull 30 days of calls from your carrier or phone system. How many went unanswered? Write the number. If you cannot get the log, that is already a red. It is also normal. About 67% of calls to small businesses go unanswered, so do not assume you are the exception. For a deeper way to read this log, see <a href="/articles/read-your-call-data">how to read your call data and find lost jobs</a>.</li>
+<li><strong>Missed calls.</strong> Pull 30 days of calls from your carrier or phone system. How many went unanswered? Write the number. If you cannot get the log, that is already a red. It is also normal. About 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>, so do not assume you are the exception. For a deeper way to read this log, see <a href="/articles/read-your-call-data">how to read your call data and find lost jobs</a>.</li>
 <li><strong>After-hours and weekend calls.</strong> Of those missed calls, how many came in before 8 am, after 5 pm or on a weekend? These are often the calls where a homeowner has a leak right now and is dialing the next roofer on the list.</li>
 <li><strong>Voicemail follow-through.</strong> Of the voicemails you got, how many did you return within one hour? Within the same day? Be honest. If the answer is "when I get off the roof," write that down.</li>
 </ol>
@@ -155,7 +155,7 @@ export const seoArticlesB: Article[] = [
 
 <h2>Step 1: split answered from missed</h2>
 <p>Make one column called "result." Mark every inbound call as answered, missed or voicemail. Any inbound call under a few seconds with no connection counts as missed.</p>
-<p>Now count. What share of inbound calls went unanswered? Write that number down. For a sense of scale, about 67% of calls to small businesses go unanswered. If you are far below that, good. If you are near it, you are normal and you are losing jobs.</p>
+<p>Now count. What share of inbound calls went unanswered? Write that number down. For a sense of scale, about 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. If you are far below that, good. If you are near it, you are normal and you are losing jobs.</p>
 
 <h2>Step 2: map the time of day</h2>
 <p>Group missed calls by hour. You are looking for clusters. Here is an example of what a pattern can look like. These numbers are made up to show the method.</p>
@@ -190,7 +190,7 @@ export const seoArticlesB: Article[] = [
 <p>Where does the biggest drop sit? If most calls are answered but few become appointments, your problem is the phone conversation or the offer. If most become appointments but few become jobs, look at estimate speed and <a href="/articles/estimate-follow-up-roofing">estimate follow-up</a>. If most are missed, you have a coverage problem, and that is the cheapest one to fix.</p>
 
 <h2>Turn missed calls into a dollar figure</h2>
-<p>Take your missed call count for a month. Multiply by the share you think you would have booked, then by your close rate, then by your average job. The average roofing job is about $9,500, but use your own.</p>
+<p>Take your missed call count for a month. Multiply by the share you think you would have booked, then by your close rate, then by your average job. The average roofing job is about $9,500, but use your own. (<a href="https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm" target="_blank" rel="noopener noreferrer">Angi's 2026 national average</a> for a roof replacement is $9,613, across 32,999 projects.)</p>
 <p>Example only: 40 missed calls in a month, 40% booked as inspections is 16 inspections. If one in four becomes a job, that is 4 jobs. At $9,500 each, that is $38,000 for the month. If your numbers are smaller, the number is smaller. It is still worth knowing.</p>
 <p>Results depend on call volume, your offer and how quickly you respond. This is a way to size the leak, not a forecast.</p>
 
@@ -259,7 +259,7 @@ export const seoArticlesB: Article[] = [
 <li><strong>Homeowners call several roofers.</strong> It is a shopping moment. They are not loyal yet. Whoever picks up sounds competent.</li>
 <li><strong>The calls come after hours.</strong> People notice damage when they get home, or when it rains again.</li>
 </ul>
-<p>About 67% of calls to small businesses go unanswered even in a normal week. In a spike, the same two people are still doing sales, scheduling and roof work, so it is reasonable to expect even more calls slip through.</p>
+<p>About 48% of calls to home service businesses are not answered by a person even in a normal week, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. In a spike, the same two people are still doing sales, scheduling and roof work, so it is reasonable to expect even more calls slip through.</p>
 
 <h2>What happens to a storm call that hits voicemail</h2>
 <p>Think about what you do when you call a business at 8 pm and get a beep. You hang up and call the next name. A voicemail asks the homeowner to wait for you, and they have no reason to wait.</p>
@@ -354,7 +354,7 @@ export const seoArticlesB: Article[] = [
 <p>Most of what we say about roofing carries over to your trade. The calls are just as urgent, and often more so. Let us walk through how voice AI fits.</p>
 
 <h2>Why home service calls are an easy miss</h2>
-<p>About 67% of calls to small businesses go unanswered. For service trades the cost is high for a simple reason. The caller has a problem right now. They are not browsing. They will not leave a polite voicemail and wait a day.</p>
+<p>About 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. For service trades the cost is high for a simple reason. The caller has a problem right now. They are not browsing. They will not leave a polite voicemail and wait a day.</p>
 <p>Three things make it worse in your world:</p>
 <ul>
 <li>Your techs cannot answer phones while working on equipment.</li>
@@ -659,8 +659,8 @@ export const seoArticlesB: Article[] = [
 <p>Here is why voicemail kills roofing leads, and what to do instead.</p>
 
 <h2>The math is already against you</h2>
-<p>About 67% of calls to small businesses go unanswered. That is the starting point, and it is before anyone talks about voicemail. Of the calls that go unanswered, some callers leave a message. Many do not. They hang up and call someone else.</p>
-<p>Now stack your own numbers on top. The average roofing job is about $9,500. Even a handful of lost calls a month is real money. Our piece on <a href="/articles/missed-call-revenue-roofers">missed call revenue for roofers</a> shows how to put your own figures on it.</p>
+<p>About 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. That is the starting point, and it is before anyone talks about voicemail. Of the calls that go unanswered, some callers leave a message. Many do not. They hang up and call someone else.</p>
+<p>Now stack your own numbers on top. The average roofing job is about $9,500. (<a href="https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm" target="_blank" rel="noopener noreferrer">Angi's 2026 national average</a> for a roof replacement is $9,613, across 32,999 projects.) Even a handful of lost calls a month is real money. Our piece on <a href="/articles/missed-call-revenue-roofers">missed call revenue for roofers</a> shows how to put your own figures on it.</p>
 
 <h2>What the homeowner is actually doing</h2>
 <p>Picture the person on the other end. A water stain spread across the ceiling. A tree branch on the roof. A storm last night. They are stressed and they want one thing: someone who picks up and says "I can be there tomorrow."</p>
@@ -944,7 +944,7 @@ export const seoArticlesB: Article[] = [
 <p>This is easy to forget, so automate the ask. Our <a href="/services/review-automation">review automation</a> service sends the request after a job and keeps it consistent.</p>
 
 <h2>Step 6: the part everyone forgets, answering the call</h2>
-<p>Here is the gap. You can fix your profile, earn the reviews and rank well, and still lose the job. If the phone goes unanswered, the caller taps back and calls the next listing. About 67% of calls to small businesses go unanswered. You paid for the click, in time or money, and got nothing.</p>
+<p>Here is the gap. You can fix your profile, earn the reviews and rank well, and still lose the job. If the phone goes unanswered, the caller taps back and calls the next listing. About 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. You paid for the click, in time or money, and got nothing.</p>
 <p>Match your profile to your actual coverage. If your hours say open and nobody answers, fix one of them. A <a href="/services/voice-ai-receptionist">voice AI receptionist</a> answers calls from your profile at any hour and books the inspection on the spot. Summit Voice AI, a division of Summit Systems, builds this and works alongside the marketing side.</p>
 
 <h2>A 30 day action plan</h2>

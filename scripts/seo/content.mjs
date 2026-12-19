@@ -38,6 +38,11 @@ const cta = (c) =>
 
 const servicesList = (c) => ul(c.SERVICES.map((s) => `${link(`/services/${s.slug}`, s.title)}: ${esc(s.short)}`));
 
+const sourceLink = (s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>`;
+/** The two industry figures as one sourced sentence pair. */
+const benchmarks = (c) =>
+  `About ${esc(c.PROOF.unanswered)} ${esc(c.PROOF.unansweredLabel)} (${sourceLink(c.SOURCES.unanswered)}). The average roof replacement costs about ${esc(c.PROOF.averageJob)} (${sourceLink(c.SOURCES.averageJob)}).`;
+
 const facts = (c) =>
   ul([
     `${esc(c.PROOF.companies)} roofing and service companies served`,
@@ -46,8 +51,8 @@ const facts = (c) =>
     '21,000+ appointments booked',
     '100% of calls answered, under 1 second, 24/7/365',
     'Typical go-live in 48 to 72 hours after onboarding',
-    `${esc(c.PROOF.unanswered)} of calls to small businesses go unanswered`,
-    `${esc(c.PROOF.averageJob)} average roofing job`,
+    `${esc(c.PROOF.unanswered)} ${esc(c.PROOF.unansweredLabel)} (${sourceLink(c.SOURCES.unanswered)})`,
+    `About ${esc(c.PROOF.averageJob)} average roof replacement (${sourceLink(c.SOURCES.averageJob)})`,
   ]) + `<p>${esc(c.PROOF.basis)} Results depend on a company's call volume, offer and follow-up speed.</p>`;
 
 const caseStudiesBlock = (c) =>
@@ -113,7 +118,7 @@ export function buildBody(route, c) {
           section('Step 1: Audit', p('A revenue leak audit of how your calls, lead response, estimates, CRM and reviews are handled today. We show you where jobs drop out and what each leak is likely costing you, then tell you what we would fix first.')),
           section('Step 2: Build', p('We build the system inside the tools you already use: the voice AI receptionist, speed to lead, estimate follow-up, database reactivation and review requests. We connect to CRMs and calendars such as GoHighLevel, HubSpot, ServiceTitan, Jobber, Google Calendar and Outlook. Every integration is confirmed in writing before you sign.')),
           section('Step 3: Optimize', p('We watch the numbers, tune what is slow and keep the leaks closed.')),
-          section('Why it matters', p(`${c.PROOF.unanswered} of calls to small businesses go unanswered, and the average roofing job is about ${c.PROOF.averageJob}. Missing three to five calls a day adds up fast.`)),
+          section('Why it matters', `<p>${benchmarks(c)} Missing three to five calls a day adds up fast.</p>`),
           section('Our implementation guarantee', p(c.IMPLEMENTATION_GUARANTEE)),
           section('What we build', servicesList(c)),
           cta(c),
@@ -159,7 +164,7 @@ export function buildBody(route, c) {
         crumbs: [...crumbsHome, ['Missed call calculator', '/calculator']],
         html: [
           section('How it works', ul(['Enter how many calls you get per day.', 'Enter your average job value.', 'Enter your close rate.', 'See what the calls you miss are costing you.'])),
-          section('Benchmarks to start from', p(`${c.PROOF.unanswered} of calls to small businesses go unanswered. The average roofing job is about ${c.PROOF.averageJob}. Missing three calls a day is 1,095 missed calls a year.`)),
+          section('Benchmarks to start from', `<p>${benchmarks(c)} Missing three calls a day is 1,095 missed calls a year.</p>`),
           section('Next steps', ul([link('/services/missed-call-recovery', 'Missed call recovery'), link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/services/revenue-leak-audit', 'Revenue leak audit')])),
           cta(c),
         ].join(''),
@@ -239,7 +244,7 @@ export function buildBody(route, c) {
         lead: a.meta_description || a.excerpt,
         crumbs: [...crumbsHome, ['Articles', '/articles'], [a.title, route.path]],
         html: [
-          `<p>By ${esc(c.COMPANY.founder)}, ${esc(c.COMPANY.founderTitle)}. Published ${esc(fmtDate(a.published_at))}${a.read_time ? `. ${a.read_time} minute read` : ''}.</p>`,
+          `<p>By <a href="${esc(c.COMPANY.founderLinkedIn)}" rel="author noopener">${esc(c.COMPANY.founder)}</a>, ${esc(c.COMPANY.founderTitle)}. Published ${esc(fmtDate(a.published_at))}${a.read_time ? `. ${a.read_time} minute read` : ''}.</p>`,
           `<article>${body}</article>`,
           related.length ? section('Related articles', ul(related.map((r) => link(`/articles/${r.slug}`, r.title)))) : '',
           section('Related services', ul([link('/industries/roofing', 'Voice AI receptionist for roofing companies'), link('/results', 'Results and case studies'), link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/services/revenue-leak-audit', 'Revenue leak audit'), link('/services/missed-call-recovery', 'Missed call recovery')])),

@@ -16,8 +16,8 @@ const STEPS = [
     rail: 'Audit',
     kicker: '1. Audit',
     title: 'How many calls did you miss today?',
-    stat: '67%',
-    statLabel: 'of calls to small businesses go unanswered',
+    stat: '48%',
+    statLabel: 'of home service calls are not answered by a person',
     body: 'You are on a roof. The phone rings. The homeowner calls the next roofer. At a $9,500 average job, every one of those calls is a number. We audit your calls, follow-up, estimates and CRM and show you exactly where the money leaves.',
   },
   {

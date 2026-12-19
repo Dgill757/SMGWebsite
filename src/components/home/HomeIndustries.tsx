@@ -45,7 +45,7 @@ const HomeIndustries: React.FC = () => (
             <p className="t-eyebrow mt-6 text-white/85">Where we started</p>
             <h3 className="t-stat mt-3 text-white">Roofing</h3>
             <p className="t-body mt-3 max-w-[420px] text-white/85">
-              You are on a roof, the phone rings, and the next contractor gets the job. About 67% of calls to small businesses go unanswered. At a $9,500 average job, that adds up fast. This is the problem we solve every day.
+              You are on a roof, the phone rings, and the next contractor gets the job. About 48% of calls to home service businesses are not answered by a person (Invoca, 2026). At a $9,500 average job, that adds up fast. This is the problem we solve every day.
             </p>
           </div>
           <span className="relative mt-8 inline-flex items-center gap-2 font-display text-[15px] font-bold text-white">

@@ -16,7 +16,7 @@ export const seoArticlesA: Article[] = [
     faqs: [
       {
         question: "How many calls does a roofing company actually miss?",
-        answer: "It depends on your size, your season and how many people answer the phone. One general figure is that 67% of calls to small businesses go unanswered. Your own number is easy to find: pull 30 days of phone records and count the calls nobody picked up."
+        answer: "It depends on your size, your season and how many people answer the phone. One benchmark is that about 48% of calls to home service businesses are not answered by a person, according to Invoca's 2026 home services benchmark report. Your own number is easy to find: pull 30 days of phone records and count the calls nobody picked up."
       },
       {
         question: "Do all missed calls turn into lost jobs?",
@@ -36,8 +36,8 @@ export const seoArticlesA: Article[] = [
 <p>Most owners know missed calls cost money. Very few have done the math. This article gives you the formula so you can plug in your own numbers and see what is walking past you.</p>
 
 <h2>The number to start with</h2>
-<p>67% of calls to small businesses go unanswered. That is a general figure, not a measurement of your phone. But it tells you something useful. Missing calls is the normal state of a small shop. It is not a sign you are bad at business.</p>
-<p>The average roofing job is about $9,500. So every inbound call is a small lottery ticket with a $9,500 prize. Missing one is not a lost phone call. It is a lost shot at a roof.</p>
+<p>About 48% of calls to home service businesses are not answered by a person, according to <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" target="_blank" rel="noopener noreferrer">Invoca's 2026 home services benchmark report</a>. That is a general figure, not a measurement of your phone. But it tells you something useful. Missing calls is the normal state of a small shop. It is not a sign you are bad at business.</p>
+<p>The average roofing job is about $9,500. (<a href="https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm" target="_blank" rel="noopener noreferrer">Angi's 2026 national average</a> for a roof replacement is $9,613, across 32,999 projects.) So every inbound call is a small lottery ticket with a $9,500 prize. Missing one is not a lost phone call. It is a lost shot at a roof.</p>
 
 <h2>The math, with your numbers</h2>
 <p>Here is the formula. Five inputs, multiply down the list.</p>
@@ -101,7 +101,7 @@ export const seoArticlesA: Article[] = [
 
 <h2>Questions</h2>
 <h3>How many calls does a roofing company actually miss?</h3>
-<p>It depends on your size, your season and how many people answer the phone. One general figure is that 67% of calls to small businesses go unanswered. Your own number is easy to find: pull 30 days of phone records and count the calls nobody picked up.</p>
+<p>It depends on your size, your season and how many people answer the phone. One benchmark is that about 48% of calls to home service businesses are not answered by a person, according to Invoca's 2026 home services benchmark report. Your own number is easy to find: pull 30 days of phone records and count the calls nobody picked up.</p>
 <h3>Do all missed calls turn into lost jobs?</h3>
 <p>No. Some are spam, vendors or wrong numbers. That is why the formula in this article filters down to real new customers, then to the ones you would have booked, then to the ones you would have closed.</p>
 <h3>Can voicemail do the job instead?</h3>

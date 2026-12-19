@@ -9,10 +9,11 @@
 //   - Pure Node, no headless Chrome. esbuild (already a Vite dependency) loads the real data files.
 //   - Per-route head tags carry data-rh="true", the attribute react-helmet-async uses, so when React
 //     mounts it replaces them instead of duplicating them.
-//   - Vercel serves a real file before it applies the "/(.*)" -> /index.html rewrite, so
-//     dist/how-it-works/index.html answers /how-it-works with no change to vercel.json.
-//   - A failure never breaks the deploy: it logs loudly and leaves the plain SPA build in place.
-//     Set PRERENDER_STRICT=1 (used by `npm run seo:check`) to fail the build instead.
+//   - vercel.json has no SPA catch-all rewrite, so these files ARE the routes: dist/how-it-works/index.html
+//     answers /how-it-works, and a URL with no file gets dist/404.html with a real 404 status.
+//   - That makes a failure here fatal. Without the prerendered files every inner page would 404, so the
+//     script exits 1 and the build fails. On Vercel a failed build leaves the previous deployment live.
+//     PRERENDER_STRICT=1 (used by `npm run seo:check`) additionally fails on warnings.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadData, loadIndustries } from './seo/load.mjs';
@@ -73,7 +74,28 @@ function makePreloader() {
   const dir = path.join(dist, 'assets');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   const cache = new Map();
-  return (routePath) => {
+  // An industry page also needs that industry's copy, which is its own chunk (src/data/industries/<slug>.tsx).
+  const industryData = (routePath) => {
+    const slug = routePath.startsWith('/industries/') ? routePath.slice('/industries/'.length) : '';
+    if (!slug) return '';
+    const file = files.find((f) => new RegExp(`^${slug}-[\\w-]{6,12}\\.js$`).test(f));
+    if (!file) {
+      console.warn(`[prerender] warning: no built chunk found for industry copy "${slug}", skipping its preload`);
+      return '';
+    }
+    return `\n    <link rel="modulepreload" crossorigin href="/assets/${file}" />`;
+  };
+  // An article page also needs the article bodies, one shared chunk (src/data/articles.ts).
+  const articleData = (routePath) => {
+    if (!routePath.startsWith('/articles/')) return '';
+    const file = files.find((f) => /^articles-[\w-]{6,12}\.js$/.test(f));
+    if (!file) {
+      console.warn('[prerender] warning: no built chunk found for the article bodies, skipping its preload');
+      return '';
+    }
+    return `\n    <link rel="modulepreload" crossorigin href="/assets/${file}" />`;
+  };
+  const pageCode = (routePath) => {
     const name = pageChunkName(routePath);
     if (!name) return '';
     if (!cache.has(name)) {
@@ -92,6 +114,7 @@ function makePreloader() {
     }
     return cache.get(name);
   };
+  return (routePath) => pageCode(routePath) + industryData(routePath) + articleData(routePath);
 }
 
 async function main() {
@@ -103,7 +126,11 @@ async function main() {
   }
 
   const c = await loadData(root);
-  const industries = loadIndustries(root, [...c.INDUSTRY_SLUGS]);
+  // The footer and home page link to services from a short list. It must match the full service data.
+  const short = JSON.stringify(c.SERVICE_LINKS);
+  const full = JSON.stringify(c.SERVICES.map(({ slug, title, short: s }) => ({ slug, title, short: s })));
+  if (short !== full) throw new Error('src/data/serviceLinks.ts is out of step with src/data/services.ts (slug, title, short and order must match)');
+  const industries = await loadIndustries(root, [...c.INDUSTRY_SLUGS]);
   const { routes, warnings } = buildRoutes(c, industries);
   warnings.forEach((w) => console.warn(`[prerender] warning: ${w}`));
 
@@ -147,11 +174,23 @@ async function main() {
     .replace('<div id="root"></div>', () => `<div id="root">${notFoundBody}</div>`);
   fs.writeFileSync(path.join(dist, '404.html'), notFound, 'utf8');
 
+  // The two static pages are copied from public/ as they are, so they get the analytics snippet here.
+  // (No verification tags: those only need to be on the home page.)
+  const staticHead = c.trackingHead({ verification: false });
+  if (staticHead) {
+    for (const rel of ['book/index.html', 'booked/index.html']) {
+      const file = path.join(dist, rel);
+      const page = fs.readFileSync(file, 'utf8');
+      if (!page.includes('</head>')) throw new Error(`no </head> in dist/${rel}`);
+      if (!page.includes('<!--tracking-->')) fs.writeFileSync(file, page.replace('</head>', `${staticHead}</head>`), 'utf8');
+    }
+  }
+
   console.log(`[prerender] wrote ${pages.length} routes to dist/ (${pages.map((p) => p.route.path).slice(0, 3).join(', ')} ...)`);
   if (strict && warnings.length) process.exit(1);
 }
 
 main().catch((err) => {
-  console.error(`[prerender] FAILED, the site still works as a plain SPA but crawlers will not get static HTML: ${err.stack || err.message}`);
-  process.exit(strict ? 1 : 0);
+  console.error(`[prerender] FAILED, failing the build because inner routes have no file to serve without it: ${err.stack || err.message}`);
+  process.exit(1);
 });

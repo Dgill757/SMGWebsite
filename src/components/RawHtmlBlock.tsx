@@ -1,5 +1,5 @@
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
 
 interface RawHtmlBlockProps {
   html: string;
@@ -10,7 +10,9 @@ interface RawHtmlBlockProps {
 const RawHtmlBlock: React.FC<RawHtmlBlockProps> = ({ html, className = '', id = '' }) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // A layout effect, not a plain effect: the HTML must be in the page before the browser paints.
+  // Filled after the first paint, a long article body would push everything below it down the screen.
+  useLayoutEffect(() => {
     if (containerRef.current) {
       // Clear any existing content
       containerRef.current.innerHTML = '';

@@ -9,7 +9,7 @@ const industries = [
   {
     icon: <HardHat className="w-6 h-6" />,
     title: "AI Voice Assistant for Roofing Contractors",
-    description: "Where we started. Every call answered while you are on the roof, every inspection booked, every estimate followed up. About 67% of calls to small businesses go unanswered, and at a $9,500 average job that is real money.",
+    description: "Where we started. Every call answered while you are on the roof, every inspection booked, every estimate followed up. About 48% of calls to home service businesses are not answered by a person (Invoca, 2026), and at a $9,500 average job that is real money.",
     link: "/industries/roofing"
   },
   {

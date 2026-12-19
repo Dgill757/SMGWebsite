@@ -16,8 +16,8 @@ Naming: use "Summit Voice AI" for this division, "Summit Systems" for the parent
 - 21,000+ appointments booked
 - 100% call answer rate, 24/7/365, with answer time under 1 second
 - Typical time to go live: 48 to 72 hours after onboarding
-- 67% of calls to small businesses go unanswered
-- Average roofing job: about $9,500
+- 48% of calls to home service businesses are not answered by a person. Source: Invoca, Home Services Lead Conversion Benchmarks Report, 2026, https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026
+- Average roof replacement: about $9,500. Source: Angi, national average roof replacement cost, 2026 ($9,613 across 32,999 projects), https://www.angi.com/articles/how-much-does-roof-replacement-cost.htm
 - Phone: (240) 474-0668 (live demo line, answered by the voice AI receptionist)
 - Address: 12410 Milestone Center Drive, Suite 600, Germantown, MD 20876
 - Also based in Frederick, Maryland
@@ -212,7 +212,7 @@ Q: What results have Summit Voice AI clients seen?
 A: Teo Roofing booked 582 appointments in 12 months at a 55% close rate and a $13,100 average job, which is $4.19M+ in 12 months. A roofing database reactivation campaign contacted about 4,000 existing leads, booked about 294 appointments and reported about $200K in revenue. Across clients, Summit reports $84M+ in client revenue recovered annually, $240M+ in total since 2022 and 21,000+ appointments booked. Results depend on call volume, offer and follow-up speed and are not guaranteed.
 
 Q: What is missed call recovery?
-A: Missed call recovery means every call gets answered the first time. When a call cannot be answered, the caller gets a text and a follow-up instead of silence. It matters because 67% of calls to small businesses go unanswered and the average roofing job is about $9,500.
+A: Missed call recovery means every call gets answered the first time. When a call cannot be answered, the caller gets a text and a follow-up instead of silence. It matters because about 48% of calls to home service businesses are not answered by a person (Invoca, 2026) and the average roof replacement costs about $9,500 (Angi, 2026).
 
 Q: What is a revenue leak audit?
 A: A revenue leak audit is where Summit Voice AI starts. We review how calls, lead response, estimates, CRM data and review requests are handled today, show where jobs drop out and what each leak is likely costing, then say what we would fix first.

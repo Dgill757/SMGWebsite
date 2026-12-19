@@ -1,4 +1,6 @@
 import React, { lazy } from "react";
+import { loadIndustry } from "./data/industries";
+import { loadArticles } from "./data/articleLoader";
 
 type PageModule = { default: React.ComponentType };
 
@@ -52,10 +54,15 @@ export const pages = {
 export function loaderFor(rawPath: string): (() => Promise<unknown>) | undefined {
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
   if (path === "/industries") return pages.industries.load;
-  if (path.startsWith("/industries/")) return pages.industry.load;
+  if (path.startsWith("/industries/")) {
+    // The page code and that industry's copy are separate files. Fetch both at once.
+    const slug = path.slice("/industries/".length);
+    return () => Promise.all([pages.industry.load(), loadIndustry(slug)]);
+  }
   if (path.startsWith("/services/")) return pages.service.load;
   if (path === "/articles") return pages.articles.load;
-  if (path.startsWith("/articles/")) return pages.article.load;
+  // The article page and the article bodies are separate files. Fetch both at once.
+  if (path.startsWith("/articles/")) return () => Promise.all([pages.article.load(), loadArticles()]);
   if (path === "/how-it-works") return pages.how.load;
   if (path === "/results") return pages.results.load;
   if (path === "/voice-demos") return pages.demos.load;

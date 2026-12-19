@@ -1,4 +1,4 @@
-import { SERVICES } from '@/data/services';
+import { SERVICE_LINKS } from '@/data/serviceLinks';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
@@ -206,7 +206,7 @@ const Footer: React.FC = () => {
         <nav aria-label="Services" className="mt-12 border-t border-white/10 pt-6">
           <h2 className={colHead}>Services</h2>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
-            {SERVICES.map((s) => (
+            {SERVICE_LINKS.map((s) => (
               <li key={s.slug}>
                 <Link to={`/services/${s.slug}`} className={linkCls}>{s.title}</Link>
               </li>

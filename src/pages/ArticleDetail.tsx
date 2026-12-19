@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { use } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
@@ -6,6 +6,7 @@ import { SEO, getFAQSchema, getBreadcrumbSchema } from '@/lib/seo';
 import { COMPANY } from '@/data/company';
 import type { Article } from '@/data/articles';
 import { articleIndex } from '@/data/articleIndex';
+import { loadArticles, peekArticles } from '@/data/articleLoader';
 import { categoryFor, formatArticleDate, readingTime, relatedArticles } from '@/data/articleCategories';
 import RawHtmlBlock from '@/components/RawHtmlBlock';
 import { Section, SectionHeader } from '@/components/layout/Section';
@@ -21,30 +22,17 @@ import type { TocItem } from '@/components/articles/ArticleBits';
 
 /**
  * Looks the article up first, so the view below can use hooks without any early return before them.
- * Article bodies live in their own chunk and load only here, so the /articles listing stays small.
+ * Article bodies live in their own chunk, so the /articles listing stays small. The route preloader
+ * (src/routeChunks.tsx) fetches that chunk together with this page, so it is normally here already.
+ * If it is not, use() suspends to the route fallback instead of painting a half page that would jump.
  */
 const ArticleDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const known = !!slug && articleIndex.some((a) => a.slug === slug);
-  const [article, setArticle] = React.useState<Article | undefined>(undefined);
-  const [missing, setMissing] = React.useState(false);
+  const data = known ? peekArticles() ?? use(loadArticles()) : undefined;
+  const article = data && slug ? data.getArticleBySlug(slug) : undefined;
 
-  React.useEffect(() => {
-    let live = true;
-    setArticle(undefined);
-    setMissing(false);
-    import('@/data/articles').then((m) => {
-      if (!live) return;
-      const found = slug ? m.getArticleBySlug(slug) : undefined;
-      if (found) setArticle(found);
-      else setMissing(true);
-    });
-    return () => {
-      live = false;
-    };
-  }, [slug]);
-
-  if (!known || missing) {
+  if (!article) {
     return (
       <>
         <SEO title="Article not found | Summit Voice AI" description="We could not find that article." noIndex />
@@ -56,17 +44,6 @@ const ArticleDetail: React.FC = () => {
           </Link>
         </main>
       </>
-    );
-  }
-  if (!article) {
-    const meta = articleIndex.find((a) => a.slug === slug);
-    return (
-      <main id="main" className="min-h-[60vh] bg-summit-midnight pt-[120px] text-white">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
-          <h1 className="font-display text-[30px] font-extrabold leading-[1.1] tracking-tight sm:text-[42px]">{meta?.title}</h1>
-          <p className="mt-4 text-white/70" role="status">Loading article...</p>
-        </div>
-      </main>
     );
   }
   return <ArticleView key={article.slug} article={article} />;
@@ -83,8 +60,10 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
   // Rich legacy article (its own styles and charts) gets the full width, plain articles get a 72ch reading column.
   const rich = /<script|<style/i.test(article.content_html);
 
-  // Build the table of contents from the rendered headings (RawHtmlBlock fills the body in its own effect, which runs before this one).
-  React.useEffect(() => {
+  // Build the table of contents from the rendered headings (RawHtmlBlock fills the body in its own layout
+  // effect, which runs before this one). Both run before the first paint, so the contents list and the
+  // mid-article block are already in place when the page appears and nothing jumps afterwards.
+  React.useLayoutEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
     const used = new Set<string>();
@@ -337,7 +316,7 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
             datePublished: article.published_at,
             dateModified: article.published_at,
             mainEntityOfPage: `${COMPANY.site}/articles/${article.slug}`,
-            author: { '@type': 'Person', name: COMPANY.founder, jobTitle: COMPANY.founderTitle },
+            author: { '@type': 'Person', name: COMPANY.founder, jobTitle: COMPANY.founderTitle, url: COMPANY.founderLinkedIn, sameAs: [COMPANY.founderLinkedIn] },
             publisher: { '@type': 'Organization', name: COMPANY.brand, url: COMPANY.site, logo: { '@type': 'ImageObject', url: `${COMPANY.site}/brand/icon-512.png` } },
             about: categoryFor(article),
           },
@@ -379,8 +358,14 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
             </h1>
             <p className="mt-4 max-w-[68ch] text-[17px] leading-relaxed text-white/80 sm:text-lg">{article.excerpt}</p>
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-white/70">
-              <span>{byline}</span>
-              <span aria-hidden="true">&middot;</span>
+              <span className="basis-full sm:basis-auto">
+                By{' '}
+                <a href={COMPANY.founderLinkedIn} target="_blank" rel="author noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  {COMPANY.founder}
+                </a>
+                , {byline}
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline">&middot;</span>
               <time dateTime={article.published_at}>{formatArticleDate(article.published_at)}</time>
               <span aria-hidden="true">&middot;</span>
               <span>{readingTime(article)} min read</span>

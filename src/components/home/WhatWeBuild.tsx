@@ -2,7 +2,7 @@ import React from 'react';
 import { COMPANY } from '@/data/company';
 import { Link } from 'react-router-dom';
 import { Headset, ScanSearch, PhoneMissed, Workflow, Cpu, Search, LayoutTemplate, Star, Calculator, ArrowUpRight } from 'lucide-react';
-import { SERVICES } from '@/data/services';
+import { SERVICE_LINKS } from '@/data/serviceLinks';
 
 const ICONS: Record<string, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
   'voice-ai-receptionist': Headset,
@@ -35,7 +35,7 @@ const WhatWeBuild: React.FC = () => (
       </p>
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((s) => {
+        {SERVICE_LINKS.map((s) => {
           const Icon = ICONS[s.slug] ?? Cpu;
           return (
             <li key={s.slug}>

@@ -12,7 +12,7 @@ const strict = process.env.SEO_STRICT === '1';
 
 try {
   const c = await loadData(root);
-  const industries = loadIndustries(root, [...c.INDUSTRY_SLUGS]);
+  const industries = await loadIndustries(root, [...c.INDUSTRY_SLUGS]);
   const { routes, warnings } = buildRoutes(c, industries);
   warnings.forEach((w) => console.warn(`[seo] warning: ${w}`));
   const out = (name, text) => fs.writeFileSync(path.join(root, 'public', name), text, 'utf8');
