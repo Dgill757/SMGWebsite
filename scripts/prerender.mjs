@@ -142,6 +142,8 @@ async function main() {
       () => `<!--seo:head-start-->\n    <title>Page not found | Summit Voice AI</title>\n    <meta data-rh="true" name="robots" content="noindex, follow" />\n    <style id="seo-static-css">${STATIC_CSS}</style>\n    <!--seo:head-end-->`,
     )
     .replace(/<!--seo:jsonld-start-->[\s\S]*?<!--seo:jsonld-end-->/, () => '<!--seo:jsonld-start--><!--seo:jsonld-end-->')
+    // The shell's own "index, follow" tag would contradict the noindex above.
+    .replace(/\s*<meta name="robots" content="index, follow[^"]*" \/>/, '')
     .replace('<div id="root"></div>', () => `<div id="root">${notFoundBody}</div>`);
   fs.writeFileSync(path.join(dist, '404.html'), notFound, 'utf8');
 
