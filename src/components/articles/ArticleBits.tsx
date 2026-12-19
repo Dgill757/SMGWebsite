@@ -71,27 +71,40 @@ export const ArticleCover: React.FC<{ slug: string; category: string; className?
   </div>
 );
 
-/** One consistent article card, used on the listing and in "Keep reading". */
-export const ArticleCard: React.FC<{ article: ArticleLite }> = ({ article }) => (
-  <Link
-    to={`/articles/${article.slug}`}
-    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-summit-line bg-white shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue"
-  >
-    <ArticleCover slug={article.slug} category={categoryFor(article)} />
-    <div className="flex flex-1 flex-col p-6">
-      <h3 className="font-display text-[19px] font-extrabold leading-snug tracking-tight text-summit-ink transition-colors group-hover:text-summit-blue">
-        {article.title}
-      </h3>
-      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-summit-slate">{article.excerpt}</p>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] text-summit-slate">
-        <span className="tabular-nums">
-          {formatArticleDate(article.published_at)} &middot; {readingTime(article)} min read
-        </span>
-        <ArrowRight size={16} className="shrink-0 text-summit-blue transition-transform group-hover:translate-x-1" aria-hidden="true" />
+/** One consistent article card, used on the listing and in "Keep reading". tone="dark" is for the dark index page; the article page keeps the light default. */
+export const ArticleCard: React.FC<{ article: ArticleLite; tone?: 'light' | 'dark' }> = ({ article, tone = 'light' }) => {
+  const dark = tone === 'dark';
+  return (
+    <Link
+      to={`/articles/${article.slug}`}
+      className={
+        dark
+          ? 'card-dark group flex h-full flex-col overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan'
+          : 'group flex h-full flex-col overflow-hidden rounded-2xl border border-summit-line bg-white shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue'
+      }
+    >
+      <ArticleCover slug={article.slug} category={categoryFor(article)} />
+      <div className="flex flex-1 flex-col p-6">
+        <h3
+          className={
+            dark
+              ? 'font-display text-[19px] font-medium leading-snug tracking-tight text-white'
+              : 'font-display text-[19px] font-extrabold leading-snug tracking-tight text-summit-ink transition-colors group-hover:text-summit-blue'
+          }
+        >
+          {article.title}
+        </h3>
+        <p className={`mt-2 line-clamp-3 text-[15px] leading-relaxed ${dark ? 'text-[color:var(--on-dark-body)]' : 'text-summit-slate'}`}>{article.excerpt}</p>
+        <div className={`mt-auto flex items-center justify-between gap-3 pt-5 text-[13px] ${dark ? 'text-[color:var(--on-dark-muted)]' : 'text-summit-slate'}`}>
+          <span className="tabular-nums">
+            {formatArticleDate(article.published_at)} &middot; {readingTime(article)} min read
+          </span>
+          <ArrowRight size={16} className={`shrink-0 transition-transform group-hover:translate-x-1 ${dark ? 'text-summit-cyan' : 'text-summit-blue'}`} aria-hidden="true" />
+        </div>
       </div>
-    </div>
-  </Link>
-);
+    </Link>
+  );
+};
 
 /** Thin reading progress bar under the 68px header. transform only, rAF throttled, hidden from assistive tech. */
 export const ReadingProgress: React.FC<{ targetId: string }> = ({ targetId }) => {

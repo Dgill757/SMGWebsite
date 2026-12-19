@@ -69,24 +69,24 @@ function TestimonialCard({ t, hidden }: { t: Testimonial; hidden?: boolean }) {
   return (
     <figure
       aria-hidden={hidden || undefined}
-      className="mx-2.5 flex w-[300px] shrink-0 flex-col gap-4 rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-[border-color] duration-300 hover:border-summit-blue/40 sm:w-[340px]"
+      className="mx-2.5 flex w-[300px] shrink-0 flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101C33] p-6 transition-[border-color] duration-300 hover:border-summit-cyan/35 sm:w-[340px]"
     >
       <figcaption className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-summit-blue/30 bg-summit-blue/10 font-display text-[13px] font-extrabold text-summit-blue"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-summit-cyan/20 bg-summit-cyan/10 font-display text-[13px] font-medium text-summit-cyan"
         >
           {t.initials}
         </span>
         <span className="min-w-0">
-          <span className="block font-display text-[15px] font-bold text-summit-ink">{t.company}</span>
-          <span className="block text-[13px] text-summit-slate">
+          <span className="block font-display text-[15px] font-medium text-white">{t.company}</span>
+          <span className="block text-[13px] text-[color:var(--on-dark-muted)]">
             {t.name} · {t.role}
           </span>
         </span>
       </figcaption>
-      <blockquote className="text-[15px] italic leading-relaxed text-summit-ink/85">&ldquo;{t.quote}&rdquo;</blockquote>
-      <p className="inline-flex items-center gap-1.5 self-start rounded-full border border-summit-blue/25 bg-summit-blue/10 px-3 py-1.5 text-[13px] font-bold tabular-nums tracking-wide text-summit-blue">
+      <blockquote className="text-[15px] italic leading-relaxed text-[#DDE4F0]">&ldquo;{t.quote}&rdquo;</blockquote>
+      <p className="inline-flex items-center gap-1.5 self-start rounded-full border border-summit-cyan/25 bg-summit-cyan/10 px-3 py-1.5 text-[13px] font-medium tabular-nums tracking-wide text-summit-cyan">
         <BarChart3 size={14} strokeWidth={2} aria-hidden={true} />
         {t.metric}
       </p>
@@ -118,9 +118,9 @@ export function RoofingTestimonials({ embedded = false }: Props) {
     return (
       <div id="roofing-owners" className="scroll-mt-[124px]">
         <div className="mx-auto max-w-[760px] text-center">
-          <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">What roofing business owners are saying</p>
-          <h3 className="mt-3 font-display text-[26px] font-extrabold leading-[1.15] tracking-tight text-summit-ink sm:text-[30px]">42+ Businesses. Millions Recovered.</h3>
-          <p className="mt-3 text-[17px] leading-relaxed text-summit-slate">Real results from roofing companies that stopped losing leads after hours.</p>
+          <p className="t-eyebrow text-[color:var(--on-dark-muted)]">What roofing business owners are saying</p>
+          <h3 className="t-h2 mx-auto mt-3 text-white">42+ Businesses. Millions Recovered.</h3>
+          <p className="t-lede mx-auto mt-3 text-[color:var(--on-dark-body)]">Real results from roofing companies that stopped losing leads after hours.</p>
         </div>
         <div className="mt-8">{marquee}</div>
       </div>
@@ -128,8 +128,9 @@ export function RoofingTestimonials({ embedded = false }: Props) {
   }
 
   return (
-    <Section id="roofing-owners" tone="white" labelledBy="roofing-owners-heading" className="overflow-hidden">
+    <Section id="roofing-owners" tone="dark" labelledBy="roofing-owners-heading" className="overflow-hidden">
       <SectionHeader
+        tone="dark"
         align="center"
         eyebrow="What roofing business owners are saying"
         id="roofing-owners-heading"

@@ -23,25 +23,25 @@ const STEPS = [
 ];
 
 const HowItWorks: React.FC = () => (
-  <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20 bg-summit-midnight py-14 text-white sm:py-16 lg:py-[84px]">
-    <div className="mx-auto max-w-[1200px] px-5">
-      <p className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-summit-cyan">How it works</p>
-      <h2 id="how-heading" className="mt-3 max-w-[720px] font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-        Audit. Build. Optimize.
+  <section id="how-it-works" aria-labelledby="how-heading" className="scroll-mt-20 border-t border-white/[0.06] bg-[#070D1A] py-[var(--section-y)] text-white">
+    <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-8">
+      <p className="t-eyebrow text-[color:var(--on-dark-muted)]">How it works</p>
+      <h2 id="how-heading" className="t-h2 mt-3 text-white">
+        Audit. Build. <span className="t-dim">Optimize.</span>
       </h2>
-      <p className="mt-4 max-w-[640px] text-lg leading-relaxed text-white/75">
+      <p className="t-lede mt-4 text-[color:var(--on-dark-body)]">
         Three steps. Most clients are onboarded and live within 48 to 72 hours, remotely. You do not need to learn new software.
       </p>
 
       <ol className="mt-10 grid gap-5 md:grid-cols-3">
         {STEPS.map(({ n, title, body, icon: Icon }) => (
-          <li key={n} className="rounded-2xl border border-white/12 bg-summit-midnight-2 p-6">
+          <li key={n} className="rounded-2xl border border-white/[0.08] bg-[#101C33] p-6">
             <div className="flex items-center justify-between">
-              <span className="font-display text-sm font-bold text-summit-cyan">Step {n}</span>
-              <Icon size={22} className="text-white/70" aria-hidden="true" />
+              <span className="font-mono text-[12px] text-summit-cyan">Step {n}</span>
+              <Icon size={22} className="text-[color:var(--on-dark-muted)]" aria-hidden="true" />
             </div>
-            <h3 className="mt-4 font-display text-xl font-bold">{title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/75">{body}</p>
+            <h3 className="t-h3 mt-4 text-white">{title}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{body}</p>
           </li>
         ))}
       </ol>

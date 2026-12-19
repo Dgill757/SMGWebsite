@@ -17,14 +17,14 @@ export const MoreProof: React.FC = () => {
   }, []);
 
   return (
-    <Section id="more-results" tone="white" labelledBy="more-results-heading">
+    <Section id="more-results" tone="dark" labelledBy="more-results-heading" className="!bg-[#101C33] border-t border-white/[0.06]">
       <h2 id="more-results-heading" className="sr-only">
         Before and after Ava
       </h2>
       <div id="comparison">
         <AvaComparison embedded />
       </div>
-      <CTARow className="mt-10 flex justify-center lg:mt-12" />
+      <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />
     </Section>
   );
 };

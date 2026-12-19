@@ -124,7 +124,7 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
   const active = STEPS.find((s) => s.id === activeId) ?? STEPS[0];
 
   return (
-    <Section id="how-ava-works" tone="dark" labelledBy="how-ava-works-heading" className="overflow-hidden">
+    <Section id="how-ava-works" tone="dark" labelledBy="how-ava-works-heading" className="overflow-hidden !bg-[#070D1A] border-t border-white/[0.06]">
       {/* Ambient glow that follows the active step */}
       <div
         aria-hidden="true"
@@ -140,7 +140,7 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
           id="how-ava-works-heading"
           title={
             <>
-              From First Ring to <span className="text-summit-cyan">Closed Deal</span> - Automatically
+              From First Ring to <span className="t-dim">Closed Deal</span> - Automatically
             </>
           }
           lede="Ava handles every stage of your sales process without missing a beat. Click a step to see her in action."
@@ -172,17 +172,17 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
                   style={isActive ? { borderColor: `${step.accent}66`, boxShadow: `0 0 24px ${step.accent}20` } : undefined}
                 >
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-extrabold tabular-nums ${
-                      isActive ? 'text-summit-midnight' : 'bg-white/[0.08] text-white/75'
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-[13px] font-semibold tabular-nums ${
+                      isActive ? 'text-summit-midnight' : 'bg-white/[0.08] text-[color:var(--on-dark-body)]'
                     }`}
                     style={isActive ? { background: step.accent } : undefined}
                   >
                     {i + 1}
                   </span>
-                  <span className={`shrink-0 ${isActive ? '' : 'text-white/75'}`} style={isActive ? { color: step.accent } : undefined}>
+                  <span className={`shrink-0 ${isActive ? '' : 'text-[color:var(--on-dark-body)]'}`} style={isActive ? { color: step.accent } : undefined}>
                     <Icon size={20} strokeWidth={1.8} aria-hidden={true} />
                   </span>
-                  <span className={`whitespace-nowrap font-display text-[15px] font-bold tracking-tight lg:whitespace-normal ${isActive ? 'text-white' : 'text-white/75'}`}>
+                  <span className={`whitespace-nowrap font-display text-[15px] font-medium tracking-tight lg:whitespace-normal ${isActive ? 'text-white' : 'text-[color:var(--on-dark-body)]'}`}>
                     {step.label}
                   </span>
                   {isActive && (
@@ -203,7 +203,7 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
             id="how-ava-panel"
             role="tabpanel"
             aria-labelledby={`how-ava-tab-${active.id}`}
-            className="sv-slide-up overflow-hidden rounded-3xl border bg-white/[0.03] shadow-[0_30px_60px_rgba(0,0,0,0.4)]"
+            className="sv-slide-up overflow-hidden rounded-3xl border bg-[#101C33] shadow-[0_30px_60px_rgba(0,0,0,0.4)]"
             style={{ borderColor: `${active.accent}40` }}
           >
             <div
@@ -220,15 +220,15 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
               </div>
               <div className="flex items-center gap-2">
                 <span aria-hidden="true" className="sv-dot h-[7px] w-[7px] rounded-full bg-[#22C55E] shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
-                <span className="font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white/75">{active.demo.tag}</span>
+                <span className="font-display text-[12px] font-medium uppercase tracking-[0.12em] text-[color:var(--on-dark-body)]">{active.demo.tag}</span>
               </div>
             </div>
 
             <div className="border-b border-white/5 px-5 pb-3 pt-5 sm:px-7">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em]" style={{ color: active.accent }}>
+              <p className="font-display text-[12px] font-medium uppercase tracking-[0.16em]" style={{ color: active.accent }}>
                 {active.label}
               </p>
-              <h3 className="mt-1 font-display text-[19px] font-bold tracking-tight text-white sm:text-xl">{active.demo.title}</h3>
+              <h3 className="t-h3 mt-1 text-white">{active.demo.title}</h3>
             </div>
 
             <ul className="flex flex-col gap-3.5 px-5 py-5 sm:px-7">
@@ -244,7 +244,7 @@ const HowAvaWorks: React.FC<CtaProps> = ({ cta = true }) => {
                       {isAva ? 'A' : 'C'}
                     </span>
                     <p
-                      className={`max-w-[82%] border px-3.5 py-2.5 text-[15px] leading-relaxed text-white/90 sm:max-w-[78%] ${
+                      className={`max-w-[82%] border px-3.5 py-2.5 text-[15px] leading-relaxed text-[#DDE4F0] sm:max-w-[78%] ${
                         isAva ? 'rounded-[4px_14px_14px_14px]' : 'rounded-[14px_4px_14px_14px] border-white/10 bg-white/[0.07]'
                       }`}
                       style={isAva ? { borderColor: `${active.accent}30`, background: `linear-gradient(135deg, ${active.accent}18, rgba(255,255,255,0.04))` } : undefined}

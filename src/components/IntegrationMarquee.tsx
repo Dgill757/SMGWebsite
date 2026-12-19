@@ -23,8 +23,8 @@ const items = Array.from({ length: COPIES }, () => integrations).flat();
 
 export function IntegrationMarquee() {
   return (
-    <section id="integrations" aria-labelledby="integrations-label" className="relative scroll-mt-20 overflow-hidden border-y border-summit-line bg-white py-8">
-      <p id="integrations-label" className="px-5 text-center font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">
+    <section id="integrations" aria-labelledby="integrations-label" className="relative scroll-mt-20 overflow-hidden border-y border-white/[0.08] bg-[#101C33] py-8">
+      <p id="integrations-label" className="t-eyebrow flex justify-center px-5 text-center text-[color:var(--on-dark-muted)]">
         Integrates With Tools You Already Use
       </p>
       <div
@@ -36,7 +36,7 @@ export function IntegrationMarquee() {
               key={i}
               role="listitem"
               aria-hidden={i >= integrations.length || undefined}
-              className="mx-1.5 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-summit-line bg-white px-[18px] py-2"
+              className="mx-1.5 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.06] px-[18px] py-2"
             >
               <img
                 src={item.logo}
@@ -44,12 +44,12 @@ export function IntegrationMarquee() {
                 width={20}
                 height={20}
                 loading="lazy"
-                className="block h-5 w-5 rounded-[3px] object-contain"
+                className="block h-6 w-6 rounded-md bg-white object-contain p-[3px]"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                 }}
               />
-              <span className="text-[13px] font-semibold text-summit-ink/85">{item.name}</span>
+              <span className="text-[13px] font-medium text-[#DDE4F0]">{item.name}</span>
             </div>
           ))}
         </div>

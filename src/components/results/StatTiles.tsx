@@ -90,7 +90,8 @@ const DotGrid: React.FC<{ count: number; seen: boolean }> = ({ count, seen }) =>
 const tile =
   'group relative overflow-hidden rounded-3xl border p-6 transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 sm:p-7';
 const tileDark = `${tile} border-white/10 bg-gradient-to-br from-summit-midnight-2 to-[#0c1730] hover:border-summit-cyan/40 hover:shadow-[0_24px_60px_rgba(0,217,245,0.12)]`;
-const tileLight = `${tile} border-summit-line bg-white hover:border-summit-blue/40 hover:shadow-[0_24px_60px_rgba(0,102,255,0.14)]`;
+/** Dark card for the Results page bands (Counter and the three other case studies). TeoBento keeps tileDark so the home page is unchanged. */
+const tileCard = `${tile} border-white/[0.08] bg-[#101C33] hover:border-summit-cyan/35 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)]`;
 const Glow: React.FC = () => (
   <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-summit-blue/20 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 );
@@ -184,14 +185,14 @@ export const TeoBento: React.FC = () => {
 const Counter: React.FC<{ stat: CounterStat; i: number }> = ({ stat, i }) => {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
-    <div ref={ref} className={`${tileLight} flex flex-col`}>
+    <div ref={ref} className={`${tileCard} flex flex-col`}>
       <Glow />
-      <p className="font-display text-[44px] font-extrabold leading-none tracking-tight text-summit-blue sm:text-5xl">
+      <p className="font-display text-[44px] font-medium leading-none tracking-tight text-white sm:text-5xl">
         <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} seen={seen} />
       </p>
-      <p className="mt-3 font-display text-[15px] font-bold leading-snug text-summit-ink">{stat.label}</p>
-      <p className="mt-1 text-[13px] text-summit-slate">{stat.sub}</p>
-      <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-summit-platinum" aria-hidden="true">
+      <p className="mt-3 font-display text-[15px] font-medium leading-snug text-[#DDE4F0]">{stat.label}</p>
+      <p className="mt-1 text-[13px] text-[color:var(--on-dark-muted)]">{stat.sub}</p>
+      <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
         <div className="h-full rounded-full bg-gradient-to-r from-summit-blue to-summit-cyan" style={{ width: seen ? `${[88, 100, 74, 52][i % 4]}%` : '0%', transition: reduced() ? 'none' : `width 1.2s cubic-bezier(0.32,0.72,0,1) ${0.2 + i * 0.1}s` }} />
       </div>
     </div>
@@ -214,7 +215,7 @@ const Reactivation: React.FC<{ c: CaseStudy }> = ({ c }) => {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const widths = [100, 72, 46];
   return (
-    <div ref={ref} className={`${tileLight} lg:col-span-2`}>
+    <div ref={ref} className={`${tileCard} lg:col-span-2`}>
       <Glow />
       <Head c={c} />
       <ol className="mt-5 space-y-2.5">
@@ -224,21 +225,21 @@ const Reactivation: React.FC<{ c: CaseStudy }> = ({ c }) => {
               className="flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-summit-blue to-[#1b86ff] px-4 py-3 text-white"
               style={{ width: seen ? `${widths[i]}%` : '30%', minWidth: 230, transition: reduced() ? 'none' : `width 1s cubic-bezier(0.32,0.72,0,1) ${0.15 + i * 0.15}s` }}
             >
-              <span className="font-display text-xl font-extrabold">{m.value}</span>
+              <span className="font-display text-xl font-medium">{m.value}</span>
               <span className="text-right text-[12.5px] leading-tight text-white/85">{m.label}</span>
             </div>
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-[13.5px] leading-relaxed text-summit-slate">{c.summary}</p>
+      <p className="mt-4 text-[13.5px] leading-relaxed text-[color:var(--on-dark-body)]">{c.summary}</p>
     </div>
   );
 };
 
 const Head: React.FC<{ c: CaseStudy }> = ({ c }) => (
   <>
-    <p className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-summit-blue">{c.company}</p>
-    <h3 className="mt-1.5 font-display text-xl font-extrabold leading-snug text-summit-ink">{c.headline}</h3>
+    <p className="t-eyebrow text-summit-cyan">{c.company}</p>
+    <h3 className="t-h3 mt-3 text-white">{c.headline}</h3>
   </>
 );
 
@@ -246,24 +247,24 @@ const Surge: React.FC<{ c: CaseStudy }> = ({ c }) => {
   const [ref, seen] = useSeen<HTMLDivElement>();
   const icons = [CloudLightning, ThermometerSun, CalendarCheck];
   return (
-    <div ref={ref} className={`${tileLight} lg:col-span-2`}>
+    <div ref={ref} className={`${tileCard} lg:col-span-2`}>
       <Glow />
       <Head c={c} />
       <ul className="mt-5 grid grid-cols-3 gap-3">
         {c.metrics.map((m, i) => {
           const Icon = icons[i] ?? Users;
           return (
-            <li key={m.label} className="rounded-2xl bg-summit-platinum p-3.5 text-center">
-              <Icon size={20} className="mx-auto text-summit-blue" aria-hidden="true" />
-              <p className="mt-2 font-display text-[34px] font-extrabold leading-none text-summit-ink">
+            <li key={m.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-center">
+              <Icon size={20} className="mx-auto text-summit-cyan" aria-hidden="true" />
+              <p className="mt-2 font-display text-[34px] font-medium leading-none text-white">
                 <CountUp end={Number(m.value)} seen={seen} />
               </p>
-              <p className="mt-2 text-[11.5px] leading-tight text-summit-slate">{m.label}</p>
+              <p className="mt-2 text-[11.5px] leading-tight text-[color:var(--on-dark-muted)]">{m.label}</p>
             </li>
           );
         })}
       </ul>
-      <p className="mt-4 text-[13.5px] leading-relaxed text-summit-slate">{c.summary}</p>
+      <p className="mt-4 text-[13.5px] leading-relaxed text-[color:var(--on-dark-body)]">{c.summary}</p>
     </div>
   );
 };
@@ -271,30 +272,30 @@ const Surge: React.FC<{ c: CaseStudy }> = ({ c }) => {
 const CloseRate: React.FC<{ c: CaseStudy }> = ({ c }) => {
   const [ref, seen] = useSeen<HTMLDivElement>();
   return (
-    <div ref={ref} className={`${tileLight} lg:col-span-2`}>
+    <div ref={ref} className={`${tileCard} lg:col-span-2`}>
       <Glow />
       <Head c={c} />
       <div className="mt-5 flex items-end gap-5">
-        {[{ v: 22, l: 'Before', c: 'bg-summit-line' }, { v: 41, l: 'After', c: 'bg-gradient-to-t from-summit-blue to-summit-cyan' }].map((b, i) => (
+        {[{ v: 22, l: 'Before', c: 'bg-white/25' }, { v: 41, l: 'After', c: 'bg-gradient-to-t from-summit-blue to-summit-cyan' }].map((b, i) => (
           <div key={b.l} className="flex flex-1 flex-col items-center">
-            <span className="font-display text-2xl font-extrabold text-summit-ink">{b.v}%</span>
-            <div className="mt-2 flex h-[110px] w-full items-end rounded-xl bg-summit-platinum p-1.5">
+            <span className="font-display text-2xl font-medium text-white">{b.v}%</span>
+            <div className="mt-2 flex h-[110px] w-full items-end rounded-xl border border-white/10 bg-white/[0.04] p-1.5">
               <div className={`w-full rounded-lg ${b.c}`} style={{ height: seen ? `${b.v * 2.4}%` : '6%', transition: reduced() ? 'none' : `height 1.1s cubic-bezier(0.32,0.72,0,1) ${0.2 + i * 0.25}s` }} />
             </div>
-            <span className="mt-1.5 text-[12px] font-semibold text-summit-slate">{b.l}</span>
+            <span className="mt-1.5 text-[12px] font-medium text-[color:var(--on-dark-muted)]">{b.l}</span>
           </div>
         ))}
-        <ArrowRight className="mb-10 hidden text-summit-blue sm:block" aria-hidden="true" />
+        <ArrowRight className="mb-10 hidden text-summit-cyan sm:block" aria-hidden="true" />
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-2">
         {c.metrics.slice(1).map((m) => (
-          <div key={m.label} className="rounded-xl bg-summit-platinum px-3 py-2">
-            <dd className="font-display text-lg font-extrabold text-summit-ink">{m.value}</dd>
-            <dt className="text-[12px] text-summit-slate">{m.label}</dt>
+          <div key={m.label} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2">
+            <dd className="font-display text-lg font-medium text-white">{m.value}</dd>
+            <dt className="text-[12px] text-[color:var(--on-dark-muted)]">{m.label}</dt>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[13.5px] leading-relaxed text-summit-slate">{c.summary}</p>
+      <p className="mt-3 text-[13.5px] leading-relaxed text-[color:var(--on-dark-body)]">{c.summary}</p>
     </div>
   );
 };

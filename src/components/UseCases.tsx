@@ -101,14 +101,15 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
   const ind = INDUSTRIES[active];
 
   return (
-    <Section id="use-cases" tone="platinum" labelledBy="use-cases-heading">
+    <Section id="use-cases" tone="dark" className="!bg-[#101C33] border-t border-white/[0.06]" labelledBy="use-cases-heading">
       <SectionHeader
+        tone="dark"
         align="center"
         eyebrow="Industry Solutions"
         id="use-cases-heading"
         title={
           <>
-            Built for <span className="text-summit-blue">Your Industry</span>
+            Built for <span className="t-dim">Your Industry</span>
           </>
         }
         lede="Ava is trained and customized for your specific industry, language, and workflows."
@@ -131,10 +132,10 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
               aria-selected={on}
               aria-controls="use-case-panel"
               onClick={() => setActive(i)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[15px] transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[15px] transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan ${
                 on
-                  ? 'border-summit-blue bg-summit-blue/10 font-semibold text-summit-blue'
-                  : 'border-summit-line bg-white font-medium text-summit-ink/85 hover:border-summit-blue/50'
+                  ? 'border-summit-cyan/60 bg-summit-cyan/10 font-medium text-summit-cyan'
+                  : 'border-white/10 bg-white/[0.04] font-medium text-[#DDE4F0] hover:border-summit-cyan/50'
               }`}
             >
               <item.Icon size={17} strokeWidth={1.9} aria-hidden={true} />
@@ -152,16 +153,16 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
         className="sv-slide-up mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-6"
       >
         {/* Description */}
-        <div className="rounded-3xl border border-summit-blue/20 bg-summit-blue/[0.04] p-6 sm:p-8">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-summit-blue text-white">
+        <div className="rounded-3xl border border-summit-cyan/20 bg-[#0B1426] p-6 sm:p-8">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">
             <ind.Icon size={24} strokeWidth={1.8} aria-hidden={true} />
           </span>
-          <p className="mt-4 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">{ind.tag}</p>
-          <h3 className="mt-2 font-display text-[22px] font-bold tracking-tight text-summit-ink">{ind.name}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-summit-ink/85">{ind.description}</p>
+          <p className="mt-4 font-display text-[12px] font-medium uppercase tracking-[0.16em] text-summit-cyan">{ind.tag}</p>
+          <h3 className="t-h3 mt-2 text-white">{ind.name}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{ind.description}</p>
           <ul className="mt-5 flex flex-col gap-2">
             {ind.metrics.map((m) => (
-              <li key={m} className="rounded-lg border border-summit-blue/20 bg-white px-3.5 py-2 text-[15px] font-semibold tabular-nums text-summit-ink">
+              <li key={m} className="rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[15px] font-medium tabular-nums text-white">
                 {m}
               </li>
             ))}
@@ -169,17 +170,17 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
         </div>
 
         {/* Benefits */}
-        <div className="rounded-3xl border border-summit-line bg-white p-6 shadow-[0_8px_28px_rgba(11,20,38,0.06)] sm:p-8">
-          <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-slate">Key Benefits</p>
+        <div className="rounded-3xl border border-white/[0.08] bg-[#0B1426] p-6 sm:p-8">
+          <p className="font-display text-[12px] font-medium uppercase tracking-[0.16em] text-[color:var(--on-dark-muted)]">Key Benefits</p>
           <ol className="mt-5 flex flex-col gap-6">
             {ind.benefits.map((b, i) => (
               <li key={b.title} className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-summit-blue/20 bg-summit-blue/10 font-display text-[13px] font-extrabold tabular-nums text-summit-blue">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] border border-summit-cyan/20 bg-summit-cyan/10 font-display text-[13px] font-medium tabular-nums text-summit-cyan">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h4 className="font-display text-[15px] font-bold text-summit-ink">{b.title}</h4>
-                  <p className="mt-1 text-[15px] leading-relaxed text-summit-slate">{b.desc}</p>
+                  <h4 className="font-display text-[15px] font-medium text-white">{b.title}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{b.desc}</p>
                 </div>
               </li>
             ))}
@@ -187,18 +188,18 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
         </div>
 
         {/* Testimonial */}
-        <figure className="flex flex-col justify-between rounded-3xl border border-summit-line bg-white p-6 shadow-[0_8px_28px_rgba(11,20,38,0.06)] sm:p-8 md:col-span-2 lg:col-span-1">
+        <figure className="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#0B1426] p-6 sm:p-8 md:col-span-2 lg:col-span-1">
           <blockquote>
-            <span aria-hidden="true" className="block font-serif text-[56px] leading-[0.7] text-summit-blue/40">&ldquo;</span>
-            <p className="mt-4 text-[17px] italic leading-relaxed text-summit-ink">{ind.testimonial.quote}</p>
+            <span aria-hidden="true" className="block font-serif text-[56px] leading-[0.7] text-summit-cyan/40">&ldquo;</span>
+            <p className="mt-4 text-[17px] italic leading-relaxed text-[#DDE4F0]">{ind.testimonial.quote}</p>
           </blockquote>
-          <figcaption className="mt-6 flex items-center gap-3 border-t border-summit-line pt-5">
+          <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
             <span aria-hidden="true" className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-summit-blue to-summit-indigo font-display text-base font-bold text-white">
               {ind.testimonial.author[0]}
             </span>
             <span className="min-w-0">
-              <span className="block font-display text-[15px] font-bold text-summit-ink">{ind.testimonial.author}</span>
-              <span className="block text-[13px] text-summit-slate">{ind.testimonial.company}</span>
+              <span className="block font-display text-[15px] font-medium text-white">{ind.testimonial.author}</span>
+              <span className="block text-[13px] text-[color:var(--on-dark-muted)]">{ind.testimonial.company}</span>
             </span>
             <span className="ml-auto flex gap-0.5 text-[#F59E0B]" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((s) => (
@@ -209,7 +210,7 @@ const UseCases: React.FC<CtaProps> = ({ cta = true }) => {
         </figure>
       </div>
 
-      {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
+      {cta && <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />}
     </Section>
   );
 };

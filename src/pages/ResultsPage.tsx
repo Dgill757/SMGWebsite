@@ -38,11 +38,12 @@ const ResultsPage: React.FC = () => {
 
         <ResultsNav items={NAV} />
 
-        <Section tone="white" id="track-record" labelledBy="by-numbers-heading">
+        <Section tone="dark" id="track-record" labelledBy="by-numbers-heading" className="border-t border-white/[0.06]">
           {/* Old anchors from before the numbers were merged into one set. */}
           <span id="results-at-a-glance" className="absolute -top-28" aria-hidden="true" />
           <span id="cumulative-track-record" className="absolute -top-28" aria-hidden="true" />
           <SectionHeader
+            tone="dark"
             eyebrow="4 years of documented results"
             id="by-numbers-heading"
             title="By the numbers."
@@ -53,47 +54,47 @@ const ResultsPage: React.FC = () => {
           </div>
           <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {SECONDARY_FACTS.map((f) => (
-              <div key={f.label} className="flex flex-col rounded-2xl border border-summit-line bg-summit-platinum px-4 py-4 text-center">
-                <dt className="order-2 mt-2 text-[13px] leading-snug text-summit-slate">{f.label}</dt>
-                <dd className="font-display text-[24px] font-extrabold leading-none tabular-nums text-summit-blue sm:text-[28px]">{f.value}</dd>
+              <div key={f.label} className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#101C33] px-4 py-4 text-center">
+                <dt className="order-2 mt-2 text-[13px] leading-snug text-[color:var(--on-dark-muted)]">{f.label}</dt>
+                <dd className="font-display text-[24px] font-medium leading-none tabular-nums text-white sm:text-[28px]">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-5 max-w-[760px] text-[13px] leading-relaxed text-summit-slate">
+          <p className="mt-5 max-w-[760px] text-[13px] leading-relaxed text-[color:var(--on-dark-muted)]">
             Revenue figures based on client-reported close rates and average job values across live deployments since 2022.
           </p>
         </Section>
 
-        <Section tone="platinum" id="case-studies" labelledBy="teo-heading">
-          <SectionHeader eyebrow="Featured case study" id="teo-heading" title="Teo Roofing: 582 appointments in 12 months." />
+        <Section tone="dark" id="case-studies" labelledBy="teo-heading" className="!bg-[#070D1A] border-t border-white/[0.06]">
+          <SectionHeader tone="dark" eyebrow="Featured case study" id="teo-heading" title="Teo Roofing: 582 appointments in 12 months." />
           <div className="mt-8">
             <TeoBento />
           </div>
           {teo?.quote && (
-            <figure className="mt-6 rounded-2xl border border-summit-line bg-white p-6 sm:p-8">
-              <blockquote className="font-display text-[19px] font-semibold leading-snug text-summit-ink sm:text-[22px]">&ldquo;{teo.quote}&rdquo;</blockquote>
-              <figcaption className="mt-3 text-sm text-summit-slate">{teo.quoteBy}</figcaption>
+            <figure className="mt-6 rounded-2xl border border-white/[0.08] bg-[#101C33] p-6 sm:p-8">
+              <blockquote className="t-h3 text-white">&ldquo;{teo.quote}&rdquo;</blockquote>
+              <figcaption className="mt-3 text-sm text-[color:var(--on-dark-muted)]">{teo.quoteBy}</figcaption>
             </figure>
           )}
-          <p className="mt-6 max-w-[760px] text-[15px] leading-relaxed text-summit-ink sm:text-base">
-            <strong>Teo Roofing</strong>, 582 appointments booked in 12 months via Ava. At a 55% close rate averaging $13,100 a job, that is{' '}
-            <strong className="text-summit-blue">$4,190,400+ in recovered revenue</strong> from one AI receptionist, now replicated across 42+ companies.
+          <p className="mt-6 max-w-[760px] text-[15px] leading-relaxed text-[color:var(--on-dark-body)] sm:text-base">
+            <strong className="font-medium text-[#DDE4F0]">Teo Roofing</strong>, 582 appointments booked in 12 months via Ava. At a 55% close rate averaging $13,100 a job, that is{' '}
+            <strong className="font-medium text-summit-cyan">$4,190,400+ in recovered revenue</strong> from one AI receptionist, now replicated across 42+ companies.
           </p>
         </Section>
 
-        <Section tone="white" id="more-case-studies" labelledBy="more-cases-heading">
-          <SectionHeader eyebrow="More case studies" id="more-cases-heading" title="Same system, different jobs to do." />
+        <Section tone="dark" id="more-case-studies" labelledBy="more-cases-heading" className="border-t border-white/[0.06]">
+          <SectionHeader tone="dark" eyebrow="More case studies" id="more-cases-heading" title="Same system, different jobs to do." />
           <div className="mt-8">
             <OtherCaseTiles />
           </div>
         </Section>
 
-        <Section tone="platinum" id="owner-testimonials" labelledBy="owners-heading">
-          <SectionHeader eyebrow="Testimonials" id="owners-heading" title="What owners say." />
+        <Section tone="dark" id="owner-testimonials" labelledBy="owners-heading" className="!bg-[#070D1A] border-t border-white/[0.06]">
+          <SectionHeader tone="dark" eyebrow="Testimonials" id="owners-heading" title="What owners say." />
           <div className="mt-2">
             <Testimonials />
           </div>
-          <div className="mt-12 border-t border-summit-line pt-12 lg:mt-14 lg:pt-14">
+          <div className="mt-12 border-t border-white/10 pt-12 lg:mt-14 lg:pt-14">
             <RoofingTestimonials embedded />
           </div>
         </Section>

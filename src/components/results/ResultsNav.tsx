@@ -81,7 +81,7 @@ export const ResultsNav: React.FC<{ items: ResultsNavItem[] }> = ({ items }) => 
     <nav
       ref={navRef}
       aria-label="On this page"
-      className="sticky top-[68px] z-30 h-[52px] border-b border-summit-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85"
+      className="sticky top-[68px] z-30 h-[52px] border-b border-white/[0.08] bg-[#0B1426]"
     >
       <div className="mx-auto h-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <div
@@ -96,10 +96,10 @@ export const ResultsNav: React.FC<{ items: ResultsNavItem[] }> = ({ items }) => 
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
                 aria-current={on ? 'true' : undefined}
-                className={`inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 font-display text-[13.5px] font-medium transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+                className={`inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 font-display text-[13.5px] font-medium transition-[background-color,border-color,color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-cyan ${
                   on
-                    ? 'border-summit-ink bg-summit-ink text-white'
-                    : 'border-summit-line bg-white text-summit-ink hover:border-summit-blue hover:text-summit-blue'
+                    ? 'border-white bg-white text-[#0B1426]'
+                    : 'border-white/[0.12] bg-transparent text-[color:var(--on-dark-body)] hover:border-summit-cyan/50 hover:text-white'
                 }`}
               >
                 {item.label}

@@ -16,14 +16,15 @@ interface CtaProps {
 }
 
 const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
-  <Section id="demo-calls" tone="white" labelledBy="demo-calls-heading">
+  <Section id="demo-calls" tone="dark" labelledBy="demo-calls-heading" className="!bg-[#101C33] border-t border-white/[0.06]">
     <SectionHeader
+      tone="dark"
       align="center"
       eyebrow="Real Demos"
       id="demo-calls-heading"
       title={
         <>
-          Summit Voice AI <span className="text-summit-blue">Demo Calls</span>
+          Summit Voice AI <span className="t-dim">Demo Calls</span>
         </>
       }
       lede="Hear Ava in real conversations, handling calls, qualifying leads, and booking appointments across industries."
@@ -37,7 +38,7 @@ const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
       {VIDEOS.map((v) => (
         <li
           key={v.title}
-          className="group overflow-hidden rounded-3xl border border-summit-line bg-white shadow-[0_8px_28px_rgba(11,20,38,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_16px_40px_rgba(0,102,255,0.14)]"
+          className="group overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0B1426] transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-summit-cyan/35"
         >
           <div className="relative aspect-video bg-summit-midnight">
             <video
@@ -51,12 +52,12 @@ const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
-          <div className="flex items-center justify-between gap-4 border-t border-summit-line bg-summit-platinum px-5 py-4 sm:px-6">
+          <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-white/[0.04] px-5 py-4 sm:px-6">
             <div className="min-w-0">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">{v.tag}</p>
-              <h3 className="mt-1 font-display text-[17px] font-bold tracking-tight text-summit-ink">{v.title}</h3>
+              <p className="t-eyebrow text-summit-cyan">{v.tag}</p>
+              <h3 className="t-h3 mt-1.5 text-white">{v.title}</h3>
             </div>
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-summit-blue/10 text-summit-blue">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">
               <Play size={15} fill="currentColor" strokeWidth={0} />
             </span>
           </div>
@@ -64,7 +65,7 @@ const DemoCallsSection: React.FC<CtaProps> = ({ cta = true }) => (
       ))}
     </ul>
 
-    {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
+    {cta && <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />}
   </Section>
 );
 

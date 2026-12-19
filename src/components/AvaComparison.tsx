@@ -32,47 +32,48 @@ export function AvaComparison({ embedded = false }: Props) {
   const body = (
     <>
       <SectionHeader
+        tone="dark"
         align="center"
         eyebrow="The Difference Is Immediate"
         id="ava-comparison-heading"
         title={
           <>
-            Your Roofing Business, <span className="text-summit-blue">Before and After Ava</span>
+            Your Roofing Business, <span className="t-dim">Before and After Ava</span>
           </>
         }
         lede="Teo Roofing booked 582 appointments in 12 months - that's $4.1M+ in revenue they would have left on the table. Now replicated across 42+ companies."
       />
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-12 lg:gap-6">
-        <div className="rounded-3xl border border-red-200 bg-red-50/60 p-6 sm:p-8">
-          <h3 className="flex items-center gap-2.5 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-red-600">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-red-500" />
+        <div className="rounded-3xl border border-[#FF6B6B]/25 bg-[#FF6B6B]/[0.06] p-6 sm:p-8">
+          <h3 className="t-eyebrow gap-2.5 text-[#FF9C9C] before:hidden">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#FF6B6B]" />
             Without Ava
           </h3>
           <ul className="mt-5 flex flex-col gap-3">
             {before.map(({ Icon, text }) => (
-              <li key={text} className="flex items-start gap-3.5 rounded-xl bg-white/70 px-4 py-3">
-                <span className="mt-0.5 shrink-0 text-red-500">
+              <li key={text} className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                <span className="mt-0.5 shrink-0 text-[#FF9C9C]">
                   <Icon size={18} strokeWidth={1.9} aria-hidden={true} />
                 </span>
-                <span className="text-[15px] leading-relaxed text-summit-ink/85">{text}</span>
+                <span className="text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{text}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-3xl border border-summit-blue/35 bg-summit-blue/[0.05] p-6 shadow-[0_8px_28px_rgba(0,102,255,0.1)] sm:p-8">
-          <h3 className="flex items-center gap-2.5 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-summit-blue">
-            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-summit-blue" />
+        <div className="rounded-3xl border border-summit-cyan/25 bg-summit-cyan/[0.06] p-6 sm:p-8">
+          <h3 className="t-eyebrow gap-2.5 text-summit-cyan before:hidden">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-summit-cyan" />
             With Ava
           </h3>
           <ul className="mt-5 flex flex-col gap-3">
             {after.map(({ Icon, text }) => (
-              <li key={text} className="flex items-start gap-3.5 rounded-xl bg-white/80 px-4 py-3">
-                <span className="mt-0.5 shrink-0 text-summit-blue">
+              <li key={text} className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                <span className="mt-0.5 shrink-0 text-summit-cyan">
                   <Icon size={18} strokeWidth={1.9} aria-hidden={true} />
                 </span>
-                <span className="text-[15px] leading-relaxed text-summit-ink">{text}</span>
+                <span className="text-[15px] leading-relaxed text-[#DDE4F0]">{text}</span>
               </li>
             ))}
           </ul>
@@ -89,9 +90,9 @@ export function AvaComparison({ embedded = false }: Props) {
     );
   }
   return (
-    <Section id="ava-comparison" tone="white" labelledBy="ava-comparison-heading">
+    <Section id="ava-comparison" tone="dark" labelledBy="ava-comparison-heading">
       {body}
-      <CTARow className="mt-10 flex justify-center lg:mt-12" />
+      <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />
     </Section>
   );
 }

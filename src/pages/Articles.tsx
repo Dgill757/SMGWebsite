@@ -41,7 +41,7 @@ const Articles: React.FC = () => {
           lede="Missed calls, follow-up and leads that go cold. Short, practical, written for roofing and home service owners."
         />
 
-        <Section tone="platinum" labelledBy="articles-heading">
+        <Section tone="dark" labelledBy="articles-heading" className="!bg-[#070D1A] border-t border-white/[0.06]">
           <h2 id="articles-heading" className="sr-only">
             All articles
           </h2>
@@ -49,28 +49,28 @@ const Articles: React.FC = () => {
           {featured && category === ALL && (
             <Link
               to={`/articles/${featured.slug}`}
-              className="group relative mb-10 block overflow-hidden rounded-3xl bg-summit-midnight p-6 text-white shadow-[0_24px_60px_rgba(11,20,38,0.22)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-blue sm:p-10 lg:p-12"
+              className="group relative mb-10 block overflow-hidden rounded-3xl border border-white/[0.08] border-t-summit-cyan/60 bg-[#101C33] p-6 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_-28px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-summit-cyan sm:p-10 lg:p-12"
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_100%_0%,rgba(0,102,255,0.35),transparent_70%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_100%_0%,rgba(0,102,255,0.22),transparent_70%)]"
               />
               <div className="relative max-w-[760px]">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="rounded-full bg-summit-cyan px-3 py-1 font-display text-[11.5px] font-bold uppercase tracking-[0.12em] text-summit-midnight">
+                  <span className="rounded-full bg-summit-cyan px-3 py-1 font-display text-[11.5px] font-semibold uppercase tracking-[0.12em] text-summit-midnight">
                     Latest
                   </span>
-                  <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-summit-cyan">{categoryFor(featured)}</span>
+                  <span className="t-eyebrow text-summit-cyan">{categoryFor(featured)}</span>
                 </div>
-                <h3 className="mt-4 font-display text-[26px] font-extrabold leading-[1.12] tracking-tight sm:text-[34px] lg:text-[40px]">
+                <h3 className="t-h2 mt-4 !max-w-none text-white">
                   {featured.title}
                 </h3>
-                <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-white/80">{featured.excerpt}</p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-white/70">
+                <p className="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-[color:var(--on-dark-body)]">{featured.excerpt}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-[color:var(--on-dark-muted)]">
                   <span className="tabular-nums">
                     {formatArticleDate(featured.published_at)} &middot; {readingTime(featured)} min read
                   </span>
-                  <span className="inline-flex items-center gap-2 font-display font-bold text-white">
+                  <span className="inline-flex items-center gap-2 font-display font-medium text-summit-cyan">
                     Read the article
                     <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
@@ -89,13 +89,13 @@ const Articles: React.FC = () => {
                     type="button"
                     onClick={() => setCategory(c.name)}
                     aria-pressed={active}
-                    className={`min-h-[44px] shrink-0 rounded-full border px-4 font-display text-[14px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-summit-blue ${
+                    className={`min-h-[44px] shrink-0 rounded-full border px-4 font-display text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                       active
-                        ? 'border-summit-blue bg-summit-blue text-white'
-                        : 'border-summit-line bg-white text-summit-ink hover:border-summit-blue hover:text-summit-blue'
+                        ? 'border-white bg-white text-[#0B1426]'
+                        : 'border-white/10 bg-white/[0.04] text-[color:var(--on-dark-body)] hover:border-summit-cyan/40 hover:text-white'
                     }`}
                   >
-                    {c.name} <span className={active ? 'text-white' : 'text-summit-slate'}>{c.count}</span>
+                    {c.name} <span className={active ? 'text-[#0B1426]' : 'text-[color:var(--on-dark-muted)]'}>{c.count}</span>
                   </button>
                 );
               })}
@@ -103,12 +103,12 @@ const Articles: React.FC = () => {
           </div>
 
           {visible.length === 0 ? (
-            <p className="rounded-2xl border border-summit-line bg-white p-6 text-summit-slate">No articles in this category yet.</p>
+            <p className="rounded-2xl border border-white/[0.08] bg-[#101C33] p-6 text-[color:var(--on-dark-body)]">No articles in this category yet.</p>
           ) : (
             <ul className="grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((a) => (
                 <li key={a.slug} className="min-w-0">
-                  <ArticleCard article={a} />
+                  <ArticleCard article={a} tone="dark" />
                 </li>
               ))}
             </ul>

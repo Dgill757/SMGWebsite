@@ -35,12 +35,12 @@ const FEATURES: { Icon: IconType; title: string; desc: string }[] = [
 const StatCell: React.FC<{ stat: (typeof STATS)[number] }> = ({ stat }) => {
   const [ref, seen] = useSeen<HTMLDivElement>(0.4);
   return (
-    <div ref={ref} className="bg-white px-5 py-7 text-center sm:px-6 sm:py-9">
-      <p className="font-display text-[32px] font-extrabold leading-none tracking-tight text-summit-blue sm:text-[40px] lg:text-[44px]">
+    <div ref={ref} className="bg-[#101C33] px-5 py-7 text-center sm:px-6 sm:py-9">
+      <p className="font-display text-[32px] font-medium leading-none tracking-tight text-white sm:text-[40px] lg:text-[44px]">
         <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} seen={seen} />
       </p>
-      <p className="mt-3 font-display text-[15px] font-bold text-summit-ink">{stat.label}</p>
-      <p className="mx-auto mt-1 max-w-[220px] text-[13px] leading-snug text-summit-slate">{stat.sub}</p>
+      <p className="mt-3 font-display text-[15px] font-medium text-[#DDE4F0]">{stat.label}</p>
+      <p className="mx-auto mt-1 max-w-[220px] text-[13px] leading-snug text-[color:var(--on-dark-muted)]">{stat.sub}</p>
     </div>
   );
 };
@@ -55,30 +55,31 @@ interface CtaProps {
 const PRIMARY = new Set(['24/7 Availability', 'Perfect Call Handling', 'Lead Qualification', 'Seamless Scheduling', 'Database Reactivation', 'CRM + ROI Reporting']);
 
 const FeatureCard: React.FC<(typeof FEATURES)[number]> = ({ Icon, title, desc }) => (
-  <li className="group rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_12px_32px_rgba(0,102,255,0.12)]">
-    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-summit-blue/10 text-summit-blue">
+  <li className="group rounded-2xl border border-white/[0.08] bg-[#101C33] p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-summit-cyan/35">
+    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">
       <Icon size={22} strokeWidth={1.8} aria-hidden={true} />
     </span>
-    <h3 className="mt-4 font-display text-[17px] font-bold leading-snug tracking-tight text-summit-ink">{title}</h3>
-    <p className="mt-2 text-[15px] leading-relaxed text-summit-slate">{desc}</p>
+    <h3 className="t-h3 mt-4 text-white">{title}</h3>
+    <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{desc}</p>
   </li>
 );
 
 const RevenueSection: React.FC<CtaProps> = ({ cta = true, compact = false }) => (
-  <Section id="features" tone="white" labelledBy="features-heading">
+  <Section id="features" tone="dark" className="border-t border-white/[0.06]" labelledBy="features-heading">
     <SectionHeader
+      tone="dark"
       align="center"
       eyebrow="Why Summit Voice AI"
       id="features-heading"
       title={
         <>
-          What Ava Does For Each Client, <span className="text-summit-blue">Every Day</span>
+          What Ava Does For Each Client, <span className="t-dim">Every Day</span>
         </>
       }
       lede="These are per-client daily averages across our 42+ active deployments. Not totals - what each individual company experiences."
     />
 
-    <div className="mt-10 overflow-hidden rounded-3xl border border-summit-line bg-summit-line shadow-[0_8px_28px_rgba(11,20,38,0.06)] lg:mt-12">
+    <div className="mt-10 overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] lg:mt-12">
       <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
         {STATS.map((s) => (
           <StatCell key={s.label} stat={s} />
@@ -93,8 +94,8 @@ const RevenueSection: React.FC<CtaProps> = ({ cta = true, compact = false }) => 
     </ul>
 
     {compact && (
-      <details className="group mt-6 rounded-2xl border border-summit-line bg-summit-platinum p-5 open:bg-white">
-        <summary className="cursor-pointer py-2.5 font-display text-[16px] font-medium text-summit-ink">More of what is included</summary>
+      <details className="group mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
+        <summary className="cursor-pointer py-2.5 font-display text-[16px] font-medium text-white">More of what is included</summary>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {FEATURES.filter((f) => !PRIMARY.has(f.title)).map((f) => (
             <FeatureCard key={f.title} {...f} />
@@ -103,7 +104,7 @@ const RevenueSection: React.FC<CtaProps> = ({ cta = true, compact = false }) => 
       </details>
     )}
 
-    {cta && <CTARow className="mt-10 flex justify-center lg:mt-12" />}
+    {cta && <CTARow tone="dark" className="mt-10 flex justify-center lg:mt-12" />}
   </Section>
 );
 

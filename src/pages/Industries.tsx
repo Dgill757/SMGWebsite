@@ -108,20 +108,20 @@ const Industries = () => {
           lede="We started with roofing. The same problem shows up in every business that lives on inbound calls: missed calls, slow follow-up and leads that go cold. Pick your trade to see how we would set it up."
         />
 
-        <Section tone="platinum" labelledBy="industries-grid-heading">
-          <SectionHeader eyebrow="Pick your trade" id="industries-grid-heading" title="Start with the one that sounds like you." />
+        <Section tone="dark" labelledBy="industries-grid-heading" className="!bg-[#070D1A] border-t border-white/[0.06]">
+          <SectionHeader tone="dark" eyebrow="Pick your trade" id="industries-grid-heading" title="Start with the one that sounds like you." />
 
           <Link
             to={lead.link}
-            className="group relative mt-8 flex flex-col gap-4 overflow-hidden rounded-3xl bg-summit-midnight p-7 text-white shadow-[0_20px_50px_rgba(11,20,38,0.22)] transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:gap-8 sm:p-9"
+            className="group relative mt-8 flex flex-col gap-4 overflow-hidden rounded-3xl border border-white/[0.08] border-t-summit-cyan/60 bg-[#101C33] p-7 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_48px_-28px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 sm:flex-row sm:items-center sm:gap-8 sm:p-9"
           >
             <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-summit-blue/30 blur-3xl" />
-            <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-summit-blue/20 text-summit-cyan">{lead.icon}</span>
+            <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">{lead.icon}</span>
             <div className="relative">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-summit-cyan">Where we started</p>
-              <h2 className="mt-1 font-display text-[24px] font-extrabold leading-tight tracking-tight sm:text-[28px]">{lead.title}</h2>
-              <p className="mt-2 max-w-[640px] text-[16px] leading-relaxed text-white/75">{lead.description}</p>
-              <span className="mt-4 inline-flex items-center gap-2 font-display text-[15px] font-bold text-summit-cyan">
+              <p className="t-eyebrow text-summit-cyan">Where we started</p>
+              <h2 className="t-h3 mt-2 text-white sm:!text-[26px]">{lead.title}</h2>
+              <p className="mt-2 max-w-[640px] text-[16px] leading-relaxed text-[color:var(--on-dark-body)]">{lead.description}</p>
+              <span className="mt-4 inline-flex items-center gap-2 font-display text-[15px] font-medium text-summit-cyan">
                 See how it works for roofers <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </div>
@@ -132,12 +132,12 @@ const Industries = () => {
               <li key={industry.link}>
                 <Link
                   to={industry.link}
-                  className="group flex h-full flex-col rounded-2xl border border-summit-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-summit-blue/40 hover:shadow-[0_14px_36px_rgba(0,102,255,0.12)]"
+                  className="card-dark group flex h-full flex-col p-6"
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-summit-blue/10 text-summit-blue">{industry.icon}</span>
-                  <h3 className="mt-4 font-display text-[18px] font-bold leading-snug text-summit-ink">{industry.title}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-summit-slate">{industry.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-display text-[14px] font-bold text-summit-blue">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">{industry.icon}</span>
+                  <h3 className="t-h3 mt-4 text-white">{industry.title}</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{industry.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-display text-[14px] font-medium text-summit-cyan">
                     Learn more <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </span>
                 </Link>

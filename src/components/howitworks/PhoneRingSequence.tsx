@@ -47,26 +47,27 @@ const STEPS = [
  * Pure CSS: the ring pulse on step one stops for reduced motion (see motion.css).
  */
 const PhoneRingSequence: React.FC = () => (
-  <Section id="phone-rings" tone="platinum" labelledBy="phone-rings-heading">
+  <Section id="phone-rings" tone="dark" className="!bg-[#070D1A] border-t border-white/[0.06]" labelledBy="phone-rings-heading">
     <SectionHeader
+      tone="dark"
       eyebrow="One call, start to finish"
       id="phone-rings-heading"
-      title="What happens when my phone rings?"
+      title="What happens |when my phone rings?"
       lede="Voice AI is the part of the system your callers hear. It is built to sound like a good office manager, not a menu. Here is a single call, step by step."
     />
     <ol className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-5">
       {STEPS.map(({ icon: Icon, when, title, body }, i) => (
-        <li key={when} className="relative flex flex-col rounded-2xl border border-summit-line bg-white p-6 shadow-[0_1px_2px_rgba(11,20,38,0.04)]">
+        <li key={when} className="relative flex flex-col rounded-2xl border border-white/[0.08] bg-[#101C33] p-6">
           <div className="flex items-center justify-between">
-            <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-summit-blue/10 text-summit-blue">
-              {i === 0 && <span aria-hidden="true" className="sv-ring absolute inset-0 rounded-xl border-2 border-summit-blue/40" />}
+            <span className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-summit-cyan/20 bg-summit-cyan/10 text-summit-cyan">
+              {i === 0 && <span aria-hidden="true" className="sv-ring absolute inset-0 rounded-xl border-2 border-summit-cyan/40" />}
               <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
             </span>
-            <span className="font-display text-[12px] font-bold uppercase tracking-[0.14em] tabular-nums text-summit-slate">Step {i + 1}</span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.14em] tabular-nums text-[color:var(--on-dark-muted)]">Step {i + 1}</span>
           </div>
-          <p className="mt-4 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-summit-blue">{when}</p>
-          <h3 className="mt-1 font-display text-[19px] font-bold leading-snug tracking-tight text-summit-ink">{title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-summit-slate">{body}</p>
+          <p className="mt-4 font-display text-[13px] font-medium uppercase tracking-[0.12em] text-summit-cyan">{when}</p>
+          <h3 className="t-h3 mt-1 text-white">{title}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">{body}</p>
         </li>
       ))}
     </ol>
