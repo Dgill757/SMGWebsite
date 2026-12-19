@@ -24,7 +24,7 @@ interface HeadProps {
 
 const Head: React.FC<HeadProps> = ({ eyebrow, title, lede, id, light = false, align = 'center' }) => (
   <header className={align === 'center' ? 'mx-auto max-w-[760px] text-center' : 'max-w-[560px]'}>
-    <p className={`t-eyebrow ${light ? 'text-[#1539E8]' : 'text-summit-cyan'}`}>{eyebrow}</p>
+    <p className={`t-eyebrow ${light ? 'text-[#1539E8]' : 'text-[color:var(--on-dark-muted)]'}`}>{eyebrow}</p>
     <h2
       id={id}
       className={`t-h2 mt-3 !max-w-none ${align === 'center' ? 'mx-auto' : ''} ${light ? 'text-summit-ink' : 'text-white'}`}
@@ -49,7 +49,7 @@ export const DarkStats: React.FC<{ stats: StatItem[]; industryName: string; keyw
     <Head
       id="ind-stats-h"
       eyebrow="By the numbers"
-      title="Industry Stats & Proof"
+      title={<>Industry stats <span className="t-dim">and proof</span></>}
       lede={
         <>
           See why businesses choose <span className="font-semibold text-white">Summit Voice AI</span> for their {industryName.toLowerCase()} voice assistant solution
@@ -91,7 +91,7 @@ export const DarkProblems: React.FC<{ problems: Problem[]; industryName: string 
           id="ind-problems-h"
           align="left"
           eyebrow="The problem"
-          title={<>Challenges Facing {industryName} Today</>}
+          title={<>Challenges facing {industryName.toLowerCase()} <span className="t-dim">today</span></>}
           lede="These industry challenges cost businesses thousands in lost revenue and opportunities each year"
         />
       </div>
@@ -124,66 +124,65 @@ export const DarkProblems: React.FC<{ problems: Problem[]; industryName: string 
   </Band>
 );
 
-/* ------------------------------------------------------------------ solution (the one light band) */
+/* ------------------------------------------------------------------ solution */
 
 interface Comparison { feature: string; traditional: boolean; voiceAI: boolean }
 
 export const LightSolution: React.FC<{ benefits: string[]; comparisons: Comparison[] }> = ({ benefits, comparisons }) => (
-  <Band tone="platinum" labelledBy="ind-solution-h">
+  <Band tone="midnight" labelledBy="ind-solution-h">
     <Head
-      light
       id="ind-solution-h"
       eyebrow="The fix"
       title={
         <>
-          The <span className="text-[#1539E8]">Summit Voice AI</span> Solution
+          The Summit Voice AI <span className="t-dim">solution</span>
         </>
       }
       lede="Transform your business with AI voice technology designed specifically for your industry"
     />
 
     <div className="mt-[var(--header-gap)] grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <div className="card-light p-6 sm:p-8">
-        <h3 className="t-h3 text-summit-ink">Key Benefits</h3>
+      <div className="card-dark p-6 hover:!translate-y-0 sm:p-8">
+        <h3 className="t-h3 text-white">Key benefits</h3>
         <ul className="mt-6 space-y-4">
           {benefits.map((benefit, index) => (
             <li key={index} className="flex items-start gap-3">
-              <span className="mt-1 text-[#1539E8]">
+              <span className="mt-1 text-summit-cyan">
                 <CheckCircle className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="t-body text-summit-ink">{benefit}</p>
+              <p className="t-body text-[#C2CCDD]">{benefit}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="card-light p-6 sm:p-8">
-        <h3 className="t-h3 text-summit-ink">Feature Comparison</h3>
+      <div className="card-dark p-6 hover:!translate-y-0 sm:p-8">
+        <h3 className="t-h3 text-white">Feature comparison</h3>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b-2 border-summit-ink/10 text-[13px] font-semibold uppercase tracking-[0.06em] text-summit-slate">
+              <tr className="border-b border-white/15 text-[12.5px] font-medium uppercase tracking-[0.06em] text-[#8A97AD]">
                 <th scope="col" className="pb-3 pr-2">Feature</th>
                 <th scope="col" className="px-3 pb-3 text-center">Traditional Approach</th>
-                <th scope="col" className="px-3 pb-3 text-center text-[#1539E8]">Summit Voice AI</th>
+                <th scope="col" className="px-3 pb-3 text-center text-summit-cyan">Summit Voice AI</th>
               </tr>
             </thead>
             <tbody>
               {comparisons.map((item, index) => (
-                <tr key={index} className="border-b border-summit-line">
-                  <td className="py-3.5 pr-2 text-[15px] font-medium text-summit-ink">{item.feature}</td>
+                <tr key={index} className="border-b border-white/[0.07]">
+                  <td className="py-3.5 pr-2 text-[15px] font-medium text-[#DDE4F0]">{item.feature}</td>
                   <td className="px-3 py-3.5 text-center">
                     {item.traditional ? (
-                      <CheckCircle className="inline h-5 w-5 text-green-600" aria-label="Yes" />
+                      <CheckCircle className="inline h-5 w-5 text-[#8A97AD]" aria-label="Yes" />
                     ) : (
-                      <XCircle className="inline h-5 w-5 text-red-500" aria-label="No" />
+                      <XCircle className="inline h-5 w-5 text-[#5E6B82]" aria-label="No" />
                     )}
                   </td>
-                  <td className="bg-[#1539E8]/[0.05] px-3 py-3.5 text-center">
+                  <td className="bg-summit-cyan/[0.06] px-3 py-3.5 text-center">
                     {item.voiceAI ? (
-                      <CheckCircle className="inline h-5 w-5 text-[#1539E8]" aria-label="Yes" />
+                      <CheckCircle className="inline h-5 w-5 text-summit-cyan" aria-label="Yes" />
                     ) : (
-                      <XCircle className="inline h-5 w-5 text-summit-slate" aria-label="No" />
+                      <XCircle className="inline h-5 w-5 text-[#5E6B82]" aria-label="No" />
                     )}
                   </td>
                 </tr>
@@ -194,9 +193,9 @@ export const LightSolution: React.FC<{ benefits: string[]; comparisons: Comparis
       </div>
     </div>
 
-    <div className="relative mx-auto mt-6 max-w-3xl overflow-hidden rounded-2xl bg-summit-midnight p-8 text-center shadow-[0_20px_50px_rgba(11,20,38,0.18)] sm:mt-8">
+    <div className="relative mx-auto mt-6 max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#0B1426] p-8 text-center sm:mt-8">
       <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-summit-cyan/70 to-transparent" aria-hidden="true" />
-      <h3 className="mb-2 text-xl font-semibold text-white">Do the math on your own phones</h3>
+      <h3 className="t-h3 mb-2 text-white">Do the math on your own phones</h3>
       <p className="mb-5 text-white/70">Move three sliders and see what your missed calls could be worth. It is arithmetic, not a promise.</p>
       <a href="/calculator" className="btn-1">Open the calculator</a>
     </div>
@@ -346,7 +345,7 @@ export const DarkUseCases: React.FC<{ useCases: UseCase[] }> = ({ useCases }) =>
     <Head
       id="ind-usecases-h"
       eyebrow="In action"
-      title="Real-World Use Cases"
+      title="Real-world use cases"
       lede="See how our AI voice assistant handles real scenarios in your industry"
     />
     <div className="mt-[var(--header-gap)] space-y-14 lg:space-y-16">
@@ -382,7 +381,7 @@ interface TestimonialProps {
 
 export const DarkTestimonial: React.FC<TestimonialProps> = ({ name, role, companyName, quote, image, metrics }) => (
   <Band tone="navy" fx="radar" fxIntensity="low" labelledBy="ind-success-h">
-    <Head id="ind-success-h" eyebrow="Proof" title="Success Story" />
+    <Head id="ind-success-h" eyebrow="Proof" title="Success story" />
     <div className="card-dark mx-auto mt-[var(--header-gap)] max-w-5xl overflow-hidden !transform-none">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="relative min-h-[300px] lg:min-h-[400px]" style={{ background: 'linear-gradient(135deg, #0066FF, #1539E8)' }}>
@@ -442,7 +441,7 @@ interface CaseStudyData {
 
 export const DarkCaseStudy: React.FC<{ caseStudy: CaseStudyData }> = ({ caseStudy }) => (
   <Band tone="navy" fx="radar" fxMirror fxIntensity="low" labelledBy="ind-case-h">
-    <Head id="ind-case-h" eyebrow="Proof" title={<>Success Story: {caseStudy.company}</>} lede={caseStudy.summary} />
+    <Head id="ind-case-h" eyebrow="Proof" title={<>Success story: <span className="t-dim">{caseStudy.company}</span></>} lede={caseStudy.summary} />
     <dl className="mx-auto mt-[var(--header-gap)] grid max-w-4xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {caseStudy.metrics.map((m) => (
         <div key={m.label} className="card-dark relative overflow-hidden p-5 text-center">
@@ -468,7 +467,7 @@ export const DarkFAQ: React.FC<{ faqs: { question: string; answer: string }[]; i
     <Head
       id="ind-faq-h"
       eyebrow="Questions"
-      title="Frequently Asked Questions"
+      title="Frequently asked questions"
       lede={<>Common questions about Summit Voice AI for {industryName}</>}
     />
     <div className="mx-auto mt-[var(--header-gap)] max-w-3xl">

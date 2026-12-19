@@ -1971,10 +1971,7 @@ const IndustryPage = () => {
           <div className="mx-auto max-w-5xl">
             <div className="flex flex-col items-center gap-10 lg:flex-row">
               <div className="space-y-6 lg:w-2/3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-summit-cyan/30 bg-summit-cyan/[0.08] px-4 py-2 text-summit-cyan">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-summit-cyan"></span>
-                  <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.1em]">Industry Solution</span>
-                </div>
+                <p className="t-eyebrow text-[color:var(--on-dark-muted)]">Built for {industryName.toLowerCase()}</p>
 
                 <h1 id="industry-hero-heading" className="t-h1 !max-w-[24ch] text-white max-[359px]:!text-[1.625rem]">
                   {titleTail ? (
@@ -2020,7 +2017,7 @@ const IndustryPage = () => {
                 }}
                 className="flex min-h-[44px] items-center gap-2 px-3 text-white/70 transition-colors hover:text-white"
               >
-                Learn More <ChevronDown className="h-4 w-4" />
+                Learn more <ChevronDown className="h-4 w-4" />
               </button>
             </div>
           </div>
