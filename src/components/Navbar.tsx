@@ -106,7 +106,7 @@ const Navbar: React.FC = () => {
           className="flex min-h-[44px] shrink-0 items-center"
           aria-label="Summit Voice AI, a division of Summit Systems. Home"
         >
-          <img src="/assets/summitvoiceai-logo.png" alt="Summit Voice AI" width={174} height={40} className="h-[30px] w-auto sm:h-[36px]" />
+          <img src="/assets/summitvoiceai-logo-522.webp" alt="Summit Voice AI" width={174} height={40} className="h-[30px] w-auto sm:h-[36px]" />
         </Link>
 
         <div className="hidden items-center gap-0.5 lg:flex">

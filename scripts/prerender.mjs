@@ -125,6 +125,26 @@ async function main() {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html, 'utf8');
   }
+  // Unknown URLs. The host serves dist/404.html with a real 404 status, so a mistyped link is no longer a
+  // copy of the home page. It is the same app shell, so the React "page not found" screen takes over.
+  const notFoundBody = renderStaticPage(
+    {
+      h1: 'That page is not here',
+      lead: 'The link may be old or mistyped. Here is where most people were headed.',
+      crumbs: [],
+      html: `<ul><li><a href="/">Home</a></li><li><a href="/calculator">Missed call calculator</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/results">Results</a></li><li><a href="/industries">Industries</a></li><li><a href="/book">Book a 30 minute call</a></li></ul>`,
+    },
+    c,
+  );
+  const notFound = shell
+    .replace(
+      /<!--seo:head-start[\s\S]*?<!--seo:head-end-->/,
+      () => `<!--seo:head-start-->\n    <title>Page not found | Summit Voice AI</title>\n    <meta data-rh="true" name="robots" content="noindex, follow" />\n    <style id="seo-static-css">${STATIC_CSS}</style>\n    <!--seo:head-end-->`,
+    )
+    .replace(/<!--seo:jsonld-start-->[\s\S]*?<!--seo:jsonld-end-->/, () => '<!--seo:jsonld-start--><!--seo:jsonld-end-->')
+    .replace('<div id="root"></div>', () => `<div id="root">${notFoundBody}</div>`);
+  fs.writeFileSync(path.join(dist, '404.html'), notFound, 'utf8');
+
   console.log(`[prerender] wrote ${pages.length} routes to dist/ (${pages.map((p) => p.route.path).slice(0, 3).join(', ')} ...)`);
   if (strict && warnings.length) process.exit(1);
 }

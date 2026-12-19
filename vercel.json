@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/demo",
@@ -22,12 +23,6 @@
       "source": "/review",
       "destination": "https://search.google.com/local/writereview?placeid=ChIJ8RZOwXJJkmUREqvOSU9q4W0",
       "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!assets/|.*\\.[A-Za-z0-9]+$).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [

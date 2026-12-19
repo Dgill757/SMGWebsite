@@ -53,26 +53,79 @@ export function loadIndustries(root, slugs) {
     return out;
   }
   const lines = src.split(/\r?\n/);
+
+  // Entry starts. Most industries are keys of one object (fields indented 4 spaces). Roofing is its
+  // own top-level const (fields indented 2 spaces).
   const starts = [];
   lines.forEach((line, i) => {
-    const m = line.match(/^ {2}'([a-z-]+)': \{\s*$/);
-    if (m && slugs.includes(m[1])) starts.push([m[1], i]);
+    const keyed = line.match(/^ {2}'([a-z-]+)': \{\s*$/);
+    if (keyed && slugs.includes(keyed[1])) starts.push({ slug: keyed[1], from: i, indent: 4 });
+    const own = line.match(/^const ([a-z]+)Industry = \{\s*$/);
+    if (own && slugs.includes(own[1])) starts.push({ slug: own[1], from: i, indent: 2 });
   });
-  starts.forEach(([slug, from], idx) => {
-    const to = idx + 1 < starts.length ? starts[idx + 1][1] : lines.length;
+
+  const str = (l, key) => {
+    const m = l.match(new RegExp(`^\\s*${key}: "((?:[^"\\\\]|\\\\.)*)",?\\s*$`));
+    return m ? stripTags(unescapeJs(m[1])) : null;
+  };
+
+  starts.forEach(({ slug, from, indent }, idx) => {
+    const pad = ' '.repeat(indent);
+    let to = idx + 1 < starts.length ? starts[idx + 1].from : lines.length;
+    // A top-level const ends at its own closing brace.
+    if (indent === 2) {
+      const end = lines.findIndex((l, i) => i > from && /^\};\s*$/.test(l));
+      if (end !== -1) to = Math.min(to, end);
+    }
     const block = lines.slice(from, to);
+
     const field = (key) => {
-      const re = new RegExp(`^ {4}${key}: "((?:[^"\\\\]|\\\\.)*)",?\\s*$`);
       for (const l of block) {
-        const m = l.match(re);
-        if (m) return stripTags(unescapeJs(m[1]));
+        if (!l.startsWith(`${pad}${key}:`)) continue;
+        const v = str(l, key);
+        if (v !== null) return v;
       }
       return '';
     };
+    // The lines of one array field: from "key: [" to the "]" at the same indent.
+    const list = (key) => {
+      const a = block.findIndex((l) => l.startsWith(`${pad}${key}: [`));
+      if (a === -1) return [];
+      const b = block.findIndex((l, i) => i > a && new RegExp(`^${pad}\\],?\\s*$`).test(l));
+      return block.slice(a + 1, b === -1 ? block.length : b);
+    };
+    // Objects in an array, read as records of the named string keys. A record is complete once its first key repeats.
+    const records = (key, keys) => {
+      const rows = [];
+      let cur = null;
+      for (const l of list(key)) {
+        for (const k of keys) {
+          const v = str(l, k);
+          if (v === null) continue;
+          if (k === keys[0]) {
+            if (cur) rows.push(cur);
+            cur = {};
+          }
+          if (cur) cur[k] = v;
+        }
+      }
+      if (cur) rows.push(cur);
+      return rows.filter((r) => keys.every((k) => r[k]));
+    };
+    const strings = (key) =>
+      list(key)
+        .map((l) => l.match(/^\s*"((?:[^"\\]|\\.)*)",?\s*$/))
+        .filter(Boolean)
+        .map((m) => stripTags(unescapeJs(m[1])));
+
     out[slug] = {
       title: field('title'),
       subheading: field('subheading'),
       description: field('description'),
+      problems: records('problems', ['title', 'description']),
+      benefits: strings('benefits'),
+      useCases: records('useCases', ['title', 'description', 'outcome']),
+      faqs: records('faqs', ['question', 'answer']),
     };
   });
   return out;

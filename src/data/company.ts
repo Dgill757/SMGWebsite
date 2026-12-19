@@ -24,6 +24,13 @@ export const COMPANY = {
     line: '12410 Milestone Center Drive, Suite 600, Germantown, MD 20876',
   },
   site: 'https://www.summitvoiceai.com',
+  // The other Summit sites. Leave a value empty until that site is live: an empty value
+  // renders the name as plain text and keeps it out of the schema, llms files and footer links.
+  sites: {
+    systems: 'https://summitprosystems.com',
+    marketing: '', // summitmarketinggroup.co had no website on 2026-12-19
+    estimates: '', // summitestimates.com was a parked page on 2026-12-19
+  },
   effectiveDate: 'December 16, 2026',
 } as const;
 

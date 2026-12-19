@@ -957,6 +957,14 @@ img, iframe, video, embed {
 
 .card-dark { background: #101C33; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 48px -28px rgba(0,0,0,0.7); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s; }
 .card-dark:hover { border-color: rgba(0,217,245,0.35); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* The pointer light. --sx/--sy are set by src/lib/cardSpotlight.ts; without it the light sits top centre. */
+  .card-dark:hover { background-image: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 0px), rgba(0,217,245,0.11), rgba(0,102,255,0.05) 45%, transparent 70%); }
+  /* A single light sweep across the primary button on hover. Transform only, so it stays on the compositor. */
+  .btn-1 { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-1::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+  .btn-1:hover::after { transform: translateX(120%); transition: transform .7s cubic-bezier(.22,1,.36,1); }
+}
 .card-glass { background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 24px 48px -24px rgba(0,0,0,0.6); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
 .card-light { background: #fff; border: 1px solid #DCE3EE; border-radius: 20px; box-shadow: 0 1px 2px rgba(11,20,38,0.04), 0 12px 32px -12px rgba(11,30,74,0.14); transition: border-color .25s; }
 .card-light:hover { border-color: rgba(0,102,255,0.4); }
@@ -1008,3 +1016,37 @@ h1, h2, h3, h4 { font-weight: 500; }
   0% { opacity: 1; transform: scaleX(0); }
   100% { opacity: 1; transform: scaleX(0.9); }
 }
+
+/* 582 appointments dot grid (results/StatTiles.tsx). The height is the old CSS grid's height: 15 rows of round
+   cells in 40 columns with 3px gaps. Container units give it before the canvas draws, so nothing shifts. */
+.dotgrid { container-type: inline-size; }
+.dotgrid > canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 40 / 14.9;
+  height: calc((100cqw - 117px) * 0.375 + 42px);
+}
+
+/* Accordion panels (ui/accordion.tsx): open by growing a grid row, so nothing is measured in JavaScript.
+   Closed panels stay in the page for crawlers but are hidden from keyboard and screen readers. */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.2s ease-out, visibility 0s linear 0.2s;
+}
+.accordion-panel[data-state='open'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.2s ease-out, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel, .accordion-panel[data-state='open'] { transition: none; }
+}
+
+/* A section that sets data-anim-offscreen="true" on itself while it is off screen pauses every animation inside it.
+   The hero uses it so the orbit, the orb and the beacon cost nothing once the visitor has scrolled past. */
+[data-anim-offscreen='true'],
+[data-anim-offscreen='true'] *,
+[data-anim-offscreen='true'] *::before,
+[data-anim-offscreen='true'] *::after { animation-play-state: paused !important; }

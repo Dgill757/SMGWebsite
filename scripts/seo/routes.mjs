@@ -116,6 +116,7 @@ export function buildRoutes(c, industries) {
           areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'State', name: 'Maryland' }],
         },
         c.getBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Who we serve', path: '/industries' }, { name: display, path }]),
+        ...(ind?.faqs?.length ? [c.getFAQSchema(ind.faqs)] : []),
       ],
     });
   }

@@ -18,6 +18,11 @@ const mount = () => {
       </HelmetProvider>
     </React.StrictMode>,
   )
+  // Hover polish is not needed for first paint: load it when the browser is idle.
+  const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+  const later = () => import('./lib/cardSpotlight').then((m) => m.startCardSpotlight()).catch(() => {})
+  if (idle) idle(later, { timeout: 4000 })
+  else window.setTimeout(later, 2500)
 }
 
 // A page that opens directly on an inner route keeps its prerendered HTML on screen until that route's code

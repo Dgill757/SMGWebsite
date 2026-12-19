@@ -88,8 +88,13 @@ const Footer: React.FC = () => {
       <div className="mx-auto max-w-[1200px] px-5 pb-10 pt-14">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.3fr]">
           <div>
-            <img src="/assets/summitvoiceai-logo.png" alt="Summit Voice AI" width={190} height={44} loading="lazy" className="h-10 w-auto" />
-            <p className="mt-3 font-display text-sm font-semibold text-summit-cyan">{COMPANY.divisionLine}</p>
+            <img src="/assets/summitvoiceai-logo-522.webp" alt="Summit Voice AI" width={190} height={44} loading="lazy" className="h-10 w-auto" />
+            <p className="mt-3 font-display text-sm font-medium text-summit-cyan">
+              {COMPANY.brand}, a division of{' '}
+              <a href={COMPANY.sites.systems} className="underline decoration-summit-cyan/40 underline-offset-4 hover:decoration-summit-cyan">
+                {COMPANY.parent}
+              </a>
+            </p>
             <p className="mt-3 max-w-[300px] text-[15px] leading-relaxed text-white/70">
               A voice AI receptionist that answers every call, books the job and follows up, built for roofers and home service companies nationwide. Sister divisions: Summit Marketing Group (SEO and websites) and Summit Estimates (roof estimating).
             </p>
@@ -210,7 +215,13 @@ const Footer: React.FC = () => {
         </nav>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {COMPANY.brand}. {COMPANY.divisionLine}.</p>
+          <p>
+            &copy; {new Date().getFullYear()} {COMPANY.brand}. A division of{' '}
+            <a href={COMPANY.sites.systems} className="underline decoration-white/30 underline-offset-4 hover:text-white">
+              {COMPANY.parent}
+            </a>
+            .
+          </p>
           <p>{COMPANY.address.line}</p>
         </div>
       </div>

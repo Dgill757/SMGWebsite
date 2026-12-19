@@ -64,25 +64,111 @@ const Ring: React.FC<{ pct: number; seen: boolean; dark?: boolean; size?: number
   );
 };
 
-/** One dot per appointment. 582 dots, lit in sequence. */
+/**
+ * One dot per appointment. 582 dots, lit in sequence.
+ * Drawn on a single canvas. As 600 elements with a staggered transition each, the reveal blocked a mid-range phone for
+ * over a second (measured 2026-12-19); the canvas draws the same grid, the same timing and the same colours in one node.
+ * Geometry matches the old CSS grid exactly: 40 columns, 3px gaps, round cells.
+ */
+const DOT_COLS = 40;
+const DOT_TOTAL = 600;
+const DOT_GAP = 3;
+const DOT_STAGGER = 2.2;   // ms between dots
+const DOT_MAX_DELAY = 1300; // ms
+const DOT_DUR = 400;        // ms per dot
 const DotGrid: React.FC<{ count: number; seen: boolean }> = ({ count, seen }) => {
-  const total = 600;
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const still = reduced();
+    let raf = 0;
+    let start = 0;
+    let animating = false;
+
+    /** elapsed < 0 draws the resting state before the reveal; Infinity draws the finished grid. */
+    const draw = (elapsed: number) => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const pw = Math.round(w * dpr);
+      const ph = Math.round(h * dpr);
+      if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const cell = (w - DOT_GAP * (DOT_COLS - 1)) / DOT_COLS;
+      const pitch = cell + DOT_GAP;
+      const r = cell / 2;
+      const dot = (i: number, radius: number) => {
+        const x = (i % DOT_COLS) * pitch + r;
+        const y = Math.floor(i / DOT_COLS) * pitch + r;
+        ctx.moveTo(x + radius, y);
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+      };
+
+      // The spare cells after the last appointment.
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath();
+      for (let i = count; i < DOT_TOTAL; i++) dot(i, r);
+      ctx.fill();
+
+      // Lit dots, grouped so a frame is two fills plus the few dots that are mid-transition.
+      ctx.fillStyle = '#00D9F5';
+      const done: number[] = [];
+      const waiting: number[] = [];
+      for (let i = 0; i < count; i++) {
+        const t = (elapsed - Math.min(i * DOT_STAGGER, DOT_MAX_DELAY)) / DOT_DUR;
+        if (t >= 1) done.push(i);
+        else if (t <= 0) waiting.push(i);
+        else {
+          const e = t * t * (3 - 2 * t);
+          ctx.globalAlpha = 0.12 + 0.88 * e;
+          ctx.beginPath();
+          dot(i, r * (0.4 + 0.6 * e));
+          ctx.fill();
+        }
+      }
+      if (waiting.length) {
+        ctx.globalAlpha = 0.12;
+        ctx.beginPath();
+        for (const i of waiting) dot(i, r * 0.4);
+        ctx.fill();
+      }
+      if (done.length) {
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        for (const i of done) dot(i, r);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const tick = (now: number) => {
+      if (!start) start = now;
+      const elapsed = now - start;
+      draw(elapsed);
+      if (elapsed < DOT_MAX_DELAY + DOT_DUR) raf = requestAnimationFrame(tick);
+      else { animating = false; draw(Infinity); }
+    };
+
+    if (!seen) draw(-1);
+    else if (still) draw(Infinity);
+    else { animating = true; raf = requestAnimationFrame(tick); }
+
+    // A resize or rotation redraws the current state. The running reveal redraws itself.
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => { if (!animating) draw(seen ? Infinity : -1); })
+      : null;
+    ro?.observe(canvas);
+    return () => { cancelAnimationFrame(raf); ro?.disconnect(); };
+  }, [seen, count]);
+
   return (
-    <div className="mt-5 grid gap-[3px]" style={{ gridTemplateColumns: 'repeat(40, minmax(0, 1fr))' }} role="img" aria-label={`${count} dots, one for each appointment booked`}>
-      {Array.from({ length: total }, (_, i) => {
-        const on = i < count;
-        return (
-          <span
-            key={i}
-            className={`aspect-square rounded-full ${on ? 'bg-summit-cyan' : 'bg-white/10'}`}
-            style={{
-              opacity: on ? (seen ? 1 : 0.12) : 0.5,
-              transform: on && !seen ? 'scale(0.4)' : 'scale(1)',
-              transition: reduced() ? 'none' : `opacity 0.4s ease ${Math.min(i * 2.2, 1300)}ms, transform 0.4s ease ${Math.min(i * 2.2, 1300)}ms`,
-            }}
-          />
-        );
-      })}
+    <div className="dotgrid mt-5" role="img" aria-label={`${count} dots, one for each appointment booked`}>
+      <canvas ref={ref} aria-hidden="true" />
     </div>
   );
 };

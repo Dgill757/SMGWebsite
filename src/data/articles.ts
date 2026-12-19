@@ -18,6 +18,7 @@ export interface Article {
 
 import { seoArticlesA } from './articles-seo-a';
 import { seoArticlesB } from './articles-seo-b';
+import { seoArticlesC } from './articles-seo-c';
 
 const baseArticles: Article[] = [
   {
@@ -388,7 +389,7 @@ const baseArticles: Article[] = [
   }
 ];
 
-export const articles: Article[] = [...seoArticlesA, ...seoArticlesB, ...baseArticles];
+export const articles: Article[] = [...seoArticlesA, ...seoArticlesB, ...seoArticlesC, ...baseArticles];
 
 export const getArticleBySlug = (slug: string): Article | undefined => {
   return articles.find(article => article.slug === slug && article.show_in_listing);

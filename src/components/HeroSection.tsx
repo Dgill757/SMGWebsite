@@ -15,6 +15,9 @@ const STATS: [string, string][] = [
   ['< 1 sec', 'to answer, 24/7'],
 ];
 
+/** A 1x1 transparent GIF. The hero images load through a media-matched <source>, so the screen that hides one never fetches it. */
+const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
 const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
 
 /**
@@ -78,22 +81,33 @@ const HeroSection: React.FC = () => {
     };
   }, []);
 
+  // Off screen, nothing in the hero animates: the orbit, the orb and the beacon pause until it comes back into view.
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => { hero.dataset.animOffscreen = e.isIntersecting ? 'false' : 'true'; });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section ref={heroRef} aria-labelledby="hero-heading" className="hero relative isolate overflow-hidden bg-[#070D1A] text-white">
       {/* Desktop: the summit, anchored so its peak stands on the orb's axis at every width. */}
       <div aria-hidden="true" className="hero-art hidden lg:block">
         <div className="hero-art__push">
-          <img
-            src="/hero/summit-1920.webp"
-            srcSet="/hero/summit-1280.webp 1280w, /hero/summit-1920.webp 1920w"
-            sizes="(min-width: 1024px) 125vw, 1px"
-            width={1920}
-            height={1084}
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-            className="hero-art__img"
-          />
+          {/* The source only matches on desktop, so a phone never downloads this file. */}
+          <picture className="contents">
+            <source media="(min-width: 1024px)" srcSet="/hero/summit-1280.webp 1280w, /hero/summit-1920.webp 1920w" sizes="125vw" />
+            <img
+              src={BLANK_PIXEL}
+              width={1920}
+              height={1084}
+              alt=""
+              decoding="async"
+              fetchPriority="high"
+              className="hero-art__img"
+            />
+          </picture>
           <span className="hero-art__beacon" />
         </div>
       </div>
@@ -141,7 +155,11 @@ const HeroSection: React.FC = () => {
 
             {/* Phones and tablets: the same summit, cropped on the peak, rises behind the orb. */}
             <div aria-hidden="true" className="hero-art-m lg:hidden">
-              <img src="/hero/summit-m-860.webp" width={860} height={1000} alt="" decoding="async" className="hero-art-m__img" />
+              {/* The source only matches below desktop, so a desktop never downloads this file. */}
+              <picture className="contents">
+                <source media="(max-width: 1023.98px)" srcSet="/hero/summit-m-860.webp" />
+                <img src={BLANK_PIXEL} width={860} height={1000} alt="" decoding="async" className="hero-art-m__img" />
+              </picture>
               <span className="hero-art__beacon" />
             </div>
 

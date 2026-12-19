@@ -234,7 +234,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Your CRM is full of people who once asked for a quote. Here is how database reactivation works and how to start waking those leads up.',
   },
-  '/articles/review-automation-contractors': { title: 'Review Automation for Contractors | Summit Voice AI' },
+  '/articles/review-automation-contractors': { title: 'Review Automation Guide for Contractors | Summit Voice AI' },
   '/articles/seo-for-roofers-basics': { title: 'SEO for Roofers: What Moves the Needle | Summit Voice AI' },
   '/articles/smart-website-for-contractors': { title: 'Smart Websites for Contractors | Summit Voice AI' },
   '/articles/crm-automation-for-contractors': { title: 'CRM Automation for Contractors | Summit Voice AI' },
@@ -249,6 +249,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/articles/google-business-profile-for-contractors': { title: 'Google Business Profile for Contractors | Summit Voice AI' },
   '/articles/systems-not-a-tool-pile': { title: 'Build a System, Not a Pile of Tools | Summit Voice AI' },
   '/articles/voice-ai-revolution-roofing': { title: 'Voice AI for Roofing and Home Services | Summit Voice AI' },
+  '/articles/roofers-recommended-by-chatgpt-google-ai': { title: 'How Roofers Get Found in AI Search | Summit Voice AI' },
+  '/articles/summit-systems-summit-voice-ai-summit-marketing-group': { title: 'Summit Systems and Its Divisions | Summit Voice AI' },
+  '/articles/first-72-hours-voice-ai-receptionist': { title: 'AI Receptionist Setup: The First 72 Hours | Summit Voice AI' },
 };
 
 export const getRouteMeta = (path?: string): RouteMeta | undefined => {

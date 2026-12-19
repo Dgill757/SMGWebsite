@@ -26,7 +26,7 @@ const Frame: React.FC<{
       className="story-img"
       src={`/story/${img}-900.webp`}
       srcSet={`/story/${img}-900.webp 900w, /story/${img}-1920.webp 1920w`}
-      sizes="(max-width: 899px) 84vw, 400px"
+      sizes="(max-width: 899px) 58vw, 400px"
       width={1920}
       height={1084}
       alt=""

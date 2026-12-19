@@ -404,6 +404,24 @@ const ArticleView: React.FC<{ article: Article }> = ({ article }) => {
                 </div>
 
                 <InlineCTA variant="end" bookHref={article.cta_booking_url} />
+
+                <nav aria-label="Where to go next" className="mt-10 border-t border-summit-line pt-6">
+                  <p className="t-eyebrow text-summit-slate">Where to go next</p>
+                  <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-medium">
+                    {[
+                      ['/industries/roofing', 'Voice AI receptionist for roofing companies'],
+                      ['/results', 'Results and case studies'],
+                      ['/calculator', 'Missed call calculator'],
+                      ['/voice-demos', 'Hear it answer a call'],
+                    ].map(([to, label]) => (
+                      <li key={to}>
+                        <Link to={to} className="inline-flex min-h-[44px] items-center text-[#1539E8] underline decoration-[#1539E8]/30 underline-offset-4 hover:decoration-[#1539E8]">
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               </article>
             </div>
           </div>

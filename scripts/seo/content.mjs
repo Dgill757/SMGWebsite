@@ -62,6 +62,14 @@ const teoBlock = () =>
     `<p>Teo Roofing used the Summit Voice AI receptionist to answer calls the team used to miss completely. In 12 months it booked 582 appointments at a 55% close rate and a $13,100 average job, which is $4.19M+ in revenue.</p>`,
   );
 
+/** The home FAQs that answer what someone listening to a demo asks next. Reuses the live FAQ copy, so nothing is restated. */
+const voiceDemoFaqs = (c) => {
+  if (!c.FAQS) return '';
+  const wanted = ['What is a voice AI receptionist for contractors?', 'Will it sound like a robot to my customers?', 'Does it work with my CRM and calendar?', 'How long does setup take?'];
+  const picked = c.FAQS.filter((f) => wanted.includes(f.question));
+  return picked.length ? faqBlock(picked, 'Questions people ask after the demo') : '';
+};
+
 const industryList = (c) =>
   ul(
     c.INDUSTRY_SLUGS.map((slug) => {
@@ -90,6 +98,7 @@ export function buildBody(route, c) {
             `<ol><li><strong>Audit.</strong> A revenue leak audit of your calls, lead response, estimates, CRM and reviews.</li><li><strong>Build.</strong> We build the system inside the tools you already use.</li><li><strong>Optimize.</strong> We watch the numbers, tune what is slow and keep the leaks closed.</li></ol>`,
           ),
           section('What we build', servicesList(c)),
+          section('Who we serve', industryList(c)),
           teoBlock(),
           c.FAQS ? faqBlock(c.FAQS, 'Straight answers') : '',
           cta(c),
@@ -125,6 +134,9 @@ export function buildBody(route, c) {
         html: [
           section('How to try it', ul([`Call ${link(c.COMPANY.phoneHref, c.COMPANY.phone)} and talk to the voice AI receptionist. Ask about a roof, then try to book an inspection.`, 'Start a call from your browser on this page.', 'Listen to recorded demo calls on this page.'])),
           section('What you will hear', p('A natural voice that asks the questions your office would ask: name, address, what is going on and how urgent. It books the inspection or estimate, texts a confirmation and writes the lead into your CRM.')),
+          section('Recorded demo calls on this page', ul(['AI roofing demo', 'AI deck and landscaping demo', 'AI pool demo', 'AI realtor demo'])),
+          voiceDemoFaqs(c),
+          section('After you have heard it', ul([link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/industries/roofing', 'Voice AI receptionist for roofing companies'), link('/results', 'Results and case studies'), link('/calculator', 'Free missed call calculator')])),
           cta(c),
         ].join(''),
       };
@@ -202,8 +214,12 @@ export function buildBody(route, c) {
         crumbs: [...crumbsHome, ['Who we serve', '/industries'], [meta.title.replace(/ \| Summit Voice AI$/, ''), route.path]],
         html: [
           ind.description ? `<section>${p(ind.description)}</section>` : '',
+          ind.problems?.length ? section('The problems this solves', ind.problems.map((x) => `<h3>${esc(x.title)}</h3>${p(x.description)}`).join('')) : '',
+          ind.benefits?.length ? section('What you get', ul(ind.benefits.map(esc))) : '',
+          ind.useCases?.length ? section('How a real call goes', ind.useCases.map((x) => `<h3>${esc(x.title)}</h3>${p(x.description)}${p(`Outcome: ${x.outcome}`)}`).join('')) : '',
           section('What the voice AI receptionist does', ul(['Answers every call 24/7 with a natural voice.', 'Qualifies the caller and captures the details your team needs.', 'Books the appointment on your calendar and texts a confirmation.', 'Writes the lead into your CRM and follows up.'])),
           section('Related', ul([link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/services/missed-call-recovery', 'Missed call recovery'), link('/industries', 'All industries'), link('/voice-demos', 'Hear it live')])),
+          ind.faqs?.length ? faqBlock(ind.faqs) : '',
           cta(c),
         ].join(''),
       };
@@ -226,7 +242,7 @@ export function buildBody(route, c) {
           `<p>By ${esc(c.COMPANY.founder)}, ${esc(c.COMPANY.founderTitle)}. Published ${esc(fmtDate(a.published_at))}${a.read_time ? `. ${a.read_time} minute read` : ''}.</p>`,
           `<article>${body}</article>`,
           related.length ? section('Related articles', ul(related.map((r) => link(`/articles/${r.slug}`, r.title)))) : '',
-          section('Related services', ul([link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/services/revenue-leak-audit', 'Revenue leak audit'), link('/services/missed-call-recovery', 'Missed call recovery')])),
+          section('Related services', ul([link('/industries/roofing', 'Voice AI receptionist for roofing companies'), link('/results', 'Results and case studies'), link('/services/voice-ai-receptionist', 'Voice AI receptionist for contractors'), link('/services/revenue-leak-audit', 'Revenue leak audit'), link('/services/missed-call-recovery', 'Missed call recovery')])),
           cta(c),
         ].join(''),
       };
@@ -242,13 +258,13 @@ export function renderStaticPage(body, c) {
     ? `<nav aria-label="Breadcrumb">${body.crumbs.map(([n, h], i) => (i === body.crumbs.length - 1 ? `<span>${esc(n)}</span>` : `${link(h, n)}`)).join(' / ')}</nav>`
     : '';
   const footer = `<footer>
-<p>${esc(c.COMPANY.divisionLine)}. ${esc(c.COMPANY.address.line)}. Phone ${link(c.COMPANY.phoneHref, c.COMPANY.phone)}. Email ${link(c.COMPANY.emailHref, c.COMPANY.email)}. Serving contractors nationwide, with local coverage in Frederick, Germantown, Maryland, Washington DC and Baltimore.</p>
+<p>${esc(c.COMPANY.brand)}, a division of ${c.COMPANY.sites?.systems ? `<a href="${esc(c.COMPANY.sites.systems)}">${esc(c.COMPANY.parent)}</a>` : esc(c.COMPANY.parent)}. ${esc(c.COMPANY.address.line)}. Phone ${link(c.COMPANY.phoneHref, c.COMPANY.phone)}. Email ${link(c.COMPANY.emailHref, c.COMPANY.email)}. Serving contractors nationwide, with local coverage in Frederick, Germantown, Maryland, Washington DC and Baltimore.</p>
 <p>Pages: ${NAV.map(([n, h]) => link(h, n)).join(' | ')}</p>
 <p>Services: ${c.SERVICES.map((s) => link(`/services/${s.slug}`, s.title)).join(' | ')}</p>
 <p>${LEGAL.map(([n, h]) => link(h, n)).join(' | ')}</p>
 <p>${c.SAME_AS.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(u.replace('https://www.', '').replace(/\/$/, ''))}</a>`).join(' | ')}</p>
 </footer>`;
-  return `<div class="seo-static" data-prerendered="true"><header><p><a href="/">Summit Voice AI</a> <span>a division of Summit Systems</span></p><nav aria-label="Primary">${NAV.map(([n, h]) => link(h, n)).join(' | ')}</nav></header><main>${crumbHtml}<h1>${esc(body.h1)}</h1><p class="lead">${esc(body.lead)}</p>${body.html}</main>${footer}</div>`;
+  return `<div class="seo-static" data-prerendered="true"><header><p><a href="/">Summit Voice AI</a> <span>a division of ${c.COMPANY.sites?.systems ? `<a href="${esc(c.COMPANY.sites.systems)}">Summit Systems</a>` : 'Summit Systems'}</span></p><nav aria-label="Primary">${NAV.map(([n, h]) => link(h, n)).join(' | ')}</nav></header><main>${crumbHtml}<h1>${esc(body.h1)}</h1><p class="lead">${esc(body.lead)}</p>${body.html}</main>${footer}</div>`;
 }
 
 export const STATIC_CSS = [

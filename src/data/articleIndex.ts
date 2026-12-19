@@ -310,6 +310,55 @@ export const articleIndex: ArticleLite[] = [
     "division": "Summit Systems"
   },
   {
+    "title": "How Roofers Get Recommended by ChatGPT and Google AI Answers",
+    "slug": "roofers-recommended-by-chatgpt-google-ai",
+    "excerpt": "Nobody can promise a spot in ChatGPT or Google AI answers. Here is how AI assistants pick local roofers, and a checklist you can finish this month.",
+    "tags": [
+      "ai search",
+      "geo",
+      "chatgpt",
+      "google ai overviews",
+      "local seo",
+      "roofing"
+    ],
+    "published_at": "2026-12-19",
+    "category": "SEO and Websites",
+    "read_time": 6,
+    "division": "Summit Marketing Group"
+  },
+  {
+    "title": "Summit Systems and Its Divisions: Who Does What",
+    "slug": "summit-systems-summit-voice-ai-summit-marketing-group",
+    "excerpt": "A plain guide to the Summit family: what Summit Systems, Summit Voice AI, Summit Marketing Group and Summit Estimates each do, and where to start.",
+    "tags": [
+      "summit systems",
+      "summit voice ai",
+      "summit marketing group",
+      "summit estimates",
+      "dan gill iii"
+    ],
+    "published_at": "2026-12-19",
+    "category": "Systems and Automation",
+    "read_time": 5,
+    "division": "Summit Systems"
+  },
+  {
+    "title": "The First 72 Hours With a Voice AI Receptionist: What Actually Happens",
+    "slug": "first-72-hours-voice-ai-receptionist",
+    "excerpt": "How long setup takes, what you hand over, whether it will sound like your company and what happens in week one. A plain walk through of onboarding.",
+    "tags": [
+      "voice ai",
+      "onboarding",
+      "ai receptionist",
+      "setup",
+      "roofing"
+    ],
+    "published_at": "2026-12-19",
+    "category": "Voice AI",
+    "read_time": 6,
+    "division": "Summit Voice AI"
+  },
+  {
     "title": "The Voice AI Revolution for Roofing & Home Services",
     "slug": "voice-ai-revolution-roofing",
     "excerpt": "How voice AI eliminates missed calls, kills voicemails, and books jobs 24/7 with inbound, outbound, reminders, and database reactivation.",

@@ -1,4 +1,5 @@
 import React from 'react';
+import { COMPANY } from '@/data/company';
 import { Link } from 'react-router-dom';
 import { Headset, ScanSearch, PhoneMissed, Workflow, Cpu, Search, LayoutTemplate, Star, Calculator, ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '@/data/services';
@@ -65,6 +66,19 @@ const WhatWeBuild: React.FC = () => (
           </div>
         ))}
       </div>
+
+      {COMPANY.sites.systems && (
+        <p className="mt-5 text-[15px] leading-relaxed text-[color:var(--on-dark-body)]">
+          All three are divisions of {COMPANY.parent}. Not sure where the leak is yet?{' '}
+          <a
+            href={COMPANY.sites.systems}
+            className="inline-flex min-h-[44px] items-center gap-1 font-medium text-summit-cyan underline decoration-summit-cyan/40 underline-offset-4 hover:decoration-summit-cyan"
+          >
+            Start with the free 30 minute diagnostic at {COMPANY.parent}
+            <ArrowUpRight size={16} aria-hidden={true} />
+          </a>
+        </p>
+      )}
 
       <p className="mt-6 text-[15px] leading-relaxed text-[color:var(--on-dark-muted)]">
         Based in Germantown and Frederick, Maryland. We serve the DC and Baltimore area and contractors nationwide.
